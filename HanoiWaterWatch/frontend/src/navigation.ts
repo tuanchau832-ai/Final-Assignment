@@ -16,5 +16,7 @@ export function destinations(path: string, search: string) {
     model: '/stations/' + code + '/model' + details,
     dashboard: '/stations/' + code + '/dashboard' + details,
     admin: '/admin',
+    alerts: '/alerts' + stationSearch,
+    notices: '/notices',
   };
 }

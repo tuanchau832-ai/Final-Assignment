@@ -11,6 +11,9 @@ ROOT=Path(__file__).resolve().parents[2]
 def now(): return datetime.now(timezone.utc)
 def stamp(t=None): return (t or now()).astimezone(timezone.utc).isoformat(timespec='milliseconds').replace('+00:00','Z')
 def dt(s): return datetime.fromisoformat(s.replace('Z','+00:00')) if s else None
+# Recordings started automatically to keep demo stations running (see main.DEMO_LOOPS).
+DEMO_RECORDINGS={'tlh-demo','kng-demo','nhu-demo'}
+
 class Problem(Exception):
     def __init__(self,status,code,detail=None): self.status=status;self.code=code;self.detail=detail or code.replace('_',' ')
 
@@ -238,6 +241,9 @@ class Service:
                 active = None
             if expected_session and (not active or active.id != expected_session):
                 raise Problem(409,'station_busy')
+            # A live simulator (Wokwi ESP32) has priority over the automatic demo recordings.
+            if active and active.replay_name in DEMO_RECORDINGS and not replay_name and device.kind=='wokwi_esp32':
+                takeover=True
             if active and (active.device!=device.code or replay_name) and not takeover:
                 raise Problem(409,'station_busy')
             session=active if active and active.boot_id==batch.boot_id else None

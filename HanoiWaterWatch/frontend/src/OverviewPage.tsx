@@ -1,23 +1,23 @@
 import StationLifecycle from './StationLifecycle';
 import { Link } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { MapPin, Activity, Bell, Radio, Map } from 'lucide-react';
+import { MapPin, Activity, Bell, Radio, Map, Megaphone } from 'lucide-react';
 import { useOnline } from './api';
-import AlertsPage from './AlertsPage';
+import { useFeed } from './community';
 import { Clock, QueryState, Source, StatusBadge, useText } from './common';
 import { useNetworkStations } from './useNetworkStations';
 
 export default function OverviewPage({ alertsFirst = false }: { alertsFirst?: boolean }) {
   const { t } = useTranslation();
-  return <>
-    {alertsFirst ? <Link className="back-link" to="/overview">{t('networkSummary')}</Link> : <NetworkSummary/>}
-    <AlertsPage embedded={!alertsFirst}/>
-  </>;
+  void alertsFirst; void t;
+  return <NetworkSummary/>;
 }
 
 function NetworkSummary() {
   const { t } = useTranslation(), text = useText();
   const { registry, snapshotQueries } = useNetworkStations();
+  const feed = useFeed();
+  const unhandled = feed.data ? feed.data.episodes.filter(e => e.status !== 'resolved').length : '—';
   const online = useOnline();
   const stations = registry.data?.items || [];
   const states = snapshotQueries.map(q => online && q.isSuccess && !q.isPaused ? q.data : undefined);
@@ -26,7 +26,7 @@ function NetworkSummary() {
   const metrics = [
     { label:'stations', value:registry.isSuccess ? stations.length : '—', icon:MapPin },
     { label:'attention', value:complete ? states.filter(s => ['degraded','offline','abnormal','sensor_fault'].includes(s!.station_status)).length : '—', icon:Activity },
-    { label:'openAlerts', value:complete ? states.reduce((total,s) => total + s!.open_alert_count,0) : '—', icon:Bell },
+    { label:'unhandledPollution', value:unhandled, icon:Bell },
     { label:'coverage', value:complete ? states.filter(s => s?.sensors.some(sensor => sensor.value !== null)).length : '—', icon:Radio },
   ];
   const retry = () => { void registry.refetch(); snapshotQueries.forEach(q => void q.refetch()); };
@@ -45,6 +45,16 @@ function NetworkSummary() {
         <Link className="button" to={'/map?station=' + encodeURIComponent(s.code)} aria-label={t('viewMap') + ' · ' + s.code}><Map size={16}/></Link>
       </article>)}{registry.isSuccess && !stations.length && <p className="detail-body">{t('noData')}</p>}
     </section>
+    <LatestNotices names={Object.fromEntries(stations.map(s => [s.code, text(s.name)]))}/>
     <div className="evidence-note"><strong>{t('evidenceClasses')}</strong><span>{t('simulatedAnomaly')}</span><span>{t('observationReserved')}</span><span>{t('incidentFieldOnly')}</span></div>
   </>;
+}
+
+function LatestNotices({ names }: { names: Record<string, string> }) {
+  const { t } = useTranslation(), feed = useFeed();
+  const notices = (feed.data?.notices || []).slice(0, 5);
+  return <section className="panel overview-notices"><div className="panel-head"><h2>{t('noticesTitle')}</h2><Megaphone size={18}/></div>
+    {!notices.length && <p className="detail-body">{t('noNotices')}</p>}
+    <ul className="sent-list">{notices.map(n => <li key={n.id}><b>{t('cat_' + n.category)}{n.station && ' · ' + (names[n.station] || n.station)}</b><p>{n.message}</p><small>{new Date(n.at).toLocaleString()}</small></li>)}</ul>
+  </section>;
 }

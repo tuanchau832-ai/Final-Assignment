@@ -112,3 +112,12 @@ Index('uq_active_sensor_alert', Alert.sensor, Alert.rule_code, unique=True,
 Index('uq_active_station_alert',Alert.station,Alert.rule_code,unique=True,sqlite_where=(Alert.cleared_at.is_(None)&Alert.sensor.is_(None)),postgresql_where=(Alert.cleared_at.is_(None)&Alert.sensor.is_(None)))
 Index('uq_open_station_session',Session.station,unique=True,sqlite_where=Session.ended_at.is_(None),postgresql_where=Session.ended_at.is_(None))
 
+
+class AlertHandling(Base):
+    """The administrator's handling status for one pollution episode (keyed by its first alert)."""
+    __tablename__ = 'alert_handling'
+    alert_id = Column(Integer, ForeignKey('alerts.id'), primary_key=True)
+    status = Column(String, nullable=False)
+    note = Column(String)
+    actor = Column(String, ForeignKey('users.username'), nullable=False)
+    at = Column(UTCStamp(), nullable=False)

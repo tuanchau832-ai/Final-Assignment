@@ -3,7 +3,7 @@ import { memo, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'rea
 import { Link, useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { Brush, CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts';
-import { Box, Download, MapPin } from 'lucide-react';
+import { Download, MapPin } from 'lucide-react';
 import { useAlerts, useHistory, useOnline, useResource, useStation, useStationState } from './api';
 import { Empty, QueryState, SensorCard, Source, StatusBadge, useText } from './common';
 import { useClock } from './clock';
@@ -107,8 +107,7 @@ export default function DashboardPage() {
   return <div className="water-dashboard">
     <div className="page-title"><div><div className="eyebrow">{t('dashboard')} / {code}</div>
       <h1>{station.data ? text(station.data.name) : code}</h1><p>{t('oneSnapshot')}</p></div>
-      <div className="context-links"><Link className="textlink" to={'/map?station=' + code}><MapPin size={16}/>{t('viewMap')}</Link>
-        <Link className="textlink" to={`/stations/${code}/model?${params}`}><Box size={16}/>{t('model')}</Link></div>
+      <div className="context-links"><Link className="textlink" to={'/map?station=' + code}><MapPin size={16}/>{t('viewMap')}</Link></div>
     </div>
     <div className="dashboard-network" aria-label={t('networkSummary')}>
       <Link to="/overview">{t('networkSummary')}</Link>
@@ -158,13 +157,13 @@ export default function DashboardPage() {
         <QueryState loading={timeline.isLoading} error={timeline.error}/>
         {timeline.data?.items.length ? <ul className="timeline scroll-list" tabIndex={0} aria-label={t('timeline')}>
           {timeline.data.items.map((e, i) => <li key={e.at + i}><strong>{e.type.replaceAll('_', ' ')}</strong><small>{formatTime(e.at, i18n.language)}</small>
-            {e.data.alert_id != null && <Link to={'/overview/alerts/' + e.data.alert_id + '?station=' + encodeURIComponent(code)}>{t('alerts')} #{String(e.data.alert_id)}</Link>}</li>)}
+            {e.data.alert_id != null && <Link to={'/alerts?station=' + encodeURIComponent(code)}>{t('alerts')} #{String(e.data.alert_id)}</Link>}</li>)}
         </ul> : timeline.isSuccess && <Empty>{t('noEvents')}</Empty>}
       </section>
       <section className="dashboard-section"><h2>{t('alertsInPeriod')}</h2>
         <QueryState loading={periodAlerts.isLoading} error={periodAlerts.error}/>
         {periodAlerts.isSuccess && <><Value value={periodAlerts.data.total}/><ul className="timeline scroll-list" tabIndex={0} aria-label={t('alertsInPeriod')}>
-          {periodAlerts.data.items.map(alert => <li key={alert.id}><Link to={'/overview/alerts/' + alert.id + '?' + alertFilters}>{t('alerts')} #{alert.id}</Link>
+          {periodAlerts.data.items.map(alert => <li key={alert.id}><Link to={'/alerts?station=' + encodeURIComponent(code)}>{t('alerts')} #{alert.id}</Link>
             <small>{formatTime(alert.opened_at, i18n.language)}</small></li>)}</ul></>}
       </section>
     </div>}
