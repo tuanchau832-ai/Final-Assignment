@@ -8,8 +8,34 @@
   </div></header>
   <section class="band">
     <div class="wrap acc" style="max-width:900px">
-      <details><summary>Appendix A · Group charter</summary><div class="in"><p><span class="pending">Signed Week 2 charter pending</span></p></div></details>
-      <details><summary>Appendix B · Meeting minutes and decision-matrix session</summary><div class="in"><p><span class="pending">Group minutes and decision-matrix session record pending</span></p></div></details>
+      <details id="appendices-charter">
+        <summary>Appendix A · Group charter</summary>
+        <div class="in">
+          <h3>Working charter summary</h3>
+          <p>Group One’s project is to design and evaluate a prototype for early detection of untreated wastewater at Hanoi’s river outfalls. The report uses a three-station pilot scenario on the Tô Lịch and distinguishes simulated evidence from field measurements.</p>
+          <ul>
+            <li>Ngân and Akai worked on the resident app. Akai led the design options and system design.</li>
+            <li>Đạt and Tuấn worked on the sensor prototype. Đạt led prototyping and implementation planning.</li>
+            <li>Thư contributed the 3D station model and recommendations. Bá Nguyên prepared the cost analysis. Tuấn compiled references and appendices and edited the report.</li>
+            <li>Members work on assigned GitHub branches, attach sources and results to their changes, and bring those changes to the team lead for review.</li>
+          </ul>
+          <p><a href="https://github.com/tuanchau832-ai/Final-Assignment/blob/final-app/README.md">Original task allocation</a> · <a href="https://github.com/tuanchau832-ai/Final-Assignment/blob/11c97e738c58ca7822325ea60cf90de9da3536ec/docs/team/github-workflow.md">Team GitHub workflow</a> · <a href="#team-declaration">Contribution record</a></p>
+          <p><span class="pending">The original signed Week 2 charter is still needed.</span></p>
+        </div>
+      </details>
+      <details id="appendices-decisions">
+        <summary>Appendix B · Meeting minutes and decision-matrix session</summary>
+        <div class="in">
+          <h3>Decisions recorded in the project files</h3>
+          <p>The published matrix scores each design from 1 to 5 and applies six weights covering timeliness (25%), traceability (20%), reliability (20%), clarity for residents (15%), durability (10%) and affordability (10%). Automated stations scored <strong>85/100</strong>, resident test kits <strong>56/100</strong> and more frequent manual sampling <strong>55/100</strong>. The report chose automated stations and retained resident reporting and laboratory confirmation. <a href="#design-selection">Decision matrix and scoring rationale</a></p>
+          <ul>
+            <li><strong>20 November:</strong> Integrated the simulator with the 3D station. <a href="https://github.com/tuanchau832-ai/Final-Assignment/commit/65622e5a4e8b5299fd97d6a4a61ecd67aa95381a">Prototype integration commit</a></li>
+            <li><strong>28 November:</strong> Recorded the staged three-station pilot and three-year planning budget on the report website. <a href="https://github.com/tuanchau832-ai/Final-Assignment/commit/e18f8b44f79dc136b017b6e3d5e4eace8477b8de">Cost integration commit</a></li>
+            <li><strong>29 November:</strong> Aligned the report demo to the three Tô Lịch pilot sites, with TL-02 at Cầu Dậu as the simulated station. <a href="https://github.com/tuanchau832-ai/Final-Assignment/commit/11c97e738c58ca7822325ea60cf90de9da3536ec">Website update commit</a></li>
+          </ul>
+          <p><span class="pending">Original meeting minutes, attendance and the decision-matrix session record are still needed.</span></p>
+        </div>
+      </details>
       <details id="appendices-survey"><summary>Appendix C · Survey and interviews</summary><div class="in">
         <p>Instruments for residents near the Tô Lịch, Kim Ngưu and Nhuệ. Participation is voluntary and anonymous: no names or phone numbers are collected, and quotes are reported only as area and age group.</p>
         <h3>C1. Online survey (Google Form, Vietnamese)</h3>
@@ -36,7 +62,7 @@
       <details id="appendices-testing">
         <summary>Appendix D · Prototype test data</summary>
         <div class="in">
-          <p>The embedded simulator passed 13 software scenarios covering Report and Team rules, alert recovery, input limits and the state sent to the website. <a href="https://github.com/tuanchau832-ai/Final-Assignment/blob/ea4cce0ab3e1c520e074b48ae703d3dfe69570fb/website/tests/check-embedded-simulator.mjs">Reproducible simulator test</a></p>
+          <p>The embedded simulator passed 13 software scenarios covering Report and Team rules, alert recovery, input limits and the state sent to the website. <a href="https://github.com/tuanchau832-ai/Final-Assignment/blob/main/website/tests/check-embedded-simulator.mjs">Reproducible simulator test</a></p>
           <h3>D1. P1 four-scenario test (29 November 2026)</h3>
           <p>Method: the report page drove the embedded simulator automatically, ten runs per scenario, and read both the station state and the phone view after each run. Normal water ran for five simulated minutes at ten-times speed; the other scenarios ran in real time. <a href="/documents/p1-test-results-2026-11-29.csv" download>Raw results (CSV)</a> · <a href="https://github.com/tuanchau832-ai/Final-Assignment/blob/final-website/website/tests/p1-four-scenarios.cjs">Test script</a></p>
           <div role="region" tabindex="0" aria-label="Table D1. P1 results; scroll horizontally" style="overflow-x:auto;max-width:100%"><table style="width:100%;min-width:560px"><caption>Table D1. P1 results by scenario (10 runs each)</caption>
@@ -57,7 +83,7 @@
       <details id="appendices-ai">
         <summary>Appendix F · Use of generative AI and prompt log</summary>
         <div class="in">
-          <p><b>Statement of use.</b> The team used generative AI. Reasons: to speed up interface and code work the team could not finish by hand in the time available, to check structure and sources, and to improve English. Every output was checked against sources and edited by the team. The project records use of Claude (Anthropic) for website design, report structure and source checks, and ChatGPT for research brainstorming. Tuấn used Codex (OpenAI) to implement and test the simulator and to help edit the report and its supporting evidence.</p>
+          <p><b>Statement of use.</b> The project records use of Claude (Anthropic) for website design, report structure and source checks, ChatGPT for research brainstorming, and Codex (OpenAI) for Tuấn’s simulator and editing work. The entries below identify the evidence available for each member.</p>
           <h3>Bá Nguyên</h3>
           <p>The cost log contains 126 saved messages, including 58 final AI outputs. <a href="/documents/ba-nguyen-ai-log-2026-11-28.html">Saved prompts and outputs (text export)</a></p>
           <h3>Châu Hoàng Tuấn</h3>
@@ -72,7 +98,16 @@
           <p><strong>Output (summary):</strong> a colour scheme taken from the logo, larger labelled station pins and a three-page layout, which became P2 version 2.</p>
           <p><strong>Prompt (translated):</strong> “Check the rubric, the task brief and the website requirements: does the website meet every criterion?”</p>
           <p><strong>Output (summary):</strong> a gap list (prototype results, stakeholder evidence, appendices, figure numbering), which led to the P1 test, Table 1 and the captions.</p>
-          <p><span class="pending">Screenshots of these prompts and the records of Thư, Đạt and Lâm Nguyên are pending.</span></p>
+          <h3>Nguyễn Tấn Đạt</h3>
+          <p>Contributed to the ESP32 simulator, its connection to the 3D station and the final website feedback fixes. <a href="https://github.com/tuanchau832-ai/Final-Assignment/commit/11c97e738c58ca7822325ea60cf90de9da3536ec">Website and simulator update</a></p>
+          <p><span class="pending">Personal AI use or non-use declaration and supporting records pending.</span></p>
+          <h3>Huỳnh Lâm Nguyên (Akai)</h3>
+          <p>Contributed to the monitoring app, including its map, alerts and staff tools. <a href="https://github.com/tuanchau832-ai/Final-Assignment/tree/11c97e738c58ca7822325ea60cf90de9da3536ec/HanoiWaterWatch/frontend">Monitoring app source</a></p>
+          <p><span class="pending">Personal AI use or non-use declaration and supporting records pending.</span></p>
+          <h3>Nguyễn Ngọc Anh Thư</h3>
+          <p>Contributed the interactive station model. <a href="#team-declaration">Contribution record</a></p>
+          <p><span class="pending">Personal AI use or non-use declaration and supporting records pending.</span></p>
+          <p>Original prompt and output screenshots for the text records above are still needed.</p>
         </div>
       </details>
     </div>
