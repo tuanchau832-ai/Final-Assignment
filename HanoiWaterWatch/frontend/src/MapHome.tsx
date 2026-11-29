@@ -73,12 +73,11 @@ function Inspector({ station, state, disconnected, loading, close, retry, channe
       <section className="inspect-section"><h3>{label('active')}</h3>
         {alerts.isError || alerts.isPaused ? <p>{t('error')} <button onClick={() => void alerts.refetch()}>{label('retry')}</button></p>
           : alerts.isLoading ? <p>{t('loading')}</p> : alerts.data?.items.length
-            ? alerts.data.items.map(alert => <Link className="inspect-alert" to={'/overview/alerts/' + alert.id + stationQuery} key={alert.id}>{text(alert.rule_name)} · {alert.severity}<ArrowUpRight size={14}/></Link>) : <p>{t('noAlerts')}</p>}
+            ? alerts.data.items.map(alert => <Link className="inspect-alert" to={'/alerts' + stationQuery} key={alert.id}>{text(alert.rule_name)} · {alert.severity}<ArrowUpRight size={14}/></Link>) : <p>{t('noAlerts')}</p>}
       </section>
       <nav className="inspect-links" aria-label={label('details')}>
         <Link to={'/stations/' + station.code + '/dashboard'}>{t('dashboard')} <ArrowUpRight/></Link>
-        <Link to={'/stations/' + station.code + '/model'}>{t('model')} <ArrowUpRight/></Link>
-        <Link to={'/overview/alerts' + stationQuery}>{t('alerts')} <ArrowUpRight/></Link>
+        <Link to={'/alerts' + stationQuery}>{t('alerts')} <ArrowUpRight/></Link>
       </nav>
     </div>
   </aside>;

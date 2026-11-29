@@ -16,9 +16,9 @@ import './theme.css';
 const MapHome = lazy(() => import('./MapHome'));
 const Overview = lazy(() => import('./OverviewPage'));
 const Login = lazy(() => import('./LoginPage'));
-const Model = lazy(() => import('./ModelPage'));
+const AlertsHub = lazy(() => import('./AlertsHub'));
+const Notices = lazy(() => import('./NoticesPage'));
 const Dashboard = lazy(() => import('./DashboardPage'));
-const Admin = lazy(() => import('./AdminPage'));
 const client = new QueryClient({ defaultOptions: { queries: { staleTime: 1500, retry: 1 } } });
 
 function Loading() {
@@ -34,7 +34,7 @@ function Entry() {
 
 function LegacyRedirect({ section }: { section: 'map' | 'station' | 'alerts' }) {
   const { code, id } = useParams(), { search, hash } = useLocation();
-  if (section === 'alerts') return <Navigate replace to={'/overview/alerts' + (id ? '/' + encodeURIComponent(id) : '') + search + hash}/>;
+  if (section === 'alerts') return <Navigate replace to={'/alerts' + search + hash}/>;
   if (section === 'station') return <Navigate replace to={'/stations/' + encodeURIComponent(code!) + '/dashboard' + search + hash}/>;
   const station = new URLSearchParams(search).get('station');
   return <Navigate replace to={'/map' + (station ? '?station=' + encodeURIComponent(station) : '')}/>;
@@ -46,9 +46,9 @@ function AdminRoute() {
   if (session.isError) return <section className="workspace-error" role="alert">
     {t('error')} <button onClick={() => void session.refetch()}>{t('retry')}</button>
   </section>;
-  if (!session.data) return <Navigate replace to="/login?returnTo=%2Fadmin"/>;
+  if (!session.data) return <Navigate replace to="/login?returnTo=%2Fnotices"/>;
   if (session.data.user.role !== 'admin') return <Navigate replace to="/overview"/>;
-  return <Admin key={session.data.user.username}/>;
+  return <Notices key={session.data.user.username}/>;
 }
 
 function Workspace() {
@@ -75,14 +75,15 @@ function Workspace() {
       <Suspense fallback={<Loading/>}><Routes>
         <Route path="/map" element={<MapHome/>}/>
         <Route path="/overview" element={<Overview/>}/>
-        <Route path="/overview/alerts" element={<Overview alertsFirst/>}/>
-        <Route path="/overview/alerts/:id" element={<Overview alertsFirst/>}/>
-        <Route path="/admin" element={<AdminRoute/>}/>
+        <Route path="/overview/alerts" element={<Navigate replace to="/alerts"/>}/>
+        <Route path="/overview/alerts/:id" element={<Navigate replace to="/alerts"/>}/>
+        <Route path="/alerts" element={<AlertsHub/>}/>
+        <Route path="/notices" element={<AdminRoute/>}/>
+        <Route path="/admin" element={<Navigate replace to="/notices"/>}/>
         <Route path="/stations" element={<LegacyRedirect section="map"/>}/>
         <Route path="/stations/:code" element={<LegacyRedirect section="station"/>}/>
-        <Route path="/stations/:code/model" element={<Model/>}/>
+        <Route path="/stations/:code/model" element={<LegacyRedirect section="map"/>}/>
         <Route path="/stations/:code/dashboard" element={<Dashboard/>}/>
-        <Route path="/alerts" element={<LegacyRedirect section="alerts"/>}/>
         <Route path="/alerts/:id" element={<LegacyRedirect section="alerts"/>}/>
         <Route path="/simulation" element={<LegacyRedirect section="map"/>}/>
         <Route path="*" element={<section className="panel detail-body"><h1>{t('notFound')}</h1><Link to="/map">{t('mapHome')}</Link></section>}/>

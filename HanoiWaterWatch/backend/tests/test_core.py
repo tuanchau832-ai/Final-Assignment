@@ -119,6 +119,14 @@ def test_replay_catalog_start_stop_and_takeover(client):
     stopped=client.post('/api/v1/replay-runs/'+r.json()['session_id']+'/stop',json={},headers=h)
     assert stopped.status_code==200 and stopped.json()['end_reason']=='replay_stopped'
 
+def test_live_device_takes_over_demo_recording(client):
+    svc=client.app.state.service;svc.create_user('op','operator-password','operator');h={'X-Requested-With':'hww'}
+    client.post('/api/v1/auth/login',json={'username':'op','password':'operator-password'},headers=h)
+    r=client.post('/api/v1/replays/kng-demo/runs',json={'station_code':'HWW-KNG-001','takeover':True,'loop':True},headers=h)
+    assert r.status_code==202
+    assert ingest(client,batch(1)).status_code==200
+    assert state(client)['session']['source']=='simulated_wokwi'
+
 def test_fixture_speed_same_alerts_and_do_drop(tmp_path):
     import json
     from app.service import Service,ROOT

@@ -4,7 +4,8 @@ import type { FormEvent, RefObject } from 'react';
 import { useQueryClient, useMutation } from '@tanstack/react-query';
 import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowRight, Droplets, Eye, EyeOff, FlaskConical, Globe2, LockKeyhole, Map, UserRound } from 'lucide-react';
+import Brand from './Brand';
+import { ArrowRight, Eye, EyeOff, FlaskConical, Globe2, LockKeyhole, Map, UserRound } from 'lucide-react';
 import { api, ApiError } from './api';
 import type { User } from './types';
 import { loginDestination } from './loginDestination';
@@ -153,7 +154,7 @@ export default function LoginPage() {
     <span className="entry-pointer" aria-hidden="true">{pointerIcon}</span>
     <a className="skip" href="#entry-username">{strings.skip}</a>
     <header className="entry-head">
-      <span className="entry-wordmark"><span className="entry-mark"><Droplets size={25} aria-hidden="true"/></span>Hanoi<span>WaterWatch</span></span>
+      <span className="entry-wordmark"><Brand/></span>
       <button className="entry-language" title={strings.language} onClick={() => void i18n.changeLanguage(vi ? 'en' : 'vi')}>
         <Globe2 size={16} aria-hidden="true"/><span lang={vi ? 'en' : 'vi'}>{vi ? 'English' : 'Tiếng Việt'}</span>
       </button>

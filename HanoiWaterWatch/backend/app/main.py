@@ -15,6 +15,8 @@ from .schemas import Batch
 from .models import *
 from .notifications import notification_routes
 
+DEMO_LOOPS = {'HWW-TLH-001': 'tlh-demo', 'HWW-KNG-001': 'kng-demo', 'HWW-NHU-001': 'nhu-demo'}
+
 def create_app(database_url=None,testing=False):
     service=Service(database_url or os.getenv('DATABASE_URL','sqlite:///./waterwatch.db'),testing)
     secret=os.getenv('JWT_SECRET','test-only-secret-32-characters-long' if testing else '')
@@ -24,8 +26,29 @@ def create_app(database_url=None,testing=False):
     restart_tickets = {}
     def track(task):
         tasks.add(task);task.add_done_callback(tasks.discard);return task
+    def demo_loops_on():
+        return os.getenv('DEMO_MODE','true').lower()=='true' and os.getenv('REPLAY_TLH_ENABLED','true').lower()=='true'
+    async def resume_demo_loops():
+        # Keep each demo station's recording running: after the admin turns a station
+        # back on, or when a live device has been quiet for a minute.
+        for code, recording in DEMO_LOOPS.items():
+            if code in restart_tickets or not (ROOT/'shared/fixtures/replays'/(recording+'.jsonl')).exists():
+                continue
+            with service.DB() as db:
+                st = db.get(Station, code)
+                if not st or st.lifecycle != 'active' or st.registry['station']['data_mode'] == 'planned':
+                    continue
+                if st.current_session in runs:
+                    continue
+                session = db.get(Session, st.current_session) if st.current_session else None
+                if session and not session.ended_at and st.last_frame and (now()-dt(st.last_frame)).total_seconds() < 60:
+                    continue
+            try:
+                await start_replay(recording,{'station_code':code,'speed':1,'takeover':True,'loop':True})
+            except Problem:
+                pass
     async def monitor():
-        last_purge=None
+        last_purge=None;last_resume=time.monotonic()
         while True:
             await asyncio.sleep(1)
             try:
@@ -33,17 +56,25 @@ def create_app(database_url=None,testing=False):
                 ict=now()+timedelta(hours=7)
                 if ict.hour==3 and last_purge!=ict.date():
                     await asyncio.to_thread(service.purge);last_purge=ict.date()
+                if demo_loops_on() and time.monotonic()-last_resume>=10:
+                    last_resume=time.monotonic();await resume_demo_loops()
             except SQLAlchemyError:pass
     @asynccontextmanager
     async def lifespan(app):
         service.seed()
         if not testing:
             track(asyncio.create_task(monitor()))
-            if os.getenv('DEMO_MODE','true').lower()=='true' and os.getenv('REPLAY_TLH_ENABLED','true').lower()=='true' and (ROOT/'shared/fixtures/replays/tlh-loop.jsonl').exists():
-                with service.DB() as db:
-                    autorun = service.station(db, 'HWW-TLH-001').lifecycle == 'active'
-                if autorun:
-                    await start_replay('tlh-loop',{'station_code':'HWW-TLH-001','speed':1,'takeover':True,'loop':True})
+            if demo_loops_on():
+                # Each demo station repeats its own 30-minute recording (tools/gen_demo_loops.py).
+                # A live Wokwi device can still take Kim Nguu over while the recording runs.
+                for code, recording in DEMO_LOOPS.items():
+                    if not (ROOT/'shared/fixtures/replays'/(recording+'.jsonl')).exists():
+                        continue
+                    with service.DB() as db:
+                        st = service.station(db, code)
+                        autorun = st.lifecycle == 'active' and st.registry['station']['data_mode'] != 'planned'
+                    if autorun:
+                        await start_replay(recording,{'station_code':code,'speed':1,'takeover':True,'loop':True})
         yield
         pending = list(tasks)
         for task in pending:task.cancel()
@@ -423,7 +454,10 @@ def create_app(database_url=None,testing=False):
                         await asyncio.gather(write,return_exceptions=True)
                         raise
             except asyncio.CancelledError:reason='replay_stopped';raise
-            except (Problem, SQLAlchemyError):reason='replay_failed';raise
+            except Problem as e:
+                if e.code!='station_busy':reason='replay_failed';raise
+                reason='superseded_by_device'  # a live device took the station over
+            except SQLAlchemyError:reason='replay_failed';raise
             finally:
                 finish_replay(sid,reason)
                 if loop and reason=='replay_finished':
@@ -443,6 +477,8 @@ def create_app(database_url=None,testing=False):
     @app.get('/api/v1/stream')
     def stream():raise Problem(503,'sse_disabled','Polling is supported; SSE is deferred')
     notification_routes(app, service, current)
+    from .community import community_routes
+    community_routes(app, service, current, payload)
     from .admin import register_admin
     register_admin(app, service, current, payload, parse_range, metadata, replay_control,
                    restart_tickets, cancel_replay)
