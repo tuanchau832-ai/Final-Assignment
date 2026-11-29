@@ -4,7 +4,7 @@ import type { Station, Snapshot } from './types';
 
 const station: Station = {
   code: 'HWW-TLH-001', river: 'Tô Lịch',
-  name: { en: 'Tô Lịch demo station', vi: 'Trạm Tô Lịch' },
+  name: { en: 'Tô Lịch', vi: 'Trạm Tô Lịch' },
   data_mode: 'replay_loop', location: { lat: 21.015, lng: 105.811 }
 };
 

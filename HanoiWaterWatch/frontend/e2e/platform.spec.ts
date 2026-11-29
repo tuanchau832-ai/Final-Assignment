@@ -56,7 +56,7 @@ test('staff review scoped replay evidence in Overview and guests see public hist
   await alertLink.click();
   await expect(page.locator('.evidence-values')).toBeVisible();
   await page.request.post('/api/v1/replay-runs/' + session.session_id + '/stop', {headers,data:{}});
-  await page.locator('.back-link').filter({hasText:'Alerts & review'}).click();
+  await page.locator('.back-link').filter({hasText:'Alerts'}).click();
   await expect(page).toHaveURL(url => url.pathname + url.search === '/overview/alerts?' + filter);
   await page.goto(detailPath!);
   page.on('dialog', dialog => dialog.accept());

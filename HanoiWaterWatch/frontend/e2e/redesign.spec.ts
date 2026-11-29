@@ -92,6 +92,73 @@ test('mobile station sheet expands and dismisses with explicit controls', async 
   await expect(page).not.toHaveURL(/station=/);
 });
 
+test('station inspector uses borderless reading rows and shortcut icons above labels', async ({ page }) => {
+  await page.goto('/map?station=' + station);
+  const sheet = page.getByRole('complementary', { name: 'Station details' });
+  const readings = sheet.locator('.inspect-readings > div');
+  await expect(readings).toHaveCount(4);
+  await expect(sheet.locator('.inspect-metadata')).toHaveCount(0);
+  const shortcuts = sheet.getByRole('navigation', { name: 'Station shortcuts' });
+  await expect(shortcuts.getByRole('link', { name: 'Dashboard' })).toHaveAttribute('href', '/stations/' + station + '/dashboard');
+  await expect(shortcuts.getByRole('link', { name: /^Alerts/ })).toHaveAttribute('href', '/alerts?station=' + station);
+
+  for (const width of [320, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    const rows = await readings.evaluateAll(cards => cards.map(card => {
+      const icon = card.querySelector('.inspect-reading-icon')!;
+      const glyph = getComputedStyle(icon.querySelector('svg')!);
+      const row = card.getBoundingClientRect();
+      const iconBox = icon.getBoundingClientRect();
+      const value = card.querySelector('.inspect-reading-value')!.getBoundingClientRect();
+      const status = card.querySelector('.inspect-reading-status')!.getBoundingClientRect();
+      const transparent = 'rgba(0, 0, 0, 0)';
+      return {
+        top: row.top, bottom: row.bottom, color: glyph.stroke, fill: glyph.fill,
+        inline: iconBox.right <= value.left && value.right <= status.left &&
+          [iconBox, value, status].every(box => Math.abs(box.y + box.height / 2 - row.y - row.height / 2) <= 1),
+        borderless: [card, icon].every(element => {
+          const style = getComputedStyle(element);
+          return style.backgroundColor === transparent && style.borderWidth === '0px' && style.outlineStyle === 'none';
+        }),
+      };
+    }));
+    expect(rows.map((row, index) => ({
+      inline: row.inline, borderless: row.borderless, ownRow: index === 0 || rows[index - 1].bottom <= row.top,
+    })), `Reading layout at ${width}px`).toEqual(
+      Array.from({ length: 4 }, () => ({ inline: true, borderless: true, ownRow: true })),
+    );
+    expect(new Set(rows.map(row => row.color)).size).toBe(4);
+    expect(rows.filter(row => row.fill === row.color)).toHaveLength(2);
+    expect(await shortcuts.getByRole('link').evaluateAll(links => links.every(link => {
+      const icon = link.querySelector('svg')!.getBoundingClientRect();
+      const label = link.querySelector('span')!.getBoundingClientRect();
+      const card = link.getBoundingClientRect();
+      return icon.bottom <= label.top && Math.abs(icon.x + icon.width / 2 - card.x - card.width / 2) <= 1 &&
+        Math.abs(label.x + label.width / 2 - card.x - card.width / 2) <= 1;
+    }))).toBe(true);
+  }
+  const dashboard = shortcuts.getByRole('link', { name: 'Dashboard' });
+  const alerts = shortcuts.getByRole('link', { name: /^Alerts/ });
+  for (const [shortcut, color, tint] of [
+    [dashboard, 'rgb(43, 120, 173)', 'rgb(228, 240, 248)'],
+    [alerts, 'rgb(192, 57, 43)', 'rgb(251, 233, 231)'],
+  ] as const) {
+    await expect(shortcut.locator('svg')).toHaveCSS('stroke', color);
+    await expect(shortcut.locator('svg')).toHaveCSS('fill', 'none');
+    await shortcut.hover();
+    await expect(shortcut).toHaveCSS('background-color', tint);
+    await expect(shortcut).toHaveCSS('border-top-color', color);
+  }
+  await dashboard.focus();
+  await page.keyboard.press('Tab');
+  await expect(alerts).toBeFocused();
+  await expect(alerts).toHaveCSS('outline-color', 'rgb(192, 57, 43)');
+  const audit = await new AxeBuilder({ page }).include('.station-inspector')
+    .withTags(['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa']).analyze();
+  expect(audit.violations.filter(violation => ['critical', 'serious'].includes(violation.impact ?? ''))
+    .map(violation => violation.id)).toEqual([]);
+});
+
 test('workspace and sign-in fit the designated viewports, including landscape', async ({ page }) => {
   test.setTimeout(180_000);
   for (const path of pages) {

@@ -4,7 +4,7 @@ import { demoMode } from './features';
 import { useClock } from './clock';
 import { useTranslation } from 'react-i18next';
 import { AlertTriangle, CheckCircle2, WifiOff, Wrench, MinusCircle, AlertCircle, ArrowUpRight, Beaker, Wind, Waves, Thermometer } from 'lucide-react';
-const SENSOR_ICON: Record<string, typeof Beaker> = { ph: Beaker, do: Wind, turbidity: Waves, temp: Thermometer };
+export const SENSOR_ICON: Record<string, typeof Beaker> = { ph: Beaker, do: Wind, turbidity: Waves, temp: Thermometer };
 import { Link } from 'react-router-dom';
 import visuals from '../../shared/registry/status_visuals.json';
 import sensorTypes from '../../shared/registry/sensor_types.json';

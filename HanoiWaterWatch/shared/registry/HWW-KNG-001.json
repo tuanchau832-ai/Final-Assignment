@@ -3,8 +3,8 @@
   "station": {
     "code": "HWW-KNG-001",
     "name": {
-      "en": "Kim Ngưu River, demo station 1",
-      "vi": "Sông Kim Ngưu, trạm mô phỏng 1"
+      "en": "Kim Ngưu River",
+      "vi": "Sông Kim Ngưu"
     },
     "river": "Kim Ngưu",
     "location": {

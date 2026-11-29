@@ -12,6 +12,7 @@ const labels = {
   close: ['Close station details', 'Đóng chi tiết trạm'], river: ['River', 'Sông'],
   latest: ['Latest simulated readings', 'Số liệu mô phỏng mới nhất'],
   trend: ['Last 15 minutes', '15 phút gần nhất'], active: ['Active alerts', 'Cảnh báo hiện tại'],
+  stationLinks: ['Station shortcuts', 'Lối tắt của trạm'],
   show: ['Show on map', 'Hiện trên bản đồ'], locations: ['Illustrative locations', 'Vị trí minh họa'],
   offline: ['Street tiles unavailable. Station coordinates remain visible.', 'Bản đồ đường phố không khả dụng. Vẫn hiển thị tọa độ trạm.'],
   retry: ['Retry', 'Thử lại'], grid: ['Coordinate grid', 'Lưới tọa độ'], updated: ['Latest frame', 'Khung mới nhất'],

@@ -59,6 +59,12 @@ Depends on NW-02–NW-06.
 - [ ] From `frontend/`, run `npm.cmd test`, `npm.cmd run build` and `npm.cmd run test:e2e` on Windows, or their `npm` equivalents elsewhere. Verify the built demo separately with the repo’s test setup, and ensure the standard build contains no demo provider/dataset. Review intentionally changed route/notification assertions and rerun the remaining broad browser failures. Run `git diff --check`.
 - [ ] Record real results and blockers in PROGRESS.md. Run guest-to-admin journey checks, responsive/accessibility checks and regressions for login, map/search, model, Dashboard, review and provenance. Keep physical keyboard, manual assistive-technology or other external checks open until exercised. Update task status and leave the next action in the checkpoint.
 
+## Station inspector · 29 November 2026
+
+- [x] Use filled sensor icons on the left of the latest reading values and status. Remove the separate station metadata block and center the Dashboard and Alerts shortcuts with their icons above the labels. Verify both action links and the layout at 320 and 1440 px.
+- [x] Update the latest readings to one borderless row per sensor with color on the glyph and a transparent icon background. Verify at 320 and 1440 px.
+- [x] Give the Dashboard and Alerts shortcuts blue and red outline icons respectively. Verify hover and keyboard focus.
+
 ## Prior implementation checklist
 
 Historical checkmarks apply to the earlier product behavior. Some checked tasks describe navigation or screens that the latest revision retires. Retain their evidence and use NW-01–NW-07 to track the new acceptance criteria. In the original checklist, M-01–M-03 appear in two revisions. Refer to the revision heading when citing those IDs.

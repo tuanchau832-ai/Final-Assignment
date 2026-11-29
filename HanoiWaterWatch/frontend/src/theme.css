@@ -245,18 +245,8 @@ html body .entry-guest:hover { background: #dce9d1; }
 html body .entry-field:focus-within { border-color: var(--logo-blue); outline-color: var(--logo-blue); }
 html body .entry-disclosure svg { color: #9ccdf0; }
 
-/* ---------- map panel: latest readings as tiles ---------- */
-html body .inspect-readings { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-html body .inspect-readings > div { display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; gap: 4px; padding: 10px 12px; min-width: 0; background: #f4f7f2; border: 0; border-left: 3px solid var(--logo-green); border-radius: 10px; }
-html body .inspect-readings > div:has(.status-abnormal) { background: var(--ww-red-t); border-left-color: var(--ww-red); }
-html body .inspect-readings > div:has(:is(.status-unavailable, .status-offline, .status-sensor_fault)) { border-left-color: #b8c2b9; }
-html body .inspect-readings dt { color: var(--ww-muted); font-size: 12.5px; font-weight: 600; }
-html body .inspect-readings dd { margin: 0; text-align: left; overflow-wrap: normal; white-space: nowrap; color: var(--ww-ink); font-size: 22px; font-weight: 750; line-height: 1.15; }
-html body .inspect-readings dd small { font-size: 12px; font-weight: 500; color: var(--ww-muted); }
-html body .inspect-readings .inspect-reading-status { font-size: 12px; font-weight: 600; }
-html body .station-inspector { overflow-x: hidden; }
-
 /* ---------- map controls ---------- */
+html body .station-inspector { overflow-x: hidden; }
 html body .map-tools-trigger { background: var(--ww-green); color: #fff; }
 html body .map-tools-trigger:hover, html body .map-tools-trigger[aria-expanded=true] { background: #355a1b; color: #fff; }
 html body .floating-icon[aria-expanded=true] { color: var(--ww-green); background: var(--ww-green-t); }

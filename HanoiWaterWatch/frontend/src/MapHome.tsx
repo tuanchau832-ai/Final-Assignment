@@ -2,11 +2,11 @@ import { useEffect, useRef, useState } from 'react';
 import { useQueries } from '@tanstack/react-query';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { ArrowUpRight, ChevronDown, ChevronUp, Filter, Layers, List, MapPin, Search, X, BookOpen, SlidersHorizontal, Plus, Minus, LocateFixed, FlaskConical, ArrowLeft } from 'lucide-react';
+import { ArrowUpRight, ChevronDown, ChevronUp, Filter, Layers, List, MapPin, Search, X, BookOpen, SlidersHorizontal, Plus, Minus, LocateFixed, FlaskConical, ArrowLeft, ChartColumn, TriangleAlert, Waves } from 'lucide-react';
 import { api, useAlerts, useHistory } from './api';
 import { useNetworkStations } from './useNetworkStations';
 import { displayCurrent, formatShortTime, formatTime, formatValue, rollingWindow } from './domain';
-import { Clock, Source, StatusBadge, useText } from './common';
+import { SENSOR_ICON, Source, StatusBadge, useText } from './common';
 import { demoMode } from './features';
 import { useClock } from './clock';
 import type { Snapshot, Station, Status } from './types';
@@ -57,28 +57,37 @@ function Inspector({ station, state, disconnected, loading, close, retry, channe
     <h2 tabIndex={-1} ref={ref}>{text(station.name)}</h2>
     <div className="inspect-status"><StationLifecycle lifecycle={station.lifecycle}/><StatusBadge status={snapshotStatus(state, disconnected)}/>{station.data_mode === 'planned' ? <small>{t('planned')}</small> : <Source state={state}/>}</div>
     <div className="inspect-body">
-      <dl className="inspect-metadata"><div><dt>{label('river')}</dt><dd>{station.river}</dd></div>
-        <div><dt>{label('coords')}</dt><dd>{station.location.lat.toFixed(3)}° N · {station.location.lng.toFixed(3)}° E</dd></div>
-        <div><dt>{t('lastFrame')}</dt><dd><Clock at={state?.last_frame_at}/></dd></div></dl>
       {disconnected && <p className="inspect-warning" role="status">{label('stale')} <button onClick={retry}>{label('retry')}</button></p>}
       {loading && <p aria-busy="true">{t('loading')}</p>}
-      <section className="inspect-section"><h3>{label('latest')}</h3>
-        {sensors.length ? <dl className="inspect-readings">{sensors.map(sensor => <div key={sensor.uid}>
-          <dt>{text(sensorType(sensor.channel)?.label)}</dt>
-          <dd>{formatValue(displayCurrent(sensor.value, sensor.status, disconnected), sensor.decimals, i18n.language)} <small>{sensorType(sensor.channel)?.unit_display || sensor.unit}</small></dd>
-          <dd className="inspect-reading-status"><StatusBadge status={disconnected ? 'unavailable' : sensor.status}/></dd>
-        </div>)}</dl> : <p>{t('noData')}</p>}
+      <section className="inspect-section inspect-latest"><h3>{label('latest')}</h3>
+        {sensors.length ? <dl className="inspect-readings">{sensors.map(sensor => {
+          const type = sensorType(sensor.channel), name = text(type?.label) || sensor.channel;
+          const Icon = SENSOR_ICON[sensor.channel] || Waves;
+          return <div key={sensor.uid} data-channel={sensor.channel}>
+            <dt className="inspect-reading-icon" title={name}>
+              <Icon size={19} strokeWidth={2.5}
+                fill={sensor.channel === 'ph' || sensor.channel === 'temp' ? 'currentColor' : 'none'} aria-hidden="true"/>
+              <span className="sr-only">{name}</span>
+            </dt>
+            <dd className="inspect-reading-value">{formatValue(displayCurrent(sensor.value, sensor.status, disconnected), sensor.decimals, i18n.language)} <small>{type?.unit_display || sensor.unit}</small></dd>
+            <dd className="inspect-reading-status"><StatusBadge status={disconnected ? 'unavailable' : sensor.status}/></dd>
+          </div>;
+        })}</dl> : <p>{t('noData')}</p>}
       </section>
       {previewChannel && <Trend code={station.code} channel={previewChannel}/>}
       <section className="inspect-section"><h3>{label('active')}</h3>
         {alerts.isError || alerts.isPaused ? <p>{t('error')} <button onClick={() => void alerts.refetch()}>{label('retry')}</button></p>
           : alerts.isLoading ? <p>{t('loading')}</p> : alerts.data?.items.length
             ? alerts.data.items.map(alert => <Link className="inspect-alert" to={'/alerts' + stationQuery} key={alert.id}>{text(alert.rule_name)} · {alert.severity}<ArrowUpRight size={14}/></Link>) : <p>{t('noAlerts')}</p>}
+        <nav className="inspect-links" aria-label={label('stationLinks')}>
+          <Link className="inspect-dashboard-link" to={'/stations/' + station.code + '/dashboard'}>
+            <ChartColumn size={20} aria-hidden="true"/><span>{t('dashboard')}</span>
+          </Link>
+          <Link className="inspect-alerts-link" to={'/alerts' + stationQuery}>
+            <TriangleAlert size={20} aria-hidden="true"/><span>{t('alerts')}</span>
+          </Link>
+        </nav>
       </section>
-      <nav className="inspect-links" aria-label={label('details')}>
-        <Link to={'/stations/' + station.code + '/dashboard'}>{t('dashboard')} <ArrowUpRight/></Link>
-        <Link to={'/alerts' + stationQuery}>{t('alerts')} <ArrowUpRight/></Link>
-      </nav>
     </div>
   </aside>;
 }
