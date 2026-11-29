@@ -109,7 +109,7 @@ Website là một trang duy nhất, chuyển mục bằng hash (`#trang` hoặc 
 
 ### 5.1 Home
 
-1. **Banner:** tên dự án, câu khẳng định, hai nút (Read the summary, Try the live demo), bốn số nhanh (3 trạm thí điểm, 2 giây mỗi lần đo, 3 lần xấu thì báo, lab kiểm trước khi phạt). Phía sau là bản đồ 3D: Sông Hồng, Đuống, Nhuệ, Tô Lịch, Kim Ngưu và 10 trạm minh hoạ. Lần lượt từng trạm phát hiện xả thải, chuyển đỏ, hiện vòng 1 km, điện thoại người dân đỏ lên, cơ quan nhận tin, thanh tra đi lấy mẫu, sông sạch lại.
+1. **Banner:** tên dự án, câu khẳng định, hai nút (Read the summary, Try the live demo), bốn số nhanh (3 trạm thí điểm, 2 giây mỗi lần đo, 3 lần xấu thì báo, lab kiểm trước khi phạt). Phía sau là bản đồ 3D: Sông Hồng, Đuống, Nhuệ, Tô Lịch, Kim Ngưu và 3 trạm thí điểm trên sông Tô Lịch, đúng các điểm trong Rollout plan: TL-01 Cầu Mới, TL-02 Cầu Dậu, TL-03 Thanh Liệt. Lần lượt từng trạm phát hiện xả thải, chuyển đỏ, nước phía hạ lưu đỏ theo, hiện vùng cảnh báo 1 km và tín hiệu bay tới cơ quan (Department).
 2. **Summary:** câu hỏi thiết kế và bảng Problem, Solution, Who benefits, Pilot cost, Status.
 3. **Why it matters:** bốn con số
    - 30% nước thải sinh hoạt hằng ngày của Hà Nội được xử lý (VnExpress, 2024)
@@ -232,7 +232,7 @@ Có thêm phần Teamwork declaration (ai làm gì).
 
 ## 6. Live demo
 
-Ba thành phần trên trang Solution dùng chung một trạm mô phỏng **NH-04, sông Nhuệ**. Simulator là nguồn dữ liệu duy nhất.
+Ba thành phần trên trang Solution dùng chung một trạm mô phỏng **TL-02, sông Tô Lịch, Cầu Dậu** (trạm giữa trong ba trạm thí điểm). Bản đồ trong điện thoại hiện cả ba trạm TL-01, TL-02, TL-03. Simulator là nguồn dữ liệu duy nhất.
 
 ```text
  Nút Discharge / Spike / Reset ──sim-cmd──► Simulator ESP32 (iframe)
@@ -254,7 +254,7 @@ Ba thành phần trên trang Solution dùng chung một trạm mô phỏng **NH-
 | TDS (ppm) | 400 | 1400 |
 | Nhiệt độ (°C) | 27.4 | 29.5 |
 
-- Đọc mỗi 2 giây; gửi MQTT giả lập mỗi 15 giây lên topic `ww/NH-04/readings`.
+- Đọc mỗi 2 giây; gửi MQTT giả lập mỗi 15 giây lên topic `ww/TL-02/readings`.
 - Chế độ: Normal, Spill, Random, Manual (kéo thanh trượt hoặc gõ số). Tốc độ x1, x3, x10. Có Pause, Reset, Serial Monitor, tab MQTT.
 - Lần đo vượt ngưỡng thứ 1 và 2 là cảnh báo vàng, lần thứ 3 liên tiếp là báo đỏ. Một lần đo trong ngưỡng sẽ đưa bộ đếm về 0.
 
@@ -372,7 +372,6 @@ Biến màu nằm trong [base.css](website/src/styles/base.css).
 - Footer có link "Considerations" (trỏ tới mục 4) và chưa có link Recommendations.
 - Teamwork declaration đã bỏ khỏi menu Resources, vẫn còn ở trang Team và footer.
 - Journey map hiện là dòng thời gian 5 mốc, chưa có hành động, điểm tiếp xúc, cảm xúc, khó khăn, cơ hội.
-- Bản đồ trang chủ vẽ 10 trạm trong khi thí điểm là 3 trạm; nên nói rõ là minh hoạ nếu bị hỏi.
 - Trên điện thoại, nhãn trong trạm 3D đè lên nhau.
 - Trong `nav.css` còn hai dòng hiệu ứng menu bị comment; kiểu đang dùng nằm ở `ux.css`.
 - [summary.md](docs/website/summary.md) còn mô tả cũ ở phần demo (nút "Demo" ở mục "Try it") và danh sách tính năng.

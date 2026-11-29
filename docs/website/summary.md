@@ -23,7 +23,7 @@ Báo cáo cuối kỳ của **Group One** (6 thành viên), môn *Communication 
 ## 2. Từng trang
 
 ### Home
-- Banner là bản đồ 3D các sông Hà Nội với 10 trạm: một trạm đếm 3 lần đo xấu rồi chuyển đỏ, vệt ô nhiễm chảy xuôi dòng, một điện thoại của người dân trong vòng 1 km chuyển đỏ, cảnh báo tới cơ quan và thanh tra đến lấy mẫu.
+- Banner là bản đồ 3D các sông Hà Nội với 3 trạm thí điểm trên sông Tô Lịch (TL-01 Cầu Mới, TL-02 Cầu Dậu, TL-03 Thanh Liệt): lần lượt một trạm đếm 3 lần đo xấu rồi chuyển đỏ, nước hạ lưu đỏ theo, hiện vùng cảnh báo 1 km và cảnh báo tới cơ quan.
 - Câu hỏi thiết kế đặt cạnh bảng tóm tắt (Problem, Solution, Who benefits, Pilot cost, Status).
 - Bốn con số "vì sao quan trọng":
   - Chỉ khoảng 30% nước thải sinh hoạt hàng ngày của Hà Nội (khoảng 1 triệu m³) được xử lý.
@@ -110,7 +110,7 @@ Trang đi theo 7 bước: Rollout plan → Operation → Cost analysis → Risks
 | Nhà máy phản đối | Possible, tác động cao | Lab xác nhận trước khi phạt, cụm công nghiệp dùng cảnh báo để sửa xử lý |
 | Khoảng cách số | Possible, tác động vừa | SMS và loa phường, chữ lớn, nhãn tiếng Việt |
 
-- **Hành trình người dùng:** bà Lan, 58 tuổi, nuôi cá ở Thanh Trì. 02:00 nước thải vào sông Nhuệ phía trên ao; 02:01 trạm NH-04 thấy oxy giảm 3 lần liên tiếp; 02:02 điện thoại nhận SMS "đừng bơm nước sông đêm nay"; 06:00 bà đóng cổng ao, cá sống sót; ngày 2 thanh tra lấy mẫu gửi lab để xác nhận nguồn.
+- **Hành trình người dùng:** bà Lan, 58 tuổi, nuôi cá ở Thanh Trì. 02:00 nước thải vào sông Nhuệ phía trên ao; 02:01 trạm TL-02 thấy oxy giảm 3 lần liên tiếp; 02:02 điện thoại nhận SMS "đừng bơm nước sông đêm nay"; 06:00 bà đóng cổng ao, cá sống sót; ngày 2 thanh tra lấy mẫu gửi lab để xác nhận nguồn.
 - **Khuyến nghị tiếp theo:**
   - Chốt báo giá, đơn vị vận hành và bên trả phí.
   - Chứng minh một trạm chạy tốt ngoài hiện trường.

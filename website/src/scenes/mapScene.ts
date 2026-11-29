@@ -1,7 +1,7 @@
 // @ts-nocheck  (ported from the design prototype; typed loosely on purpose)
 /* Home banner: a 3D map of Hanoi. The Red River, Đuống, Nhuệ, Tô Lịch and Kim Ngưu flow between city
-   blocks laid out along streets, with two quiet ring roads. The three pilot stations (Nhuệ, Tô Lịch,
-   Kim Ngưu, as in the app) stand on outfalls. In turn one station finds a discharge and the
+   blocks laid out along streets, with two quiet ring roads. The three pilot stations stand on
+   Tô Lịch outfalls near Cầu Mới, Cầu Dậu and Cầu Thanh Liệt, the sites in the rollout plan. In turn one station finds a discharge and the
    scene plays a calm version of the response: 3 readings over the limit -> the station and the water
    downstream turn red, a faint 1 km alert area appears and the alert arcs over the city to the Department,
    which stands apart from all three rivers so the signal never runs along a river or behind the tower. */
@@ -34,11 +34,11 @@ export const MapScene = class {
     ];
     const blob = (cx, cy, rx, ry, n = 36, j = .14) => Array.from({ length: n }, (_, i) => { const a = i / n * Math.PI * 2, k = 1 + (this.rnd() - .5) * j; return { x: cx + Math.cos(a) * rx * k, y: cy + Math.sin(a) * ry * k }; });
     this.lakes = [{ pts: blob(.455, .235, .052, .038) }, { pts: blob(.60, .405, .007, .012, 16, .08) }, { pts: blob(.53, .33, .012, .008, 16, .1) }, { pts: blob(.5, .79, .016, .011, 20, .12) }, { pts: blob(.27, .2, .014, .01, 20, .12) }, { pts: blob(.9, .52, .02, .014, 20, .2) }, { pts: blob(-.2, .6, .03, .02, 24, .2) }, { pts: blob(.12, .98, .025, .016, 24, .2) }];
-    // the three pilot stations, one per river, as in the HanoiWaterWatch app
-    const st = [[2, .224, .526, 'NH-04'], [3, .372, .593, 'TL-06'], [4, .577, .513, 'KN-01']];
-    this.stations = st.map(([ri, x, y, id]) => {
+    // the three pilot stations, all on the Tô Lịch as in the rollout plan: Cầu Mới, Cầu Dậu, Cầu Thanh Liệt (north to south)
+    const st = [[3, .312, .40, 'TL-01', 'Cầu Mới'], [3, .37, .59, 'TL-02', 'Cầu Dậu'], [3, .455, .74, 'TL-03', 'Thanh Liệt']];
+    this.stations = st.map(([ri, x, y, id, place]) => {
       const r = this.rivers[ri], sl = this.nearL(r, x, y), q = this.at(r, sl);
-      return { id, ri, sl, river: r.name, x: q.x + q.nx * (r.hw + .006), y: q.y + q.ny * (r.hw + .006), ph: this.rnd() };
+      return { id, place, ri, sl, river: r.name, x: q.x + q.nx * (r.hw + .006), y: q.y + q.ny * (r.hw + .006), ph: this.rnd() };
     });
     this.hq = { x: .44, y: .39 };
     this.water = (x, y, m) => this.rivers.some(r => r.p.some((q, i) => i && this.segD(x, y, r.p[i - 1], q) < r.hw + m)) || this.lakes.some(l => this.inPoly(x, y, l.pts, m));
@@ -188,7 +188,7 @@ export const MapScene = class {
     g = c.createLinearGradient(0, 0, 0, H * .3); g.addColorStop(0, 'rgba(74,159,216,.12)'); g.addColorStop(1, 'rgba(74,159,216,0)'); c.fillStyle = g; c.fillRect(0, 0, W, H * .3);
     // labels
     c.font = `italic 600 ${Math.round(12 + 2 * u)}px "Source Serif 4", Georgia, serif`; c.fillStyle = 'rgba(170,215,240,.8)'; c.textAlign = 'center';
-    for (const r of this.rivers) { if (this.stations.some(q => q.river === r.name)) continue; const [x, y] = this.P(r.lab[0], r.lab[1]); if (x > 40 && x < W - 40 && y > 30 && y < H - 10) c.fillText(r.name, x, y); }
+    for (const r of this.rivers) { const [x, y] = this.P(r.lab[0], r.lab[1]); if (x > 40 && x < W - 40 && y > 30 && y < H - 10) c.fillText(r.name, x, y); }
     { const [x, y] = this.P(.455, .235); c.fillText('Hồ Tây', x, y + 4); }
     // edge vignette
     g = c.createRadialGradient(W * .6, H * .55, Math.min(W, H) * .35, W * .6, H * .55, Math.max(W, H) * .85);
@@ -362,10 +362,15 @@ export const MapScene = class {
     const [lx, ly] = this.P(s.x, s.y, H0 + .1);
     c.globalCompositeOperation = 'lighter'; gr = c.createRadialGradient(lx, ly, 0, lx, ly, (act ? 20 : 12) * sz); gr.addColorStop(0, `rgba(${col},${act ? blink : .8})`); gr.addColorStop(1, `rgba(${col},0)`); c.fillStyle = gr; c.fillRect(lx - 20 * sz, ly - 20 * sz, 40 * sz, 40 * sz); c.globalCompositeOperation = 'source-over';
     c.fillStyle = '#fff'; c.beginPath(); c.arc(lx, ly, Math.max(2, 2.8 * sz), 0, 7); c.fill();
-    // name tag: river and station ID, so the three pilot stations are easy to find
-    const u = Math.max(.8, Math.min(1.1, sz)), txt = state === 'alert' ? `${s.river} · Alert` : s.river;
+    // name tag: station ID and place, so the three pilot stations are easy to tell apart
+    const u = Math.max(.8, Math.min(1.1, sz)), txt = state === 'alert' ? `${s.id} · Alert` : `${s.id} · ${s.place}`;
     c.font = `600 ${Math.round(12 * u)}px "Public Sans", Arial, sans-serif`; c.textAlign = 'left';
-    const w = c.measureText(txt).width + 22 * u, h = 20 * u, px = lx - w / 2, py = ly - h - 12 * u;
+    const w = c.measureText(txt).width + 22 * u, h = 20 * u, py = ly - h - 12 * u;
+    let px = lx - w / 2;
+    // on narrow screens a tag can land on the Department's tag: slide it to the side that has room
+    const T = this.hqTag;
+    if (T && px < T.x + T.w + 4 && px + w > T.x - 4 && py < T.y + T.h + 4 && py + h > T.y - 4) px = lx < T.x + T.w / 2 ? T.x - w - 6 : T.x + T.w + 6;
+    px = Math.max(6, Math.min(this.W - w - 6, px));
     c.fillStyle = state === 'alert' ? '#ff6b57' : 'rgba(4,13,24,.9)'; c.strokeStyle = hex; c.lineWidth = 1.3; this.pill(c, px, py, w, h, 5 * u); c.fill(); c.stroke();
     c.fillStyle = state === 'alert' ? '#fff' : hex; c.beginPath(); c.arc(px + 9 * u, py + h / 2, 3 * u, 0, 7); c.fill();
     c.fillStyle = state === 'alert' ? '#fff' : '#eef5f9'; c.fillText(txt, px + 16 * u, py + h / 2 + 4 * u);

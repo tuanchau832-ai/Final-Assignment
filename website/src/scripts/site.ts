@@ -214,7 +214,7 @@ const onState = s => {
   const ab = $('#appBadge'); ab.textContent = s.alert ? '1 alert' : 'All clear'; ab.className = 'badge' + (s.alert ? ' bad' : '');
   $('#appAlert').classList.toggle('show', !!s.alert);
   if (s.alert) $('#alertTime').textContent = `${hh}:${mm}`;
-  if (!prev || s.sim < prev.sim - 1) { log.innerHTML = ''; say('Station NH-04 online. Reading every 2 seconds.', 'ok'); }
+  if (!prev || s.sim < prev.sim - 1) { log.innerHTML = ''; say('Station TL-02 (Cầu Dậu) online. Reading every 2 seconds.', 'ok'); }
   else if (s.alert && !prev.alert) say('ALERT sent to the Department dashboard and nearby residents', 'bad');
   else if (s.cnt > prev.cnt && !s.alert) say(`Outside limit (${s.cnt}/3): pH ${v.ph.toFixed(1)}, DO ${v.do.toFixed(1)} mg/L, ${Math.round(v.turb)} NTU`, 'bad');
   else if (s.cnt === 0 && (prev.cnt > 0 || prev.alert)) say(prev.alert ? 'Back within limits: alert cleared' : 'Back within limits: single spike ignored, no alert', 'ok');

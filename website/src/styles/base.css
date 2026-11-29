@@ -83,3 +83,8 @@ button{font:inherit;color:inherit}
 .num{font-family:var(--display);font-weight:600;line-height:1;letter-spacing:-.01em;white-space:nowrap}
 .mono{font-family:var(--mono)}
 
+
+/* browsers without light-dark() (Safari before 17.5): use the light palette instead of losing every colour */
+@supports not (color: light-dark(#000, #fff)) {
+  :root{--bg:#f2f5f8;--surface:#ffffff;--surface-2:#e6edf3;--ink:#0e1e2c;--ink-2:#4a5c6b;--line:#d4dde5;--blue-ink:#1d6fa5;--lime-ink:#4e7a2e;--coral-ink:#b3341f;--teal-ink:#17606f;--amber-ink:#8a5a07}
+}
