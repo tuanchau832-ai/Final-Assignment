@@ -200,15 +200,7 @@ export default function MapHome() {
       <div className="map-stage">
         <StationMap stations={shown.map(s => s.station)} states={shown.map(s => snapshots[s.i])} network={stations}
           selected={selected?.code} onSelect={showStation} onMap={setMap} streets={streets} markers={pins} counts={counts}/>
-        <div className="map-readout">
-          <h1>{label('title')}</h1>
-          <span>{registry.data ? shown.length + ' / ' + stations.length + ' ' + label('matching') : t('loading')}</span>
-          {latest && <span className="map-fresh">{label('updated')} <time dateTime={latest} title={formatTime(latest, i18n.language)}>{formatShortTime(latest, i18n.language)} ICT</time></span>}
-          <div className="map-provenance" role="note"><details>
-            <summary><FlaskConical size={13} aria-hidden="true"/>{t('source')}</summary>
-            <p>{demoMode ? t('demoExplanation') : t('banner')}</p>
-          </details></div>
-        </div>
+        
         {demoMode && <div className="demo-map-flag"><FlaskConical size={14} aria-hidden="true"/>{t('demoIndicator')}</div>}
         <div className="map-list-control" ref={searchGroup}>
           <IconButton ref={searchButton} className="station-search-trigger" aria-label={t('stationSearch')} title={label('list')}
