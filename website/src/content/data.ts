@@ -1,15 +1,15 @@
 // @ts-nocheck  (ported from the design prototype; typed loosely on purpose)
 /* Figures and lists behind the charts and cards: criteria, options, costs, life cycle, team. */
 export const CRIT = [
-  { k: 'Timely', w: 25, c: '#c8f169', d: 'Detects a limit breach and alerts within minutes, day or night.', why: 'Discharges happen at night; lab tests take five days.' },
-  { k: 'Traceable', w: 20, c: '#4a9fd8', d: 'Links every reading to one outfall, a time and a calibration record; a lab sample confirms before any fine.', why: 'Authorities need evidence that holds up.' },
-  { k: 'Reliable', w: 20, c: '#2f8f83', d: 'Keeps false alarms rare and flags faulty or missing readings.', why: 'Residents ignore alerts that are often wrong.' },
-  { k: 'Clear for residents', w: 15, c: '#f2a541', d: 'Vietnamese language, colour paired with text and symbols, readable by older users.', why: 'The people most affected are often the least digital.' },
-  { k: 'Durable', w: 10, c: '#8ea6b8', d: 'Survives dirty water, plastics and floods, runs on solar power and stores data offline.', why: 'Outfalls flood in the rainy season.' },
-  { k: 'Affordable', w: 10, c: '#ff9b8a', d: 'Low enough cost per site to cover many outfalls, including upkeep.', why: 'The city budget is already stretched.' }
+  { k: 'Timely', w: 25, c: '#c8f169', d: 'Alerts within minutes of a breach, day or night.', why: 'Discharges happen at night; lab tests take five days.' },
+  { k: 'Traceable', w: 20, c: '#4a9fd8', d: 'Ties each reading to one outfall and time; a lab sample confirms before any fine.', why: 'Authorities need evidence that holds up.' },
+  { k: 'Reliable', w: 20, c: '#2f8f83', d: 'Rare false alarms; faulty or missing readings flagged.', why: 'Residents ignore alerts that are often wrong.' },
+  { k: 'Clear for residents', w: 15, c: '#f2a541', d: 'Vietnamese text, colour plus symbols, readable by older users.', why: 'The people most affected are often the least digital.' },
+  { k: 'Durable', w: 10, c: '#8ea6b8', d: 'Survives dirty water and floods; solar powered; stores data offline.', why: 'Outfalls flood in the rainy season.' },
+  { k: 'Affordable', w: 10, c: '#ff9b8a', d: 'Cheap enough per site, upkeep included, to cover many outfalls.', why: 'The city budget is already stretched.' }
 ];
 export const OPTS = [
-  { k: 'A · Sensor stations', s: [5, 5, 4, 4, 3, 3], r: ['Reads every 2 s; alerts in minutes', 'One station per outfall', 'Three-reading rule; probes can drift', 'Colour map plus SMS', 'Fouling and floods need care', 'About ₫13.9 million in listed parts per site; installation and upkeep still to be quoted'] },
+  { k: 'A · Sensor stations', s: [5, 5, 4, 4, 3, 3], r: ['Reads every 2 s; alerts in minutes', 'One station per outfall', 'Three-reading rule; probes can drift', 'Colour map plus SMS', 'Fouling and floods need care', 'About ₫13.9 million in parts per site, plus upkeep'] },
   { k: 'B · Test kits and app', s: [2, 2, 2, 4, 5, 4], r: ['Only when a volunteer tests', 'Tests river water, not outfalls', 'Kit accuracy and training vary', 'Residents take part directly', 'Kits are simple', 'Kits are cheap'] },
   { k: 'C · Manual sampling', s: [1, 3, 5, 2, 4, 2], r: ['Days between visits, plus lab time', 'Samples one outfall, if it is the right one', 'Laboratory accuracy', 'Results rarely reach residents', 'No equipment left on site', 'Staff time grows with every site'] }
 ];
@@ -26,12 +26,12 @@ export const BUILD = [
   { n: 'Four cable glands', s: 'PG13.5, fit to be checked · Đại Hòa Phú (n.d.)', p: 4 * 3175 }
 ];
 export const LIFE = [
-  { k: 'Materials', imp: 'Electronics and the lead-acid battery use metals and plastics.', who: 'Component suppliers', act: 'Choose RoHS-compliant parts, a stainless cage and a recyclable enclosure.' },
-  { k: 'Assembly', imp: 'Assembly uses energy and creates offcuts and packaging.', who: 'Project team, local workshops', act: 'Assemble in Hanoi to cut shipping and support local jobs.' },
-  { k: 'Transport', imp: 'Short trips by van; each station weighs only a few kilograms.', who: 'Project team', act: 'Group installations by district to cut trips.' },
-  { k: 'Installation', imp: 'Work on embankment walls beside traffic and water.', who: 'Drainage company, ward committees, residents', act: 'Agree access, follow safety rules and tell residents before work starts.' },
-  { k: 'Use', imp: 'Solar powered, but needs service trips and calibration chemicals.', who: 'Inspectors, residents, factories', act: 'Collect used calibration fluid and plan visits by route.' },
-  { k: 'End of life', imp: 'Retired boards become e-waste; AGM batteries need suitable lead-acid collection.', who: 'Certified recycler, the Department', act: 'Replace parts only as needed; recycle boards and batteries; reuse cages.' }
+  { k: 'Materials', imp: 'Electronics and the lead-acid battery use metals and plastics.', who: 'Component suppliers', act: 'RoHS-compliant parts, a stainless cage, a recyclable enclosure.' },
+  { k: 'Assembly', imp: 'Energy, offcuts and packaging.', who: 'Project team, local workshops', act: 'Assemble in Hanoi to cut shipping.' },
+  { k: 'Transport', imp: 'Short van trips; a station weighs a few kilograms.', who: 'Project team', act: 'Group installations by district.' },
+  { k: 'Installation', imp: 'Work on embankments beside traffic and water.', who: 'Drainage company, wards, residents', act: 'Agree access, follow safety rules, notify residents first.' },
+  { k: 'Use', imp: 'Service trips and calibration chemicals.', who: 'Inspectors, residents, factories', act: 'Collect used calibration fluid; plan visits by route.' },
+  { k: 'End of life', imp: 'Boards become e-waste; AGM batteries need lead-acid collection.', who: 'Certified recycler, the Department', act: 'Recycle boards and batteries; reuse cages.' }
 ];
 export const TEAM = [
   { n: 'Nguyễn Gia Ngân', ph: 'img/team/ngan.jpg', f: 'Industrial wastewater', b: 'Researched how industrial wastewater affects water quality in Hanoi, from COD and BOD₅ in the Tô Lịch to metals in river sediments.', contribution: 'Redesigned the resident app interface for P2 version 2, researched industrial wastewater for the Background, and checked the website against the brief.', evidence: '#appendices-ai' },

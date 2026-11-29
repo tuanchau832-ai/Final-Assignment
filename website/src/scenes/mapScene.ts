@@ -1,10 +1,10 @@
 // @ts-nocheck  (ported from the design prototype; typed loosely on purpose)
 /* Home banner: a 3D map of Hanoi. The Red River, Đuống, Nhuệ, Tô Lịch and Kim Ngưu flow between city
-   blocks laid out along streets, with ring roads and traffic. The three pilot stations (Nhuệ, Tô Lịch,
+   blocks laid out along streets, with two quiet ring roads. The three pilot stations (Nhuệ, Tô Lịch,
    Kim Ngưu, as in the app) stand on outfalls. In turn one station finds a discharge and the
-   scene plays the response: 3 readings over the limit -> alert; a 1 km circle appears and one resident's
-   phone turns red; the alert reaches the Department; an inspector drives out for a lab sample; the
-   river clears. */
+   scene plays a calm version of the response: 3 readings over the limit -> the station and the water
+   downstream turn red, a faint 1 km alert area appears and the alert arcs over the city to the Department,
+   which stands apart from all three rivers so the signal never runs along a river or behind the tower. */
 export const MapScene = class {
   constructor(cv) {
     this.cv = cv; this.c = cv.getContext('2d');
@@ -40,7 +40,7 @@ export const MapScene = class {
       const r = this.rivers[ri], sl = this.nearL(r, x, y), q = this.at(r, sl);
       return { id, ri, sl, river: r.name, x: q.x + q.nx * (r.hw + .006), y: q.y + q.ny * (r.hw + .006), ph: this.rnd() };
     });
-    this.hq = { x: .585, y: .355 };
+    this.hq = { x: .44, y: .39 };
     this.water = (x, y, m) => this.rivers.some(r => r.p.some((q, i) => i && this.segD(x, y, r.p[i - 1], q) < r.hw + m)) || this.lakes.some(l => this.inPoly(x, y, l.pts, m));
     const dcF = (x, y) => Math.hypot(x - .52, (y - .48) * 1.15);
     this.fields = [];
@@ -54,7 +54,7 @@ export const MapScene = class {
     // ring roads and radial avenues; where they cross a river they read as bridges
     const ring = (cx, cy, rx, ry, a0 = 0) => Array.from({ length: 41 }, (_, i) => { const a = a0 + i / 40 * Math.PI * 2; return [cx + Math.cos(a) * rx, cy + Math.sin(a) * ry]; });
     const ray = (a, r0, r1) => Array.from({ length: 9 }, (_, i) => { const r = r0 + (r1 - r0) * i / 8; return [.48 + Math.cos(a) * r, .5 + Math.sin(a) * r * .9]; });
-    this.roads = [ring(.47, .5, .19, .15), ring(.46, .52, .34, .27, .4), ray(-.35, .08, 1.3), ray(.55, .08, 1.2), ray(1.75, .1, 1.2), ray(2.6, .1, 1.3), ray(3.6, .1, 1.3), ray(4.6, .1, 1.25)]
+    this.roads = [ring(.47, .5, .19, .15), ring(.46, .52, .34, .27, .4)]
       .map(pts => R(pts, .004, '', [0, 0]));
     const nearRoad = (x, y, m) => this.roads.some(r => r.p.some((q, i) => i && this.segD(x, y, r.p[i - 1], q) < m));
     // street grid: blocks of buildings separated by streets, denser and taller toward the centre
@@ -76,16 +76,13 @@ export const MapScene = class {
         if (Math.hypot(bx - this.hq.x, by - this.hq.y) < .03 || this.stations.some(q => Math.hypot(bx - q.x, by - q.y) < .022)) continue;
         let h = (.05 + this.rnd() ** 2.2 * .42) * Math.max(.3, 1.3 - dc * 1.1);
         if (towers && this.rnd() < .45) h = .45 + this.rnd() * .75;
-        lots.push({ x: bx, y: by, w, d, h, lit: .15 + this.rnd() * .45, seed: Math.floor(this.rnd() * 1e6) });
+        lots.push({ x: bx, y: by, w, d, h, lit: .04 + this.rnd() * .16, seed: Math.floor(this.rnd() * 1e6) });
       }
       if (!lots.length) continue;
       this.blds.push(...lots);
       const [px, py] = fromG(i * BW, j * BD); this.blocks.push({ x: px, y: py });
       if (dens > .35 && this.rnd() < .55) { const [lx, ly] = fromG(i * BW + BW / 2, j * BD + BD / 2); if (!this.water(lx, ly, .004)) this.lamps.push({ x: lx, y: ly }); }
     }
-    // traffic: headlights and tail lights moving both ways along the main roads
-    this.cars = [];
-    this.roads.forEach((r, ri) => { const n = Math.round(r.L / .045); for (let i = 0; i < n; i++) this.cars.push({ ri, s: this.rnd() * r.L, v: (.02 + this.rnd() * .015) * (i % 2 ? 1 : -1), o: i % 2 ? .55 : -.55 }); });
     this.flow = [];
     this.rivers.forEach((r, ri) => {
       const wide = ri < 2, lanes = wide ? [-.72, -.36, 0, .36, .72] : [-.5, 0, .5];
@@ -171,15 +168,12 @@ export const MapScene = class {
     c.lineJoin = 'round'; c.lineCap = 'round'; c.strokeStyle = 'rgba(124,192,232,.55)'; c.lineWidth = 2.2;
     for (const k of banks) { this.path(c, k.left); c.stroke(); this.path(c, k.right); c.stroke(); }
     for (const k of banks) { c.fillStyle = k.r.hw > .01 ? '#1d5283' : '#245f93'; this.path(c, k.left.concat(k.right.slice().reverse())); c.closePath(); c.fill(); }
-    // main roads (and bridges where they cross the water), then street lamps
+    // two ring roads (they read as bridges where they cross the water)
     for (const r of this.roads) {
       const pts = r.p.map(q => this.P(q.x, q.y));
-      c.strokeStyle = 'rgba(6,16,28,.9)'; c.lineWidth = Math.max(3, 5 * u); this.path(c, pts); c.stroke();
-      c.strokeStyle = 'rgba(150,196,230,.28)'; c.lineWidth = Math.max(1, 1.3 * u); this.path(c, pts); c.stroke();
+      c.strokeStyle = 'rgba(6,16,28,.35)'; c.lineWidth = Math.max(2, 3 * u); this.path(c, pts); c.stroke();
+      c.strokeStyle = 'rgba(150,196,230,.16)'; c.lineWidth = Math.max(.8, 1 * u); this.path(c, pts); c.stroke();
     }
-    c.globalCompositeOperation = 'lighter';
-    for (const l of this.lamps) { const [x, y, k] = this.P(l.x, l.y); if (!vis(x, y)) continue; const r = Math.max(2.5, k * .05), g2 = c.createRadialGradient(x, y, 0, x, y, r); g2.addColorStop(0, 'rgba(255,196,120,.55)'); g2.addColorStop(1, 'rgba(255,196,120,0)'); c.fillStyle = g2; c.fillRect(x - r, y - r, r * 2, r * 2); }
-    c.globalCompositeOperation = 'source-over';
 
     c = this.above.getContext('2d');
     c.setTransform(this.dpr, 0, 0, this.dpr, 0, 0); c.clearRect(0, 0, W, H);
@@ -194,7 +188,7 @@ export const MapScene = class {
     g = c.createLinearGradient(0, 0, 0, H * .3); g.addColorStop(0, 'rgba(74,159,216,.12)'); g.addColorStop(1, 'rgba(74,159,216,0)'); c.fillStyle = g; c.fillRect(0, 0, W, H * .3);
     // labels
     c.font = `italic 600 ${Math.round(12 + 2 * u)}px "Source Serif 4", Georgia, serif`; c.fillStyle = 'rgba(170,215,240,.8)'; c.textAlign = 'center';
-    for (const r of this.rivers) { const [x, y] = this.P(r.lab[0], r.lab[1]); if (x > 40 && x < W - 40 && y > 30 && y < H - 10) c.fillText(r.name, x, y); }
+    for (const r of this.rivers) { if (this.stations.some(q => q.river === r.name)) continue; const [x, y] = this.P(r.lab[0], r.lab[1]); if (x > 40 && x < W - 40 && y > 30 && y < H - 10) c.fillText(r.name, x, y); }
     { const [x, y] = this.P(.455, .235); c.fillText('Hồ Tây', x, y + 4); }
     // edge vignette
     g = c.createRadialGradient(W * .6, H * .55, Math.min(W, H) * .35, W * .6, H * .55, Math.max(W, H) * .85);
@@ -253,48 +247,27 @@ export const MapScene = class {
     const RR = aK >= 0 ? Math.min(this.RZ, aK * .045) : 0;
     const circ = (r, n = 64) => Array.from({ length: n }, (_, i) => { const a = i / n * Math.PI * 2; return this.P(E.s.x + Math.cos(a) * r, E.s.y + Math.sin(a) * r); });
     if (aK >= 0) {
-      c.fillStyle = `rgba(255,107,87,${.1 * fade})`; this.path(c, circ(RR)); c.closePath(); c.fill();
-      if (aK < 3) for (let i = 0; i < 2; i++) { const ph = (aK * .8 + i / 2) % 1, rr = ph * this.RZ; c.strokeStyle = `rgba(255,140,110,${(1 - ph) * .55 * (1 - aK / 3)})`; c.lineWidth = 1.5; this.path(c, circ(rr, 48)); c.closePath(); c.stroke(); }
+      c.fillStyle = `rgba(255,107,87,${.07 * fade})`; this.path(c, circ(RR)); c.closePath(); c.fill();
     }
-    this.traffic(c, dt);
     c.drawImage(this.above, 0, 0, W, H);
-    // dashed zone edge
-    if (aK >= 0) {
-      c.strokeStyle = `rgba(255,107,87,${.6 * fade})`; c.setLineDash([6, 6]); c.lineWidth = 1.2; this.path(c, circ(RR)); c.closePath(); c.stroke(); c.setLineDash([]);
-    }
     // Department dashboard
     this.hqDraw(c, aK);
     // stations
     const sts = this.stations.map(s => ({ s, k: this.P(s.x, s.y)[2] })).sort((p, q) => p.k - q.k);
     for (const { s } of sts) this.pin(c, s, t, E && E.s === s ? (aK >= 0 ? 'alert' : 'check') : 'ok', aK, fade);
-    // one resident's phone turns red: a home inside the 1 km circle, just beside the station
-    if (aK >= 0 && aK < END - A) {
-      if (!E.home) {
-        const tx = E.s.x + this.RZ * (this.compact ? .78 : .62), ty = E.s.y + this.RZ * (this.compact ? .5 : .3), d = b => Math.hypot(b.x - tx, b.y - ty);
-        E.home = this.blds.reduce((best, b) => d(b) < d(best) ? b : best);
-      }
-      const b = E.home, act = aK - .9;
-      if (act >= 0) {
-        const [hx, hy, k] = this.P(b.x, b.y, b.h + .1), s = Math.max(this.compact ? 1.05 : 1.35, k / 55), pop = Math.min(1, act / .45), ease = 1 + Math.sin(pop * Math.PI) * .25;
-        if (act < 1) { c.strokeStyle = `rgba(255,107,87,${(1 - act) * .6})`; c.lineWidth = 1.5; c.beginPath(); c.arc(hx, hy - 12 * s, 8 + act * 18 * s, 0, 7); c.stroke(); }
-        this.phone(c, hx, hy, s * pop * ease, fade);
-      }
-    }
-    // signal to the Department
-    if (aK > .2 && aK < 3.4) {
-      const k = Math.min(1, (aK - .2) / 2.2), pts = [];
-      for (let i = 0; i <= 40; i++) { const v = i / 40, x = E.s.x + (this.hq.x - E.s.x) * v, y = E.s.y + (this.hq.y - E.s.y) * v, h = .75 + v * .4 + Math.sin(v * Math.PI) * 1.4; pts.push(this.P(x, y, h)); }
-      c.globalCompositeOperation = 'lighter'; c.strokeStyle = 'rgba(255,150,130,.4)'; c.setLineDash([5, 7]); c.lineWidth = 1.4; this.path(c, pts); c.stroke(); c.setLineDash([]);
-      const [dx, dy] = pts[Math.round(k * 40)], gr = c.createRadialGradient(dx, dy, 0, dx, dy, 18); gr.addColorStop(0, 'rgba(255,210,195,1)'); gr.addColorStop(1, 'rgba(255,107,87,0)'); c.fillStyle = gr; c.fillRect(dx - 18, dy - 18, 36, 36);
+    // signal to the Department: from the top of the station's alert beam (above its name tag), one soft arc
+    // draws itself to the side of the Department's name tag, so it never runs along a river or a tower
+    if (aK > .45 && aK < 3.6 && this.hqTag) {
+      const k = Math.min(1, (aK - .45) / 1.95), out = Math.max(0, Math.min(1, (3.6 - aK) / .8)), N = 48;
+      const [x0, y0] = this.P(E.s.x, E.s.y, .78 + 1.3), T = this.hqTag, right = x0 > T.x + T.w / 2;
+      const x2 = right ? T.x + T.w + 3 : T.x - 3, y2 = T.y + T.h / 2, d = Math.hypot(x2 - x0, y2 - y0);
+      const cx = (x0 + x2) / 2, cy = Math.min(y0, y2) - Math.min(60, d * .22), pts = [];
+      for (let i = 0; i <= N; i++) { const v = i / N, a = (1 - v) * (1 - v), m = 2 * v * (1 - v), e = v * v; pts.push([a * x0 + m * cx + e * x2, a * y0 + m * cy + e * y2]); }
+      const head = Math.round(k * N);
+      c.globalCompositeOperation = 'lighter'; c.lineCap = 'round'; c.lineJoin = 'round';
+      c.strokeStyle = `rgba(255,150,130,${.38 * out})`; c.lineWidth = 1.2; this.path(c, pts.slice(0, head + 1)); c.stroke();
+      if (k < 1) { const [dx, dy] = pts[head], gr = c.createRadialGradient(dx, dy, 0, dx, dy, 12); gr.addColorStop(0, 'rgba(255,215,200,.95)'); gr.addColorStop(1, 'rgba(255,107,87,0)'); c.fillStyle = gr; c.fillRect(dx - 12, dy - 12, 24, 24); }
       c.globalCompositeOperation = 'source-over';
-    }
-    // inspector drives out for a lab sample
-    if (aK > 3.4 && aK < END - A) {
-      const v = Math.min(1, (aK - 3.4) / 3), e = v * v * (3 - 2 * v), x = this.hq.x + (E.s.x - this.hq.x) * e, y = this.hq.y + (E.s.y - this.hq.y) * e;
-      const [ax, ay] = this.P(this.hq.x, this.hq.y), [bx, by] = this.P(E.s.x, E.s.y), [ix, iy, k] = this.P(x, y, .02);
-      c.strokeStyle = `rgba(242,165,65,${.3 * fade})`; c.setLineDash([3, 6]); c.lineWidth = 1.4; c.beginPath(); c.moveTo(ax, ay); c.lineTo(bx, by); c.stroke(); c.setLineDash([]);
-      const gr = c.createRadialGradient(ix, iy, 0, ix, iy, 16); gr.addColorStop(0, `rgba(255,200,120,${fade})`); gr.addColorStop(1, 'rgba(242,165,65,0)'); c.fillStyle = gr; c.fillRect(ix - 16, iy - 16, 32, 32);
-      c.fillStyle = '#f2a541'; c.beginPath(); c.arc(ix, iy, Math.max(3, k * .045), 0, 7); c.fill();
     }
   }
   /* One building: a box turned to the street grid. Only the faces turned toward the camera are drawn,
@@ -311,7 +284,7 @@ export const MapScene = class {
       if (area <= 0) continue;
       const lit = .62 + .38 * Math.max(0, normals[k][0] * L[0] + normals[k][1] * L[1]);
       c.fillStyle = tone(30, 62, 94, lit); c.beginPath(); c.moveTo(q[0][0], q[0][1]); c.lineTo(q[1][0], q[1][1]); c.lineTo(q[2][0], q[2][1]); c.lineTo(q[3][0], q[3][1]); c.closePath(); c.fill();
-      if (near > .3 && b.h > .07) this.windows(c, b, k, q, near);
+      if (near > .45 && b.h > .1) this.windows(c, b, k, q, near);
     }
     const tr = 52, tg = 98, tb = 140;
     c.fillStyle = tone(tr, tg, tb, 1);
@@ -330,21 +303,9 @@ export const MapScene = class {
       const s = (i + .5) / cols, t = (r + .55) / rows;
       const x = B0[0] + (B1[0] - B0[0]) * s + ((T0[0] + (T1[0] - T0[0]) * s) - (B0[0] + (B1[0] - B0[0]) * s)) * t;
       const y = B0[1] + (B1[1] - B0[1]) * s + ((T0[1] + (T1[1] - T0[1]) * s) - (B0[1] + (B1[1] - B0[1]) * s)) * t;
-      c.fillStyle = v < b.lit * .3 ? `rgba(170,215,255,${.45 + .4 * near})` : `rgba(255,206,132,${.45 + .45 * near})`;
+      c.fillStyle = `rgba(255,214,150,${.25 + .35 * near})`;
       c.fillRect(x - ww / 2, y - wh / 2, ww, wh);
     }
-  }
-  traffic(c, dt) {
-    c.globalCompositeOperation = 'lighter';
-    for (const car of this.cars) {
-      const r = this.roads[car.ri]; car.s = (car.s + car.v * dt + r.L) % r.L;
-      const q = this.at(r, car.s), [x, y, k] = this.P(q.x + q.nx * r.hw * car.o, q.y + q.ny * r.hw * car.o);
-      if (x < -20 || x > this.W + 20 || y < -20 || y > this.H + 20) continue;
-      const rad = Math.max(1.6, k * .03), g = c.createRadialGradient(x, y, 0, x, y, rad * 2.2);
-      g.addColorStop(0, car.v > 0 ? 'rgba(255,240,210,.9)' : 'rgba(255,110,90,.8)'); g.addColorStop(1, 'rgba(255,200,150,0)');
-      c.fillStyle = g; c.fillRect(x - rad * 2.2, y - rad * 2.2, rad * 4.4, rad * 4.4);
-    }
-    c.globalCompositeOperation = 'source-over';
   }
   chip(c, x, y, txt, col, a) {
     const u = Math.max(.85, Math.min(1.15, this.u));
@@ -354,6 +315,7 @@ export const MapScene = class {
     c.fillStyle = 'rgba(4,13,24,.88)'; c.strokeStyle = col; c.lineWidth = 1.2; this.pill(c, px, py, w, h, h / 2); c.fill(); c.stroke();
     c.fillStyle = col; c.beginPath(); c.arc(px + 10 * u, py + h / 2, 3.2 * u, 0, 7); c.fill();
     c.fillStyle = '#f4f8fb'; c.fillText(txt, px + 17 * u, py + h / 2 + 4 * u); c.restore();
+    return { x: px, y: py, w, h };
   }
   phone(c, x, y, s, a) {
     if (s <= .02) return;
@@ -365,7 +327,7 @@ export const MapScene = class {
     c.restore();
   }
   hqDraw(c, aK) {
-    const b = { x: this.hq.x, y: this.hq.y, w: .024, d: .02, h: 1.05, lit: false };
+    const b = { x: this.hq.x, y: this.hq.y, w: .024, d: .02, h: .8, lit: false };
     const hit = aK > 2.4 && aK < 6.2;
     this.box(c, b, 1);
     const [x, y] = this.P(b.x, b.y, b.h + .02);
@@ -373,14 +335,14 @@ export const MapScene = class {
     const gr = c.createRadialGradient(x, y, 0, x, y, 30); gr.addColorStop(0, hit ? 'rgba(255,150,120,.85)' : 'rgba(124,192,232,.9)'); gr.addColorStop(1, 'rgba(74,159,216,0)');
     c.fillStyle = gr; c.fillRect(x - 30, y - 30, 60, 60);
     c.globalCompositeOperation = 'source-over';
-    this.chip(c, x, y - 10, 'Department', hit ? '#ff6b57' : '#7cc0e8', 1);
+    this.hqTag = this.chip(c, x, y - 10, 'Department', hit ? '#ff6b57' : '#7cc0e8', 1);
   }
   pin(c, s, t, state, aK, fade) {
     const col = state === 'alert' ? '255,107,87' : state === 'check' ? '242,165,65' : '140,193,82', hex = state === 'alert' ? '#ff6b57' : state === 'check' ? '#f2a541' : '#8cc152';
     const H0 = .78, [bx, by, k] = this.P(s.x, s.y, 0), [tx, ty] = this.P(s.x, s.y, H0), sz = Math.max(.75, k / 85);
     c.globalCompositeOperation = 'lighter';
     const act = state !== 'ok';
-    let gr = c.createRadialGradient(bx, by, 0, bx, by, (act ? 26 : 15) * sz); gr.addColorStop(0, `rgba(${col},${act ? .55 : .35})`); gr.addColorStop(1, `rgba(${col},0)`); c.fillStyle = gr; c.fillRect(bx - 26 * sz, by - 26 * sz, 52 * sz, 52 * sz);
+    let gr = c.createRadialGradient(bx, by, 0, bx, by, (act ? 22 : 12) * sz); gr.addColorStop(0, `rgba(${col},${act ? .45 : .25})`); gr.addColorStop(1, `rgba(${col},0)`); c.fillStyle = gr; c.fillRect(bx - 26 * sz, by - 26 * sz, 52 * sz, 52 * sz);
     if (act)
     for (let i = 0; i < 2; i++) { const ph = (t * .9 + i / 2) % 1, rr = .006 + ph * .03; const ring = Array.from({ length: 32 }, (_, j) => { const a = j / 32 * Math.PI * 2; return this.P(s.x + Math.cos(a) * rr, s.y + Math.sin(a) * rr); }); c.strokeStyle = `rgba(${col},${(1 - ph) * .75})`; c.lineWidth = 1.5; this.path(c, ring); c.closePath(); c.stroke(); }
     // mast
@@ -401,8 +363,8 @@ export const MapScene = class {
     c.globalCompositeOperation = 'lighter'; gr = c.createRadialGradient(lx, ly, 0, lx, ly, (act ? 20 : 12) * sz); gr.addColorStop(0, `rgba(${col},${act ? blink : .8})`); gr.addColorStop(1, `rgba(${col},0)`); c.fillStyle = gr; c.fillRect(lx - 20 * sz, ly - 20 * sz, 40 * sz, 40 * sz); c.globalCompositeOperation = 'source-over';
     c.fillStyle = '#fff'; c.beginPath(); c.arc(lx, ly, Math.max(2, 2.8 * sz), 0, 7); c.fill();
     // name tag: river and station ID, so the three pilot stations are easy to find
-    const u = Math.max(.8, Math.min(1.1, sz)), txt = state === 'alert' ? `${s.river} · ALERT` : `${s.river} · ${s.id}`;
-    c.font = `700 ${Math.round(11 * u)}px "IBM Plex Mono", Menlo, monospace`; c.textAlign = 'left';
+    const u = Math.max(.8, Math.min(1.1, sz)), txt = state === 'alert' ? `${s.river} · Alert` : s.river;
+    c.font = `600 ${Math.round(12 * u)}px "Public Sans", Arial, sans-serif`; c.textAlign = 'left';
     const w = c.measureText(txt).width + 22 * u, h = 20 * u, px = lx - w / 2, py = ly - h - 12 * u;
     c.fillStyle = state === 'alert' ? '#ff6b57' : 'rgba(4,13,24,.9)'; c.strokeStyle = hex; c.lineWidth = 1.3; this.pill(c, px, py, w, h, 5 * u); c.fill(); c.stroke();
     c.fillStyle = state === 'alert' ? '#fff' : hex; c.beginPath(); c.arc(px + 9 * u, py + h / 2, 3 * u, 0, 7); c.fill();
