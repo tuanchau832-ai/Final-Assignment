@@ -144,3 +144,14 @@ body.embed .run{color:#fff}
 body.embed .focus,body.embed .focus.far{background:#0b2238;color:#c8f169;border:1px solid #25445f;border-radius:999px;font-weight:700}
 body.embed .tag{background:rgba(11,34,56,.9);color:#e6eef4;border-color:#25445f}
 body.embed .stage{background:#bfd6e4}
+
+/* numbered part markers (report page only); the name shows for the picked part or on hover */
+.pmk{display:none}
+body.embed .tag{display:none!important}
+body.embed .pmk{display:block;position:absolute;z-index:4;left:0;top:0;width:30px;height:30px;margin:-15px 0 0 -15px;padding:0;border-radius:50%;border:2px solid #fff;background:#0b2238;color:#c8f169;font:800 14px/26px var(--f-body);text-align:center;cursor:pointer;box-shadow:0 3px 10px rgba(0,0,0,.45)}
+body.embed .pmk i{font-style:normal}
+body.embed .pmk .nl{display:none;position:absolute;left:36px;top:50%;transform:translateY(-50%);background:rgba(11,34,56,.95);color:#f4f8fb;border:1px solid #c8f169;font:600 13.5px var(--f-body);padding:4px 11px;border-radius:999px;white-space:nowrap;pointer-events:none}
+body.embed .pmk:hover{transform:scale(1.1)}
+body.embed .pmk.sel{background:#c8f169;color:#0b2238;border-color:#c8f169}
+body.embed .pmk.sel .nl,body.embed .pmk:hover .nl,body.embed .pmk:focus-visible .nl{display:block}
+body.embed .pmk:focus-visible{outline:3px solid #c8f169;outline-offset:2px}

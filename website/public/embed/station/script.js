@@ -24,7 +24,7 @@ steps:[
 ["Readings travel up the cable","A sealed cable runs up the embankment wall to the white box on the railing post, above flood level."],
 ["The box checks the limits","The controller compares each reading with the QCVN limit and shows it on the screen. Only 3 readings in a row over the limit turn the light red."],
 ["The alert goes out","The 4G / LoRa antenna sends every reading to the cloud. When the light turns red, the beacon flashes, people nearby get a phone alert and the authority sees it on the map."]],
-lab:{flood:"Flood line",plate:"Outfall ID + QR",solar:"Solar panel + battery",ant:"4G / LoRa antenna",beacon:"Alert beacon",cable:"Probe cable",river:"Polluted city river (e.g. the Nhue)",homes:"Tube houses along the river"},
+lab:{box:"Control box + 4G",cage:"Probe cage",flood:"Flood line",plate:"Outfall ID + QR",solar:"Solar panel + battery",ant:"4G / LoRa antenna",beacon:"Alert beacon",cable:"Probe cable",river:"Polluted city river (e.g. the Nhue)",homes:"Tube houses along the river"},
 lcdFoot:"Limits: QCVN · example values",rowName:{ph:"pH",do:"Dissolved O₂",tu:"Turbidity",te:"Temperature"}},
 vi:{eyebrow:"Hanoi WaterWatch · mô hình 3D tương tác",title:'Trạm quan trắc trên <em>sông ô nhiễm Hà Nội</em>',
 rot:"Kéo để xoay mọi hướng · cuộn hoặc chụm hai ngón để phóng to · kéo chuột phải để di chuyển",
@@ -49,7 +49,7 @@ steps:[
 ["Số đo chạy lên theo cáp","Cáp kín nước chạy dọc tường kè lên hộp trắng gắn trên cột lan can, cao hơn mức ngập."],
 ["Hộp so với ngưỡng","Bộ điều khiển so từng số đo với ngưỡng QCVN và hiện lên màn hình. Chỉ khi 3 lần đo liên tiếp vượt ngưỡng thì đèn mới chuyển đỏ."],
 ["Gửi cảnh báo","Ăng-ten 4G / LoRa gửi mọi số đo lên hệ thống. Khi đèn đỏ, đèn báo động nháy, người dân gần đó nhận cảnh báo trên điện thoại và cơ quan quản lý thấy trên bản đồ."]],
-lab:{flood:"Mực ngập",plate:"Biển số cống + QR",solar:"Tấm pin mặt trời + pin sạc",ant:"Ăng-ten 4G / LoRa",beacon:"Đèn báo động",cable:"Cáp đầu dò",river:"Sông nội đô ô nhiễm (vd. sông Nhuệ)",homes:"Nhà ống ven sông"},
+lab:{box:"Hộp điều khiển + 4G",cage:"Lồng đầu dò",flood:"Mực ngập",plate:"Biển số cống + QR",solar:"Tấm pin mặt trời + pin sạc",ant:"Ăng-ten 4G / LoRa",beacon:"Đèn báo động",cable:"Cáp đầu dò",river:"Sông nội đô ô nhiễm (vd. sông Nhuệ)",homes:"Nhà ống ven sông"},
 lcdFoot:"Ngưỡng: QCVN · số minh hoạ",rowName:{ph:"pH",do:"Oxy hoà tan",tu:"Độ đục",te:"Nhiệt độ"}}};
 const EMBED=/[?&]embed=1/.test(location.search);if(EMBED)document.body.classList.add("embed");
 let L="en";try{const s=localStorage.getItem("ww-lang");if(!EMBED&&(s==="vi"||s==="en"))L=s}catch(e){}
@@ -316,6 +316,13 @@ const hot1=mk("hot1","1","m1"),hot2=mk("hot2","2","m2");
 hot1.onclick=()=>select("screen");hot2.onclick=()=>select("outlet");
 const anchors=[{el:hot1,p:V(-0.5,2.3,BZ-0.2)},{el:hot2,p:V(-0.55,-1.55,NEAR-0.6)}];
 const tags=[["flood",V(1.6,FLOOD_Y,NEAR-0.012)],["plate",V(0.78,1.95,BZ)],["solar",V(0,3.95,0.05)],["ant",V(0.28,3.3,BZ)],["beacon",V(-0.26,2.76,BZ)],["cable",V(0.32,-0.6,NEAR-0.06)],["river",V(-5,WATER_Y,-7)],["homes",V(-6,8.5,FAR-8)]].map(([k,p])=>{const e=document.createElement("div");e.className="tag";e.dataset.k=k;stage.appendChild(e);return {el:e,p,k}});
+/* In the report page the model shows numbered dots that match the numbered list beside it.
+   A part's name appears only when it is picked (here or in the list), so the model stays visible. */
+const PARTS=[["solar",V(0,3.95,0.05)],["box",V(-0.5,2.3,BZ-0.2)],["cage",V(0.4,-1.8,-1.1)],["flood",V(1.6,FLOOD_Y,NEAR-0.012)],["plate",V(0.78,1.95,BZ)]];
+let selPart=-1;
+const nums=PARTS.map(([k,p],i)=>{const b=document.createElement("button");b.type="button";b.className="pmk";b.innerHTML=`<i>${i+1}</i><span class="nl"></span>`;
+  b.onclick=()=>{focusPart(i);say(i)};stage.appendChild(b);return {el:b,p,k}});
+function focusPart(i){selPart=i;nums.forEach((n,j)=>{n.el.classList.toggle("sel",j===i);n.el.setAttribute("aria-pressed",j===i)});const f=FOCI[i];if(f){stopPlay();flyTo(f[0],f[1])}}
 const tmp=new THREE.Vector3();
 function place(el,p,dx=0){tmp.copy(p).project(camera);const w=stage.clientWidth,h=stage.clientHeight;
   if(tmp.z>1||Math.abs(tmp.x)>1.05||Math.abs(tmp.y)>1.05){el.style.display="none";return}
@@ -341,6 +348,7 @@ function applyLang(){document.documentElement.lang=L;
   if(playing)$("playBtn").textContent=t("pause");
   [hot1,hot2].forEach(b=>b.querySelector(".lbl").textContent=t(b.dataset.key));
   tags.forEach(g=>g.el.textContent=T[L].lab[g.k]);
+  nums.forEach((n,i)=>{n.el.querySelector(".nl").textContent=T[L].lab[n.k];n.el.setAttribute("aria-label",`${i+1}. ${T[L].lab[n.k]}`)});
   showPanel(false);if(view==="outlet")setStepSilent();render()}
 function setStepSilent(){pbody.querySelectorAll("[data-step]").forEach(b=>b.setAttribute("aria-expanded",+b.dataset.step===step))}
 function saveL(){try{localStorage.setItem("ww-lang",L)}catch(e){}}
@@ -370,7 +378,7 @@ function loop(){const dt=Math.min(clock.getDelta(),.05),T0=clock.elapsedTime;
   rings.forEach(r=>{r.userData.t=(r.userData.t+dt*.7)%1;const s=1+r.userData.t*4;r.scale.set(s,s,s);r.material.opacity=on5?(1-r.userData.t)*.85:0});
   beaconMat.emissive.setHex(alertOn&&Math.sin(T0*9)>0?0xff2a2a:0x000000);
   $("phone").classList.toggle("flash",view==="outlet"&&step===5);
-  anchors.forEach(a=>place(a.el,a.p));tags.forEach(g=>place(g.el,g.p));
+  anchors.forEach(a=>place(a.el,a.p));tags.forEach(g=>place(g.el,g.p));if(EMBED)nums.forEach(n=>place(n.el,n.p));
   renderer.render(scene,camera);requestAnimationFrame(loop)}
 /* Link to the simulator. The report page forwards "station-state" messages from the simulator.
    Opened on its own, window.parent === window and none of this runs, so the page works as before.
@@ -379,7 +387,7 @@ let lastBreach=null;
 window.addEventListener("message",e=>{
   if(e.source!==window.parent||window.parent===window)return;
   const d=e.data;if(!d||typeof d!=="object")return;
-  if(d.type==="station-focus"){const f=FOCI[d.part];if(f){stopPlay();flyTo(f[0],f[1])}return}
+  if(d.type==="station-focus"){if(FOCI[d.part])focusPart(d.part);return}
   if(d.type==="station-unlink"){linked=null;lastBreach=null;document.body.classList.remove("linked");$("discharge").disabled=false;$("spikeBtn").disabled=false;sample();render();return}
   if(d.type!=="station-state")return;
   const v=d.values,b=d.bad,ok=x=>typeof x==="number"&&isFinite(x);

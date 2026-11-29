@@ -68,7 +68,7 @@ const showStage = i => {
   const s = LIFE[i];
   $$('.seg', wheel).forEach(g => g.classList.toggle('on', +g.dataset.i === i));
   $$('button', stageBtns).forEach(b => b.setAttribute('aria-pressed', +b.dataset.i === i));
-  $('#stage').innerHTML = `<span class="n">Stage ${i + 1} of ${LIFE.length}</span><h3>${esc(s.k)}</h3><dl><div><dt>Impact</dt><dd>${esc(s.imp)}</dd></div><div><dt>Stakeholders</dt><dd>${esc(s.who)}</dd></div><div><dt>Our response</dt><dd>${esc(s.act)}</dd></div></dl>`;
+  $('#stage').innerHTML = `<span class="n">Stage ${i + 1} of ${LIFE.length}</span><h3>${esc(s.k)}</h3><dl><div><dt>Impact</dt><dd>${esc(s.imp)}</dd></div><div><dt>Stakeholders</dt><dd>${esc(s.who)}</dd></div><div><dt>Response</dt><dd>${esc(s.act)}</dd></div></dl>`;
 };
 wheel.addEventListener('click', e => { const g = e.target.closest('.seg'); if (g) showStage(+g.dataset.i); });
 wheel.addEventListener('keydown', e => { const g = e.target.closest('.seg'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); showStage(+g.dataset.i); } });
@@ -78,10 +78,11 @@ showStage(0);
 /* team */
 $('#teamGrid').innerHTML = TEAM.map((m, i) => `
   <article class="member reveal d${i % 3}">
-    <div class="ph"><span>${m.ph ? '?' : esc(initials(m.n))}</span><small>Photo to be added</small></div>
+    <div class="ph">${m.ph
+      ? `<img src="${esc(m.ph)}" alt="Portrait of ${esc(m.n)}" width="640" height="640" loading="lazy" decoding="async">`
+      : `<span>${esc(initials(m.n))}</span><small>Photo to be added</small>`}</div>
     <p class="role">${esc(m.f)}</p>
     <h3>${esc(m.n)}</h3>
-    <p>${esc(m.b)}</p>
     <p class="rr"><a href="#team-declaration">Contribution record</a></p>
   </article>`).join('');
 $('#declare').innerHTML = TEAM.map(m => `
