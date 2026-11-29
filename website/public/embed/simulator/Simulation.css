@@ -1,0 +1,260 @@
+:root {
+  --bg: #0b2238;
+  --bar: #0f2c47;
+  --cv: #12304d;
+  --dot: #1f4565;
+  --tx: #e6eef4;
+  --mu: #9db4c4;
+  --ln: #25445f;
+  --ok: #c8f169;
+  --bad: #ff6b57;
+  --warn: #f2a541;
+  --mon: #071827;
+  --mt: #cfe9d8;
+  --teal: #7fd6e8;
+  color-scheme: dark;
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  margin: 0;
+}
+
+body {
+  background: var(--bg);
+  color: var(--tx);
+  font: 14px/1.4 "Public Sans", system-ui, Arial, sans-serif;
+}
+
+.top {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+  padding: 8px 12px;
+  background: var(--bar);
+  border-bottom: 1px solid var(--ln);
+}
+
+.top b {
+  font-size: 15px;
+  margin-right: 6px;
+}
+
+.sp {
+  flex: 1;
+}
+
+button {
+  font: inherit;
+  font-size: 13px;
+  padding: 6px 11px;
+  border-radius: 6px;
+  border: 1px solid var(--ln);
+  background: transparent;
+  color: var(--tx);
+  cursor: pointer;
+}
+
+button.on {
+  background: var(--teal);
+  border-color: var(--teal);
+  color: #0b2238;
+  font-weight: 700;
+}
+
+button.run {
+  background: var(--ok);
+  border-color: var(--ok);
+  color: #0b2238;
+  font-weight: 700;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--warn);
+}
+
+.tm {
+  font: 13px "IBM Plex Mono", Consolas, monospace;
+  background: var(--bg);
+  padding: 6px 10px;
+  border-radius: 6px;
+  border: 1px solid var(--ln);
+}
+
+.chip {
+  padding: 6px 10px;
+  border-radius: 6px;
+  font-weight: 700;
+  font-size: 13px;
+  background: var(--ok);
+  color: #0b2238;
+}
+
+.chip.warn {
+  background: var(--warn);
+  color: #2b1d00;
+}
+
+.chip.bad {
+  background: var(--bad);
+  color: #fff;
+}
+
+.main {
+  display: grid;
+  grid-template-columns: minmax(0, 1.7fr) minmax(300px, 1fr);
+  height: calc(100vh - 56px);
+  min-height: 560px;
+}
+
+@media (max-width: 900px) {
+  .main {
+    grid-template-columns: 1fr;
+    height: auto;
+  }
+}
+
+.cv {
+  background: var(--cv);
+  background-image: radial-gradient(var(--dot) 1px, transparent 1px);
+  background-size: 20px 20px;
+  overflow: auto;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.cv svg {
+  width: 100%;
+  max-width: 860px;
+  height: auto;
+  touch-action: none;
+}
+
+.side {
+  display: flex;
+  flex-direction: column;
+  background: var(--mon);
+  border-left: 1px solid var(--ln);
+  min-height: 320px;
+}
+
+.tabs {
+  display: flex;
+  background: var(--bar);
+}
+
+.tabs button {
+  border: 0;
+  border-radius: 0;
+  flex: 1;
+  padding: 9px;
+  color: var(--mu);
+}
+
+.tabs button.on {
+  background: var(--mon);
+  color: var(--mt);
+}
+
+.mon {
+  flex: 1;
+  overflow: auto;
+  padding: 10px;
+  font: 12px/1.5 "IBM Plex Mono", Consolas, monospace;
+  color: var(--mt);
+  white-space: pre-wrap;
+  min-height: 260px;
+  max-height: calc(100vh - 140px);
+}
+
+.foot {
+  padding: 7px 10px;
+  font-size: 12px;
+  color: var(--mu);
+  background: var(--bar);
+  display: flex;
+  justify-content: space-between;
+}
+
+.pin {
+  font: 9px Consolas, monospace;
+  fill: #fff;
+}
+
+.lb {
+  font: 12px "Segoe UI", sans-serif;
+  fill: var(--tx);
+}
+
+.sk {
+  cursor: ew-resize;
+}
+
+/* Style cho ô nhập giá trị thủ công trên từng thanh kéo */
+.vin-wrap {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 2px;
+  width: 100%;
+  height: 100%;
+  font: 700 11px Consolas, monospace;
+  color: var(--ok);
+}
+
+.vin-wrap.bad {
+  color: var(--bad);
+}
+
+.vin {
+  width: 44px;
+  padding: 1px 3px;
+  border: 1px solid var(--ln);
+  border-radius: 4px;
+  background: var(--bg);
+  color: inherit;
+  font: inherit;
+  text-align: right;
+  -moz-appearance: textfield;
+}
+
+.vin::-webkit-inner-spin-button,
+.vin::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.vin:focus {
+  outline: 1.5px solid var(--teal);
+  border-color: var(--teal);
+}
+
+.assessment {
+  padding: 12px;
+  background: var(--bar);
+  border-bottom: 1px solid var(--ln);
+  font-size: 13px;
+}
+
+.assessment p { margin: 6px 0; }
+.assessment small { color: var(--mu); }
+.assessment summary { margin-top: 8px; cursor: pointer; }
+.assessment .reason-bad { color: var(--bad); }
+.assessment details { max-height: 180px; overflow: auto; }
+.side { min-height: 0; }
+.mon { min-height: 140px; }
+
+/* embedded in the report: the page sets the frame height, the monitor gets a fixed height */
+.main { height: auto; min-height: 0; }
+.cv { min-height: 420px; }
+.mon { min-height: 200px; max-height: 300px; }
+.top b { font-weight: 700; letter-spacing: .01em; }
+#rules, #modes, #spd { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+.assessment small, .foot { font-size: 12.5px; }

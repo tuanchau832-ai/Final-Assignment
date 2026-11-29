@@ -1,0 +1,61 @@
+scenario,batch,run,result,measured
+"Normal water, 5 min",A,1,pass,no alert in 309 simulated s; highest count 0/3
+"Normal water, 5 min",A,2,pass,no alert in 339 simulated s; highest count 0/3
+"Normal water, 5 min",A,3,pass,no alert in 358 simulated s; highest count 0/3
+"Normal water, 5 min",A,4,pass,no alert in 315 simulated s; highest count 0/3
+"Normal water, 5 min",A,5,pass,no alert in 319 simulated s; highest count 0/3
+"Normal water, 5 min",A,6,pass,no alert in 302 simulated s; highest count 0/3
+"Normal water, 5 min",A,7,pass,no alert in 304 simulated s; highest count 0/3
+"Normal water, 5 min",A,8,pass,no alert in 301 simulated s; highest count 0/3
+"Normal water, 5 min",A,9,pass,no alert in 330 simulated s; highest count 0/3
+"Normal water, 5 min",A,10,pass,no alert in 300 simulated s; highest count 0/3
+Single false spike,A,1,pass,count reached 1/3 then reset; alert False
+Single false spike,A,2,pass,count reached 1/3 then reset; alert False
+Single false spike,A,3,pass,count reached 1/3 then reset; alert False
+Single false spike,A,4,pass,count reached 1/3 then reset; alert False
+Single false spike,A,5,pass,count reached 1/3 then reset; alert False
+Single false spike,A,6,pass,count reached 1/3 then reset; alert False
+Single false spike,A,7,pass,count reached 1/3 then reset; alert False
+Single false spike,A,8,pass,count reached 1/3 then reset; alert False
+Single false spike,A,9,pass,count reached 1/3 then reset; alert False
+Single false spike,A,10,pass,count reached 1/3 then reset; alert False
+Sudden discharge,A (machine busy),1,alert raised,phone warned after 5.5 s
+Sudden discharge,A (machine busy),2,alert raised,phone warned after 5.4 s
+Sudden discharge,A (machine busy),3,alert raised,phone warned after 4.6 s
+Sudden discharge,A (machine busy),4,alert raised,phone warned after 4.8 s
+Sudden discharge,A (machine busy),5,alert raised,phone warned after 5.5 s
+Sudden discharge,A (machine busy),6,alert raised,phone warned after 5.5 s
+Sudden discharge,A (machine busy),7,alert raised,phone warned after 5.5 s
+Sudden discharge,A (machine busy),8,alert raised,phone warned after 5.4 s
+Sudden discharge,A (machine busy),9,alert raised,phone warned after 14 s
+Sudden discharge,A (machine busy),10,alert raised,phone warned after 10.3 s
+Return to normal,A (machine busy),1,pass,map green after 13.2 s
+Return to normal,A (machine busy),2,pass,map green after 10.1 s
+Return to normal,A (machine busy),3,pass,map green after 15.7 s
+Return to normal,A (machine busy),4,pass,map green after 16.7 s
+Return to normal,A (machine busy),5,pass,map green after 15.9 s
+Return to normal,A (machine busy),6,pass,map green after 14.2 s
+Return to normal,A (machine busy),7,pass,map green after 10 s
+Return to normal,A (machine busy),8,pass,map green after 10 s
+Return to normal,A (machine busy),9,pass,map green after 10 s
+Return to normal,A (machine busy),10,pass,map green after 9.9 s
+Sudden discharge,B,1,pass,phone warned after 5.4 s
+Sudden discharge,B,2,pass,phone warned after 5.4 s
+Sudden discharge,B,3,pass,phone warned after 5.5 s
+Sudden discharge,B,4,pass,phone warned after 5.9 s
+Sudden discharge,B,5,fail,station alert after 8.6 simulated s; phone check timed out (browser paused the simulator timer)
+Sudden discharge,B,6,pass,phone warned after 5 s
+Sudden discharge,B,7,pass,phone warned after 5.3 s
+Sudden discharge,B,8,pass,phone warned after 5.3 s
+Sudden discharge,B,9,pass,phone warned after 5.4 s
+Sudden discharge,B,10,pass,phone warned after 5.5 s
+Return to normal,B,1,pass,map green after 14.5 s
+Return to normal,B,2,pass,map green after 11.2 s
+Return to normal,B,3,pass,map green after 9 s
+Return to normal,B,4,pass,map green after 11.9 s
+Return to normal,B,5,pass,map green after 8.8 s
+Return to normal,B,6,pass,map green after 10.1 s
+Return to normal,B,7,pass,map green after 10 s
+Return to normal,B,8,pass,map green after 10.1 s
+Return to normal,B,9,pass,map green after 10 s
+Return to normal,B,10,pass,map green after 9.9 s
