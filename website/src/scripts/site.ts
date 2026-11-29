@@ -82,9 +82,11 @@ $('#teamGrid').innerHTML = TEAM.map((m, i) => `
     <p class="role">${esc(m.f)}</p>
     <h3>${esc(m.n)}</h3>
     <p>${esc(m.b)}</p>
-    <p class="rr">Report role <span class="pending">To confirm</span></p>
+    <p class="rr"><a href="#team-declaration">Contribution record</a></p>
   </article>`).join('');
-$('#declare').innerHTML = TEAM.map(m => `<div><b>${esc(m.n)}</b>${m.n === 'Lê Nguyễn Bá Nguyên' ? '<span>Cost research, arithmetic, funding proposal, source checks and integration/QA records, with disclosed AI assistance.</span><a href="/documents/ba-nguyen-ai-log-2026-11-28.html">Own evidence; team confirmation pending</a>' : '<span>Sections written, prototype or research work, presentation part.</span><span class="pending">Fill in</span>'}</div>`).join('');
+$('#declare').innerHTML = TEAM.map(m => `
+  <div><b>${esc(m.n)}</b><span>${esc(m.contribution ?? 'Contribution statement pending.')}</span>
+    ${m.evidence ? `<a href="${esc(m.evidence)}" aria-label="Evidence for ${esc(m.n)}">Evidence</a>` : ''}</div>`).join('');
 
 /* ================= NAVIGATION ================= */
 const PAGES = ['home', 'design', 'solution', 'implementation', 'team', 'references', 'appendices'];
@@ -130,6 +132,7 @@ const route = () => {
   if (live) document.title = 'Demo · Hanoi WaterWatch';
   else if (wasLive) document.title = `${page[0].toUpperCase() + page.slice(1)} · Hanoi WaterWatch`;
   const target = !live && h !== page ? document.getElementById(h) : null;
+  if (target instanceof HTMLDetailsElement) target.open = true;
   requestAnimationFrame(() => {
     if (target) target.scrollIntoView({ behavior: changed || wasLive || reduce ? 'instant' : 'smooth', block: 'start' });
     else if (changed || live) window.scrollTo({ top: 0, behavior: 'instant' });

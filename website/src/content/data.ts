@@ -38,6 +38,6 @@ export const TEAM = [
   { n: 'Huỳnh Lâm Nguyên', f: 'Monitoring reliability', b: 'Focused on why discharges are recognised late, and on keeping readings reliable, traceable and clearly explained to the public.' },
   { n: 'Nguyễn Ngọc Anh Thư', f: 'Policy and budgets', b: 'Studied the causes behind the problem, from scarce monitoring and split responsibilities to the strain on Hanoi’s budget.' },
   { n: 'Nguyễn Tấn Đạt', f: 'Economic impact', b: 'Examined the economic cost of late detection for households, farmers, fisheries and the agencies that clean up.' },
-  { n: 'Lê Nguyễn Bá Nguyên', f: 'Drains and outfalls', b: 'Investigated how incomplete drains in peri-urban areas and urban villages send greywater and plastics through unmonitored outfalls.' },
-  { n: 'Châu Hoàng Tuấn', f: 'Research focus', b: 'Research focus and a short bio to be added.' }
+  { n: 'Lê Nguyễn Bá Nguyên', f: 'Drains and outfalls', b: 'Investigated how incomplete drains in peri-urban areas and urban villages send greywater and plastics through unmonitored outfalls.', contribution: 'Researched costs, built the planning budget, drafted Cost Analysis and checked sources and integration.', evidence: '/documents/ba-nguyen-ai-log-2026-11-28.html' },
+  { n: 'Châu Hoàng Tuấn', f: 'Report editing and simulator', b: 'Worked on the embedded simulator, pilot planning and report integration.', contribution: 'Integrated and tested the browser simulator. Reviewed APA citations, assembled appendices and edited the group compilation with AI assistance.', evidence: '#appendices-ai' }
 ];

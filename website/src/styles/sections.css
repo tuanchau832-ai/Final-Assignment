@@ -325,6 +325,6 @@
 
 /* ---------- references ---------- */
 .refs{display:grid;gap:16px;max-width:900px}
-.refs p{padding-left:2.2em;text-indent:-2.2em;font-size:16.5px;line-height:1.6;overflow-wrap:anywhere}
+.refs p{padding-inline-start:1.27cm;text-indent:-1.27cm;font-size:16.5px;line-height:1.6;overflow-wrap:anywhere}
 .refs p i{font-style:italic}
 

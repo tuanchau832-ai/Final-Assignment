@@ -62,7 +62,7 @@
       <div class="simblock reveal">
         <div class="head" style="margin:clamp(36px,5vw,64px) 0 20px"><p class="kicker">Try the rules</p><h2>Sensor simulator</h2><p class="lede">Drag a probe value or run a discharge. The cards above, the 3D station and the phone demo all follow this one simulated station.</p></div>
         <div class="simframe"><iframe id="simFrame" data-src="embed/simulator/Simulation.html" title="ESP32 sensor simulator for station NH-04. Change pH, dissolved oxygen, turbidity, TDS and temperature."></iframe></div>
-        <p class="figcap">Simulation, not field data. Station NH-04, Nhuệ River; a reading every 2 seconds. “Report rule” is the rule on this page; “Team rule” is the team’s experimental sensor-only rule.</p>
+        <p class="figcap">Simulated station NH-04, Nhuệ River, with a reading every 2 seconds. The Report rule is the proposed first-station rule for internal alerts after establishing a site baseline. The Team rule is a simulator comparison. The pilot budget excludes a TDS sensor.</p>
       </div>
     </div>
   </section>
@@ -127,7 +127,7 @@
           <div><b>What and why</b><p>Shows that a station can detect a discharge and raise an alert on its own.</p></div>
           <div><b>How it was made</b><p>An ESP32 circuit on Wokwi, an online simulator. Sliders stand in for the pH, oxygen and turbidity probes; code is in C++.</p></div>
           <div><b>Form and function</b><p>Reads every two seconds, applies the QCVN limits and three-reading rule, publishes readings over MQTT and sends a Telegram alert.</p></div>
-          <div><b>How it was tested</b><p>Four scenarios, ten runs each, fed with recorded Hanoi monitoring values.</p></div>
+          <div><b>Test evidence</b><p>The browser simulator passed 13 software scenarios. The proposed four-scenario protocol with ten runs each requires its own results. <a href="#appendices-testing">Appendix D</a></p></div>
           <div><b>Results</b><p><span class="pending">Detection rate, false alarms, alert time</span></p></div>
           <div><b>Changes in version 2</b><p><span class="pending">Add after testing</span></p></div>
         </div>
@@ -137,9 +137,9 @@
         <div class="grid2" style="align-items:start">
           <div class="six" style="grid-template-columns:repeat(2,minmax(0,1fr))">
             <div><b>What and why</b><p>Shows residents and authorities what the readings mean for them.</p></div>
-            <div><b>How it was made</b><p>A mobile web app in HTML and JavaScript, fed live by P1 over MQTT and hosted on GitHub Pages. It switches between Vietnamese and English and has a large-text mode.</p></div>
+            <div><b>How it was made</b><p>The HTML and JavaScript phone demo mirrors readings from the browser simulator. The standalone app design includes Vietnamese and English labels and a large-text mode.</p></div>
             <div><b>Form and function</b><p>Colour-coded outfall map, alert with plain advice, photo reporting and an authority dashboard.</p></div>
-            <div><b>How it was tested</b><p>Five to eight users, including older residents, completed three tasks and a SUS questionnaire.</p></div>
+            <div><b>Proposed usability test</b><p>Ask five to eight users, including older residents, to complete three tasks and a SUS questionnaire.</p></div>
             <div><b>Results</b><p><span class="pending">SUS score, task success, quotes</span></p></div>
             <div><b>Changes in version 2</b><p><span class="pending">Add after testing</span></p></div>
           </div>
@@ -151,7 +151,7 @@
           <div><b>What and why</b><p>Shows the station’s size and how the probe reaches the outflow.</p></div>
           <div><b>How it was made</b><p>A 3D model in Tinkercad, placed into a photo of a Hanoi embankment.</p></div>
           <div><b>Form and function</b><p>Control box above the flood line, probe cage on an arm, locked frame.</p></div>
-          <div><b>How it was tested</b><p>Five people were asked what it does and what worries them.</p></div>
+          <div><b>Proposed feedback session</b><p>Ask five people what the model does and what concerns it raises.</p></div>
           <div><b>Results</b><p><span class="pending">Feedback summary</span></p></div>
           <div><b>Changes in version 2</b><p><span class="pending">Add after testing</span></p></div>
         </div>
