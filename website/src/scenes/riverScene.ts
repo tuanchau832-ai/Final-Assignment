@@ -324,7 +324,7 @@ export const RiverScene = class {
   }
   tag(c, t, S, state) {
     const L = this.L, k = Math.min(1, L.k * 1.05), lines = [
-      state === 'alert' ? 'TL-02 · ALERT SENT' : state === 'check' ? `TL-02 · checking ${S.n}/3` : 'TL-02 · normal',
+      state === 'alert' ? 'HWW-KNG-001 · ALERT SENT' : state === 'check' ? `HWW-KNG-001 · checking ${S.n}/3` : 'HWW-KNG-001 · normal',
       `pH ${S.v.ph.toFixed(1)}   DO ${S.v.do.toFixed(1)}   ${Math.round(S.v.ntu)} NTU`
     ];
     c.font = `700 ${Math.round(13 * k + 1)}px "Public Sans", Arial, sans-serif`;

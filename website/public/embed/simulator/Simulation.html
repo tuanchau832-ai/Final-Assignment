@@ -3,13 +3,13 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>ESP32 Simulator · Station TL-02</title>
+  <title>ESP32 Simulator · Station HWW-KNG-001</title>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@500;600&family=Public+Sans:wght@400;600;700&display=swap">
   <link rel="stylesheet" href="./Simulation.css">
 </head>
 <body>
   <div class="top">
-    <b>ESP32 · Station TL-02 · Tô Lịch River, Cầu Dậu</b>
+    <b>ESP32 · Station HWW-KNG-001 · Kim Ngưu River, simulated demo</b>
     <button class="run" id="run">⏸ Pause</button>
     <button id="rst">Reset</button>
     <span class="tm" id="clk">00:00.000</span>
@@ -284,8 +284,8 @@
 
     function send() {
       n++;
-      log('ser', '>>> MQTT publish ww/TL-02/readings (QoS 1) | Alert = ' + alert);
-      log('ts', `entry #${n}  (t=${sim.toFixed(0)}s)\nPUBLISH ww/TL-02/readings\n  field1=${V.ph.toFixed(2)}  field2=${V.turb.toFixed(1)}\n  field3=${V.do.toFixed(2)}  field4=${V.temp.toFixed(1)}\n  field5=${V.tds.toFixed(0)}  field6=${alert}\n=> ${alert ? 'CONFIRMED ALERT' : cnt ? 'PENDING WARNING (alert=0)' : 'WITHIN LIMITS'}\n`);
+      log('ser', '>>> MQTT publish ww/HWW-KNG-001/readings (QoS 1) | Alert = ' + alert);
+      log('ts', `entry #${n}  (t=${sim.toFixed(0)}s)\nPUBLISH ww/HWW-KNG-001/readings\n  field1=${V.ph.toFixed(2)}  field2=${V.turb.toFixed(1)}\n  field3=${V.do.toFixed(2)}  field4=${V.temp.toFixed(1)}\n  field5=${V.tds.toFixed(0)}  field6=${alert}\n=> ${alert ? 'CONFIRMED ALERT' : cnt ? 'PENDING WARNING (alert=0)' : 'WITHIN LIMITS'}\n`);
     }
 
     function boot() {
@@ -323,7 +323,7 @@
       if (window.parent === window) return;
       const a = assessment(), bad = {};
       P.forEach(p => { bad[p.k] = p.bad(V[p.k]); });
-      window.parent.postMessage({ type: 'station-state', id: 'TL-02', values: { ...V }, bad, breached: a.breached, reasons: a.reasons,
+      window.parent.postMessage({ type: 'station-state', id: 'HWW-KNG-001', values: { ...V }, bad, breached: a.breached, reasons: a.reasons,
         cnt, alert, limit: a.limit, baseline: BASE_TURB, rule: RULE, mode, sim, uploads: n }, '*');
     }
     setInterval(publishState, 1000);

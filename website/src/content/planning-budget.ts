@@ -206,7 +206,7 @@ export const planningDetailRows = [
     "72",
     "600,000",
     "43,200,000",
-    "36 grouped route-days x 2 technicians, 8h each. Includes all 96 monthly pH tasks, monthly DO cleaning, two-monthly DO/turbidity calibration and 16 six-month checks; no second calibration labour fee."
+    "36 grouped route-days across three river locations x 2 technicians, 8h each. Assumed route capacity is unverified. Includes 96 monthly pH tasks, monthly DO cleaning, two-monthly DO/turbidity calibration and 16 six-month checks; no second calibration labour fee."
   ],
   [
     "Routine field-route transport",
@@ -214,7 +214,7 @@ export const planningDetailRows = [
     "36",
     "300,000",
     "10,800,000",
-    "12 routes/year across active stations; 6 testing rounds are included, not 6 extra trips. 300000/route is analyst allowance, not cargo fare. "
+    "12 routes/year serving one station each on To Lich, Kim Nguu and Nhue; no surveyed route distance or journey time. Six testing rounds included, not extra trips. 300000/route remains an internal allowance, not a quotation or demonstrated route fare."
   ],
   [
     "Daily remote review and alert triage",

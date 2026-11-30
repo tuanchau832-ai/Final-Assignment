@@ -1,7 +1,7 @@
 // @ts-nocheck  (ported from the design prototype; typed loosely on purpose)
 /* Home banner: a 3D map of Hanoi. The Red River, Đuống, Nhuệ, Tô Lịch and Kim Ngưu flow between city
    blocks laid out along streets, with two quiet ring roads. The three pilot stations stand on
-   Tô Lịch outfalls near Cầu Mới, Cầu Dậu and Cầu Thanh Liệt, the sites in the rollout plan. In turn one station finds a discharge and the
+   Tô Lịch, Kim Ngưu and Nhuệ rivers, one schematic demo marker per river. In turn one station finds a discharge and the
    scene plays a calm version of the response: 3 readings over the limit -> the station and the water
    downstream turn red, a faint 1 km alert area appears and the alert arcs over the city to the Department,
    which stands apart from all three rivers so the signal never runs along a river or behind the tower. */
@@ -34,8 +34,8 @@ export const MapScene = class {
     ];
     const blob = (cx, cy, rx, ry, n = 36, j = .14) => Array.from({ length: n }, (_, i) => { const a = i / n * Math.PI * 2, k = 1 + (this.rnd() - .5) * j; return { x: cx + Math.cos(a) * rx * k, y: cy + Math.sin(a) * ry * k }; });
     this.lakes = [{ pts: blob(.455, .235, .052, .038) }, { pts: blob(.60, .405, .007, .012, 16, .08) }, { pts: blob(.53, .33, .012, .008, 16, .1) }, { pts: blob(.5, .79, .016, .011, 20, .12) }, { pts: blob(.27, .2, .014, .01, 20, .12) }, { pts: blob(.9, .52, .02, .014, 20, .2) }, { pts: blob(-.2, .6, .03, .02, 24, .2) }, { pts: blob(.12, .98, .025, .016, 24, .2) }];
-    // the three pilot stations, all on the Tô Lịch as in the rollout plan: Cầu Mới, Cầu Dậu, Cầu Thanh Liệt (north to south)
-    const st = [[3, .312, .40, 'TL-01', 'Cầu Mới'], [3, .37, .59, 'TL-02', 'Cầu Dậu'], [3, .455, .74, 'TL-03', 'Thanh Liệt']];
+    // Three schematic demo markers, one per river; not surveyed physical sites.
+    const st = [[3, .312, .40, 'HWW-TLH-001', 'Tô Lịch · replay'], [4, .57, .56, 'HWW-KNG-001', 'Kim Ngưu · Wokwi'], [2, .24, .58, 'HWW-NHU-001', 'Nhuệ · planned']];
     this.stations = st.map(([ri, x, y, id, place]) => {
       const r = this.rivers[ri], sl = this.nearL(r, x, y), q = this.at(r, sl);
       return { id, place, ri, sl, river: r.name, x: q.x + q.nx * (r.hw + .006), y: q.y + q.ny * (r.hw + .006), ph: this.rnd() };
@@ -231,7 +231,7 @@ export const MapScene = class {
     if (!W) return;
     c.setTransform(this.dpr, 0, 0, this.dpr, 0, 0); c.globalCompositeOperation = 'source-over'; c.globalAlpha = 1;
     // event timeline
-    if (!this.evt && t > this.next) { const s = this.stations[this.ei % this.stations.length]; this.ei += 1; this.evt = { s, t0: t }; }
+    if (!this.evt && t > this.next) { const s = this.stations[this.ei % 2]; this.ei += 1; this.evt = { s, t0: t }; }
     if (this.evt && t - this.evt.t0 > END) { this.evt = null; this.next = t + 1.4; }
     const E = this.evt, ek = E ? t - E.t0 : -1;
     const aK = E && ek > A ? ek - A : -1, fade = E ? Math.max(0, Math.min(1, (END - ek) / 1.2)) : 0;
@@ -254,7 +254,7 @@ export const MapScene = class {
     this.hqDraw(c, aK);
     // stations
     const sts = this.stations.map(s => ({ s, k: this.P(s.x, s.y)[2] })).sort((p, q) => p.k - q.k);
-    for (const { s } of sts) this.pin(c, s, t, E && E.s === s ? (aK >= 0 ? 'alert' : 'check') : 'ok', aK, fade);
+    for (const { s } of sts) this.pin(c, s, t, E && E.s === s ? (aK >= 0 ? 'alert' : 'check') : s.id === 'HWW-NHU-001' ? 'planned' : 'ok', aK, fade);
     // signal to the Department: from the top of the station's alert beam (above its name tag), one soft arc
     // draws itself to the side of the Department's name tag, so it never runs along a river or a tower
     if (aK > .45 && aK < 3.6 && this.hqTag) {
@@ -338,7 +338,7 @@ export const MapScene = class {
     this.hqTag = this.chip(c, x, y - 10, 'Department', hit ? '#ff6b57' : '#7cc0e8', 1);
   }
   pin(c, s, t, state, aK, fade) {
-    const col = state === 'alert' ? '255,107,87' : state === 'check' ? '242,165,65' : '140,193,82', hex = state === 'alert' ? '#ff6b57' : state === 'check' ? '#f2a541' : '#8cc152';
+    const col = state === 'planned' ? '148,163,184' : state === 'alert' ? '255,107,87' : state === 'check' ? '242,165,65' : '140,193,82', hex = state === 'planned' ? '#94a3b8' : state === 'alert' ? '#ff6b57' : state === 'check' ? '#f2a541' : '#8cc152';
     const H0 = .78, [bx, by, k] = this.P(s.x, s.y, 0), [tx, ty] = this.P(s.x, s.y, H0), sz = Math.max(.75, k / 85);
     c.globalCompositeOperation = 'lighter';
     const act = state !== 'ok';

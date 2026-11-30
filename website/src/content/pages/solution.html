@@ -69,8 +69,8 @@
       </div>
       <div class="simblock reveal">
         <div class="head" style="margin:clamp(36px,5vw,64px) 0 20px"><p class="kicker">Try the rules</p><h2>Sensor simulator</h2><p class="lede">Drag a probe or run a discharge; the cards, 3D station and phone follow.</p></div>
-        <div class="simframe"><iframe id="simFrame" data-src="embed/simulator/Simulation.html" title="ESP32 sensor simulator for station TL-02 at Cầu Dậu. Change pH, dissolved oxygen, turbidity, TDS and temperature."></iframe></div>
-        <p class="figcap"><b>Figure 6.</b> Browser ESP32 simulator of station TL-02, Cầu Dậu (P1), one reading every 2 s. “Team rule” is the version 1 rule.</p>
+        <div class="simframe"><iframe id="simFrame" data-src="embed/simulator/Simulation.html" title="ESP32 sensor simulator for station HWW-KNG-001 at Kim Ngưu demo. Change pH, dissolved oxygen, turbidity, TDS and temperature."></iframe></div>
+        <p class="figcap"><b>Figure 6.</b> Standalone browser ESP32 simulator illustrating HWW-KNG-001 on Kim Ngưu (P1), one simulated reading every 2 s; this embed is not a live Wokwi feed. “Team rule” is the version 1 rule.</p>
       </div>
     </div>
   </section>
@@ -93,19 +93,19 @@
               <text x="210" y="132" text-anchor="end" style="font:600 11px Public Sans,Arial;fill:#5d8ea3">Kim Ngưu</text>
               <text x="78" y="236" style="font:700 12px Public Sans,Arial;fill:#1f6684">Tô Lịch</text>
               <circle cx="152" cy="60" r="8" fill="#4caf50" stroke="#fff" stroke-width="2"/>
-              <text x="164" y="64" style="font:700 9.5px Public Sans,Arial;fill:#2a5d72">TL-01</text>
-              <circle cx="160" cy="270" r="8" fill="#4caf50" stroke="#fff" stroke-width="2"/>
-              <text x="172" y="274" style="font:700 9.5px Public Sans,Arial;fill:#2a5d72">TL-03</text>
-              <circle id="ptRing" cx="130" cy="165" r="11" fill="none" stroke="#4caf50" stroke-width="2" opacity="0"/>
-              <circle id="pt" cx="130" cy="165" r="10" fill="#4caf50" stroke="#fff" stroke-width="2.5"/>
-              <text x="84" y="162" style="font:700 9.5px Public Sans,Arial;fill:#2a5d72">TL-02</text>
+              <text x="164" y="64" style="font:700 9.5px Public Sans,Arial;fill:#2a5d72">TLH · replay</text>
+              <circle cx="60" cy="180" r="8" fill="#94a3b8" stroke="#fff" stroke-width="2"/>
+              <text x="72" y="190" style="font:700 9.5px Public Sans,Arial;fill:#2a5d72">NHU · planned</text>
+              <circle id="ptRing" cx="207" cy="150" r="11" fill="none" stroke="#4caf50" stroke-width="2" opacity="0"/>
+              <circle id="pt" cx="207" cy="150" r="10" fill="#4caf50" stroke="#fff" stroke-width="2.5"/>
+              <text x="215" y="148" style="font:700 9.5px Public Sans,Arial;fill:#2a5d72">KNG</text>
               <circle cx="176" cy="176" r="7" fill="#2f6df6" stroke="#fff" stroke-width="3"/>
               <text x="187" y="180" style="font:700 10px Public Sans,Arial;fill:#2f6df6">You</text>
             </svg>
-            <div class="alert" id="appAlert" role="status"><b>Red alert · Tô Lịch River, Cầu Dậu</b>Untreated wastewater detected at <span id="alertTime">02:15</span>. Do not use river water for crops or fish. 400 m from you.</div>
+            <div class="alert" id="appAlert" role="status"><b>Red alert · Kim Ngưu River, simulated demo</b>Untreated wastewater detected at <span id="alertTime">02:15</span>. Do not use river water for crops or fish. 400 m from you.</div>
           </div>
           <div class="sheet">
-            <div class="ttl"><span>TL-02 · Tô Lịch, Cầu Dậu</span><span class="badge" id="ptBadge">Normal</span></div>
+            <div class="ttl"><span>HWW-KNG-001 · Kim Ngưu, simulated demo</span><span class="badge" id="ptBadge">Normal</span></div>
             <div class="reads"><div><small>pH</small><b id="rPh">7.2</b></div><div><small>DO</small><b id="rDo">5.1</b></div><div><small>NTU</small><b id="rTu">38</b></div><div><small>°C</small><b id="rTe">27.4</b></div></div>
           </div>
         </div>
@@ -154,7 +154,7 @@
           </div>
           <div style="display:grid;gap:18px">
             <figure style="margin:0;display:grid;gap:14px"><div class="figframe"><img src="img/app-v1.jpg" alt="First mock-up of the WaterWatch app: a red alert for the Nhue River above a colour-coded map, with callouts explaining push alerts, red points, the river map and station details." loading="lazy"></div><figcaption class="cap"><b>Figure 8.</b> P2 version 1: first mock-up of the resident app.</figcaption></figure>
-            <figure style="margin:0;display:grid;gap:14px"><div class="figframe"><img src="img/app-v2.jpg" alt="Version 2 of the WaterWatch app: a phone map with the Tô Lịch station selected and its four readings, the Alerts page listing pollution events with their handling status, and the administrator Notifications page with station controls." loading="lazy"></div><figcaption class="cap"><b>Figure 9.</b> P2 version 2: station map, Alerts page and administrator page (simulated data).</figcaption></figure>
+            <figure style="margin:0;display:grid;gap:14px"><div class="figframe"><img src="img/app-v2.jpg" alt="Version 2 of the WaterWatch app: a phone map with the Tô Lịch station selected and its four readings, the Alerts page listing pollution events with their handling status, and the administrator Notifications page with station controls." loading="lazy"></div><figcaption class="cap"><b>Figure 9.</b> Historical prototype screenshots; any earlier station labels are not the current three-river mapping. P2 version 2: station map, Alerts page and administrator page (simulated data).</figcaption></figure>
           </div>
         </div>
       </div>
@@ -174,7 +174,7 @@
   <section class="band" id="solution-testing">
     <div class="wrap">
       <div class="head reveal"><p class="kicker">Testing</p><h2>Does it catch a discharge, and only a real one?</h2><p class="lede">Ten automated runs per scenario on the simulated station and phone (Figures 6–7), 29 November 2026.</p></div>
-      <p class="cap" style="margin:0 0 12px"><b>Table 3.</b> P1 test results, simulated station TL-02.</p>
+      <p class="cap" style="margin:0 0 12px"><b>Table 3.</b> P1 simulator test results from 29 November, before the three-river update.</p>
       <div class="scen">
         <div class="card reveal"><b>Normal water, 5 minutes</b><p>Expected: no alert, map stays green.</p><span class="res">10/10 · no alert in 5 minutes</span></div>
         <div class="card reveal d1"><b>Sudden discharge</b><p>Expected: alert; time from discharge to phone.</p><span class="res part">9/10 · phone warned in 5.0–5.9 s; 1 check timed out</span></div>
