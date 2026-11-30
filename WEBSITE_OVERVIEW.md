@@ -1,3 +1,5 @@
+> **Sửa phạm vi 30/11/2026:** Ba trạm demo tổng cộng, mỗi sông một trạm. Tô Lịch phát lại mô phỏng, Kim Ngưu Wokwi mô phỏng, Nhuệ dự kiến/chưa có số đo. Lịch phần cứng 0/6/6 và ngân sách ba năm là giả định tương lai; không là lịch vận hành thực tế của demo.
+
 # Hanoi WaterWatch: tổng quan toàn bộ website
 
 Cập nhật ngày 28/11/2026, theo code trong thư mục `website/` trên máy (nhánh `final-website`, gồm cả các thay đổi chưa commit).
@@ -109,7 +111,7 @@ Website là một trang duy nhất, chuyển mục bằng hash (`#trang` hoặc 
 
 ### 5.1 Home
 
-1. **Banner:** tên dự án, câu khẳng định, hai nút (Read the summary, Try the live demo), bốn số nhanh (3 trạm thí điểm, 2 giây mỗi lần đo, 3 lần xấu thì báo, lab kiểm trước khi phạt). Phía sau là bản đồ 3D: Sông Hồng, Đuống, Nhuệ, Tô Lịch, Kim Ngưu và 3 trạm thí điểm trên sông Tô Lịch, đúng các điểm trong Rollout plan: TL-01 Cầu Mới, TL-02 Cầu Dậu, TL-03 Thanh Liệt. Lần lượt từng trạm phát hiện xả thải, chuyển đỏ, nước phía hạ lưu đỏ theo, hiện vùng cảnh báo 1 km và tín hiệu bay tới cơ quan (Department).
+1. **Banner:** tên dự án, câu khẳng định, hai nút (Read the summary, Try the live demo), bốn số nhanh (3 trạm thí điểm, 2 giây mỗi lần đo, 3 lần xấu thì báo, lab kiểm trước khi phạt). Phía sau là bản đồ 3D: Sông Hồng, Đuống, Nhuệ, Tô Lịch, Kim Ngưu và ba trạm demo trên ba sông: HWW-TLH-001 Tô Lịch (replay mô phỏng), HWW-KNG-001 Kim Ngưu (Wokwi mô phỏng), HWW-NHU-001 Nhuệ (dự kiến, chưa có số đo). Lần lượt từng trạm phát hiện xả thải, chuyển đỏ, nước phía hạ lưu đỏ theo, hiện vùng cảnh báo 1 km và tín hiệu bay tới cơ quan (Department).
 2. **Summary:** câu hỏi thiết kế và bảng Problem, Solution, Who benefits, Pilot cost, Status.
 3. **Why it matters:** bốn con số
    - 30% nước thải sinh hoạt hằng ngày của Hà Nội được xử lý (VnExpress, 2024)
@@ -193,13 +195,13 @@ Trong hai tuần đầu, mỗi trạm tự học mức nền của mình. Hạn 
 | Cảm biến nhiệt độ (DS18B20) | 35.000 |
 | Bộ chuyển RS485 | 35.000 |
 | Bốn đầu siết cáp | 12.700 |
-| **Tổng một trạm** | **13.895.466** |
+| **Tổng một trạm** | **13.933.146** |
 
 | Tổng hợp | Giá (₫) |
 |---|---:|
 | Trạm 2 và 3 | 27.790.932 |
 | Một bộ pH dự phòng dùng chung | 1.683.506 |
-| **Đã có giá (3 trạm + dự phòng)** | **43.369.904** |
+| **Đã có giá (3 trạm + dự phòng)** | **43.482.944** |
 
 Đây chưa phải ngân sách đầy đủ: nguồn điện, anten, hộp, lắp đặt, SIM, hosting, bảo trì, sửa chữa và thải bỏ chưa có giá.
 
@@ -232,7 +234,7 @@ Có thêm phần Teamwork declaration (ai làm gì).
 
 ## 6. Live demo
 
-Ba thành phần trên trang Solution dùng chung một trạm mô phỏng **TL-02, sông Tô Lịch, Cầu Dậu** (trạm giữa trong ba trạm thí điểm). Bản đồ trong điện thoại hiện cả ba trạm TL-01, TL-02, TL-03. Simulator là nguồn dữ liệu duy nhất.
+Ba thành phần trên trang Solution dùng chung một trạm mô phỏng **HWW-KNG-001, sông Kim Ngưu, mô phỏng** (trạm giữa trong ba trạm thí điểm). Bản đồ trong điện thoại hiện cả ba trạm HWW-TLH-001, HWW-KNG-001, HWW-NHU-001. Simulator là nguồn dữ liệu duy nhất.
 
 ```text
  Nút Discharge / Spike / Reset ──sim-cmd──► Simulator ESP32 (iframe)
@@ -254,7 +256,7 @@ Ba thành phần trên trang Solution dùng chung một trạm mô phỏng **TL-
 | TDS (ppm) | 400 | 1400 |
 | Nhiệt độ (°C) | 27.4 | 29.5 |
 
-- Đọc mỗi 2 giây; gửi MQTT giả lập mỗi 15 giây lên topic `ww/TL-02/readings`.
+- Đọc mỗi 2 giây; gửi MQTT giả lập mỗi 15 giây lên topic `ww/HWW-KNG-001/readings`.
 - Chế độ: Normal, Spill, Random, Manual (kéo thanh trượt hoặc gõ số). Tốc độ x1, x3, x10. Có Pause, Reset, Serial Monitor, tab MQTT.
 - Lần đo vượt ngưỡng thứ 1 và 2 là cảnh báo vàng, lần thứ 3 liên tiếp là báo đỏ. Một lần đo trong ngưỡng sẽ đưa bộ đếm về 0.
 

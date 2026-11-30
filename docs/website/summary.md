@@ -1,3 +1,5 @@
+> **Sửa phạm vi 30/11/2026:** Ba trạm demo tổng cộng, mỗi sông một trạm. Tô Lịch phát lại mô phỏng, Kim Ngưu Wokwi mô phỏng, Nhuệ dự kiến/chưa có số đo. Lịch phần cứng 0/6/6 và ngân sách ba năm là giả định tương lai; không là lịch vận hành thực tế của demo.
+
 # Hanoi WaterWatch: tóm tắt toàn bộ website
 
 Báo cáo cuối kỳ của **Group One** (6 thành viên), môn *Communication for IT Professionals*, tutorial 319265, thứ Ba 9:00–11:50. Website là một trang dài, chuyển mục bằng menu, gồm 7 trang: Home (gồm cả Background và Problem), Design, Solution, Implementation, Team, References, Appendices.
@@ -17,13 +19,13 @@ Báo cáo cuối kỳ của **Group One** (6 thành viên), môn *Communication 
 | Vấn đề | Xả thải bị phát hiện chậm vài ngày và không truy ra được nguồn |
 | Giải pháp | Trạm cảm biến ở cửa xả, bản đồ màu và cảnh báo tức thời |
 | Ai hưởng lợi | Dân ven sông, cơ quan môi trường, nông dân hạ lưu |
-| Chi phí thí điểm | Khoảng ₫41,7 triệu tiền thiết bị đã có giá cho 3 trạm; lắp đặt và vận hành chờ báo giá |
+| Chi phí thí điểm | Core ba trạm 41.799.438 VND; có một kit pH chung là 43.482.944 VND. Dự toán phần cứng/vận hành giả định 339.314.885 VND gồm dự phòng, không phải chi thực tế demo. |
 | Trạng thái | Prototype mô phỏng đang chạy, đang kiểm thử người dùng |
 
 ## 2. Từng trang
 
 ### Home
-- Banner là bản đồ 3D các sông Hà Nội với 3 trạm thí điểm trên sông Tô Lịch (TL-01 Cầu Mới, TL-02 Cầu Dậu, TL-03 Thanh Liệt): lần lượt một trạm đếm 3 lần đo xấu rồi chuyển đỏ, nước hạ lưu đỏ theo, hiện vùng cảnh báo 1 km và cảnh báo tới cơ quan.
+- Banner là bản đồ 3D các sông Hà Nội với ba trạm demo, mỗi sông một trạm: Tô Lịch replay, Kim Ngưu Wokwi, Nhuệ dự kiến chưa có số đo: lần lượt một trạm đếm 3 lần đo xấu rồi chuyển đỏ, nước hạ lưu đỏ theo, hiện vùng cảnh báo 1 km và cảnh báo tới cơ quan.
 - Câu hỏi thiết kế đặt cạnh bảng tóm tắt (Problem, Solution, Who benefits, Pilot cost, Status).
 - Bốn con số "vì sao quan trọng":
   - Chỉ khoảng 30% nước thải sinh hoạt hàng ngày của Hà Nội (khoảng 1 triệu m³) được xử lý.
@@ -92,7 +94,7 @@ Trang đi theo 7 bước: Rollout plan → Operation → Cost analysis → Risks
 
 - **Phạm vi:** 3 trạm trong 3 năm. Thử trạm 1, đạt cổng nghiệm thu rồi mới mua trạm 2 và 3.
 - **Vận hành (đề xuất):** 6 chuyến bảo trì chung (tháng 6–36), 18 lượt kiểm trạm, mục tiêu sửa trong 48 giờ. Hiệu chuẩn thêm theo hãng cần báo giá.
-- **Chi phí đã có giá:** ₫13.895.466 mỗi trạm; ₫41.686.398 cho 3 trạm; thêm 1 bộ pH dự phòng ₫1.683.506 thành ₫43.369.904. Tỷ giá lịch sử ₫25.940/USD.
+- **Chi phí đã có giá:** ₫13.933.146 mỗi trạm; ₫41.799.438 cho 3 trạm; thêm 1 bộ pH dự phòng ₫1.683.506 thành ₫43.482.944. Tỷ giá lịch sử ₫25.940/USD.
 - **Chưa có giá:** nguồn điện, anten, hộp và gá, lắp đặt, SIM, hosting, chuyến bảo trì, sửa chữa, thải bỏ. Chưa có tổng ngân sách đầy đủ, chưa có bên cam kết chi trả.
 - **Nguồn số liệu:** nhánh feature/ba-nguyen-cost-analysis, commit 0aa14906.
 
@@ -110,7 +112,7 @@ Trang đi theo 7 bước: Rollout plan → Operation → Cost analysis → Risks
 | Nhà máy phản đối | Possible, tác động cao | Lab xác nhận trước khi phạt, cụm công nghiệp dùng cảnh báo để sửa xử lý |
 | Khoảng cách số | Possible, tác động vừa | SMS và loa phường, chữ lớn, nhãn tiếng Việt |
 
-- **Hành trình người dùng:** bà Lan, 58 tuổi, nuôi cá ở Thanh Trì. 02:00 nước thải vào sông Nhuệ phía trên ao; 02:01 trạm TL-02 thấy oxy giảm 3 lần liên tiếp; 02:02 điện thoại nhận SMS "đừng bơm nước sông đêm nay"; 06:00 bà đóng cổng ao, cá sống sót; ngày 2 thanh tra lấy mẫu gửi lab để xác nhận nguồn.
+- **Hành trình người dùng:** bà Lan, 58 tuổi, nuôi cá ở Thanh Trì. 02:00 nước thải vào sông Nhuệ phía trên ao; 02:01 trạm HWW-NHU-001 trong tình huống giả định tương lai thấy oxy giảm (không phải dữ liệu hiện có) 3 lần liên tiếp; 02:02 điện thoại nhận SMS "đừng bơm nước sông đêm nay"; 06:00 bà đóng cổng ao, cá sống sót; ngày 2 thanh tra lấy mẫu gửi lab để xác nhận nguồn.
 - **Khuyến nghị tiếp theo:**
   - Chốt báo giá, đơn vị vận hành và bên trả phí.
   - Chứng minh một trạm chạy tốt ngoài hiện trường.
