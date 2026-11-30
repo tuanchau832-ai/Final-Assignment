@@ -8,16 +8,16 @@ const vnd = (n: number) => n.toLocaleString('en-US');
 export default {
   title: 'Cost analysis',
   label: 'Cost analysis',
-  summary: 'A staged three-station planning budget combining sourced equipment prices with explicit internal allowances.',
+  summary: 'One demo station per river: Tô Lịch, Kim Ngưu and Nhuệ; a separate proposed hardware budget.',
   topics: [
     {
       id: 'cost-scope',
       title: 'Basis and scope',
-      paragraphs: [{
+      paragraphs: [{ text: "The project has one demo station on each of the Tô Lịch, Kim Ngưu and Nhuệ rivers. Tô Lịch uses simulated replay, Kim Ngưu uses simulated Wokwi input, and Nhuệ is planned with no measurements. The hardware budget is a hypothetical future deployment across these three rivers, not money already spent on the demo." }, {
         text: 'Capital expenditure (CAPEX) covers equipment and setup; operating expenditure (OPEX) covers services while active. Q190 core equipment is '+vnd(core.unitVnd)+' VND per station, or '+vnd(core.threeStationsPlusReserveVnd)+' VND for three stations and one optional shared pH kit. These hardware subtotals exclude the remaining pilot costs. The budget uses a historical 25,940 VND/USD assumption, not a current transaction rate.',
         citations: [cite('lilygo-controller'), cite('hshop-do'), cite('dfrobot-ph'), cite('dfrobot-turbidity'), cite('vietcombank-rate')],
       }, {
-        text: 'The 36-month project starts one station before two more at illustrative month six. The 100W/40Ah power configuration and unquoted items are planning assumptions. Listed prices, market benchmarks and internal allowances are distinguished in Appendix E; simulated results do not establish field performance.',
+        text: 'The hypothetical 36-month hardware deployment starts Tô Lịch first, then one station each on Kim Ngưu and Nhuệ at illustrative month six. The 100W/40Ah power configuration and unquoted items are planning assumptions. Listed prices, market benchmarks and internal allowances are distinguished in Appendix E; simulated results do not establish field performance.',
       }],
     },
     {
@@ -53,7 +53,7 @@ export default {
       title: 'Supporting records',
       documents: [
         { title: 'Appendix E: itemised budget, sources and assumptions', url: '/pages/appendices#cost-budget-detail' },
-        { title: 'Download cost section and appendices (Word)', url: '/documents/ba-nguyen-cost-submission-2026-11-28.docx' },
+        { title: 'Download cost section and appendices (Word)', url: '/documents/ba-nguyen-cost-submission-2026-11-30.docx' },
       ],
     },
   ],

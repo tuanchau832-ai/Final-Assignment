@@ -1,7 +1,7 @@
 // Export interpolated cost copy and its evidence for Word and integration packages.
 import { createServer } from 'vite';
 import fs from 'node:fs';
-const server = await createServer({ server: { middlewareMode: true }, appType: 'custom' });
+const server = await createServer({ optimizeDeps: { noDiscovery: true, entries: [] }, server: { middlewareMode: true }, appType: 'custom' });
 try {
   const section = (await server.ssrLoadModule('/src/content/sections/08-cost-analysis.ts')).default;
   const references = (await server.ssrLoadModule('/src/content/references.ts')).references;
@@ -12,7 +12,7 @@ try {
   const headings = words([section.title, section.summary, ...section.topics.map(t => t.title)].join(' '));
   const citationIds = [...new Set([...section.topics, ...appendices].flatMap(t => (t.paragraphs || []).flatMap(p => (p.citations || []).map(r => r.id))))];
   const result = { section, references, appendices, counts: { prose, tables, headings, total: prose + tables + headings }, citationIds };
-  fs.writeFileSync('content/team-review/submission-closeout-2026-11-28/report-source.json', JSON.stringify(result, null, 2) + '\n');
+  fs.writeFileSync('content/team-review/three-river-alignment-2026-11-30/report-source.json', JSON.stringify(result, null, 2) + '\n');
   console.log(JSON.stringify({ counts: result.counts, citationIds: citationIds.length }));
 } finally {
   await server.close();

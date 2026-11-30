@@ -1,5 +1,44 @@
 {
   "date": "2026-11-28",
+  "scopeRevisedDate": "2026-11-30",
+  "projectScope": {
+    "revisedDate": "2026-11-30",
+    "authority": "User correction: exactly three demo station entries, one per river; registry determines simulated provenance.",
+    "stations": [
+      {
+        "code": "HWW-TLH-001",
+        "river": "Tô Lịch",
+        "dataMode": "replay_loop",
+        "location": {
+          "lat": 21.015,
+          "lng": 105.811,
+          "precision": "illustrative"
+        }
+      },
+      {
+        "code": "HWW-KNG-001",
+        "river": "Kim Ngưu",
+        "dataMode": "live_wokwi",
+        "location": {
+          "lat": 20.995,
+          "lng": 105.861,
+          "precision": "illustrative"
+        }
+      },
+      {
+        "code": "HWW-NHU-001",
+        "river": "Nhuệ",
+        "dataMode": "planned",
+        "location": {
+          "lat": 20.976,
+          "lng": 105.773,
+          "precision": "illustrative"
+        }
+      }
+    ],
+    "deploymentStatus": "Demo configuration, not three installed physical monitoring stations. Nhuệ is planned and has no measurements.",
+    "costingInterpretation": "A separate hypothetical 36-month hardware deployment on these same three rivers. Starts 0/6/6, staffing, travel and quantities are analyst assumptions, not current demo operation or actual expenditure."
+  },
   "status": "analyst_estimated_budget_for_defined_scope_not_supplier_quote_or_spending_approval",
   "sourceAuthority": "User explicitly authorised reasonable internal estimates without third-party confirmation on2026-11-28.",
   "currency": "VND",
@@ -16,7 +55,7 @@
     "endMonth": 36,
     "stations": [
       {
-        "id": "ST-01",
+        "id": "HWW-TLH-001",
         "start": 0,
         "operatingMonths": 36,
         "checks": [
@@ -27,10 +66,12 @@
           30,
           36
         ],
-        "age36ReviewMonth": 36
+        "age36ReviewMonth": 36,
+        "river": "Tô Lịch",
+        "demoDataMode": "replay_loop"
       },
       {
-        "id": "ST-02",
+        "id": "HWW-KNG-001",
         "start": 6,
         "operatingMonths": 30,
         "checks": [
@@ -40,10 +81,12 @@
           30,
           36
         ],
-        "age36ReviewMonth": null
+        "age36ReviewMonth": null,
+        "river": "Kim Ngưu",
+        "demoDataMode": "live_wokwi"
       },
       {
-        "id": "ST-03",
+        "id": "HWW-NHU-001",
         "start": 6,
         "operatingMonths": 30,
         "checks": [
@@ -53,7 +96,9 @@
           30,
           36
         ],
-        "age36ReviewMonth": null
+        "age36ReviewMonth": null,
+        "river": "Nhuệ",
+        "demoDataMode": "planned"
       }
     ],
     "years": [
@@ -650,7 +695,7 @@
       "baseVnd": 43200000,
       "highVnd": 57600000,
       "classification": "analyst_planning_allowance_not_quote",
-      "basis": "36 grouped route-days x 2 technicians, 8h each. Includes all 96 monthly pH tasks, monthly DO cleaning, two-monthly DO/turbidity calibration and 16 six-month checks; no second calibration labour fee.",
+      "basis": "36 grouped route-days across three river locations x 2 technicians, 8h each. Assumed route capacity is unverified. Includes 96 monthly pH tasks, monthly DO cleaning, two-monthly DO/turbidity calibration and 16 six-month checks; no second calibration labour fee.",
       "sourceIds": [
         "fdi-labour-benchmark",
         "tiasang-labour-benchmark"
@@ -680,7 +725,7 @@
       "baseVnd": 10800000,
       "highVnd": 18000000,
       "classification": "analyst_planning_allowance_not_quote",
-      "basis": "12 routes/year across active stations; 6 testing rounds are included, not 6 extra trips. 300000/route is analyst allowance, not cargo fare. ",
+      "basis": "12 routes/year serving one station each on To Lich, Kim Nguu and Nhue; no surveyed route distance or journey time. Six testing rounds included, not extra trips. 300000/route remains an internal allowance, not a quotation or demonstrated route fare.",
       "sourceIds": [],
       "yearQuantities": [
         12,
@@ -1372,17 +1417,20 @@
   "threeCorePlusSharedKitVnd": 43482944,
   "allocations": [
     {
-      "station": "ST-01",
+      "station": "HWW-TLH-001",
+      "river": "Tô Lịch",
       "operatingMonths": 36,
       "allocatedBudgetVnd": 120285262
     },
     {
-      "station": "ST-02",
+      "station": "HWW-KNG-001",
+      "river": "Kim Ngưu",
       "operatingMonths": 30,
       "allocatedBudgetVnd": 109514812
     },
     {
-      "station": "ST-03",
+      "station": "HWW-NHU-001",
+      "river": "Nhuệ",
       "operatingMonths": 30,
       "allocatedBudgetVnd": 109514811
     }
@@ -1390,7 +1438,7 @@
   "allocationRule": "CAPEX and lifecycle reserves divided equally; OPEX allocated by36/30/30 station-months. Bookkeeping allocation only, not per-site contractor pricing.",
   "servicePlan": [
     {
-      "station": "ST-01",
+      "station": "HWW-TLH-001",
       "month": 1,
       "ph": true,
       "doCleaning": true,
@@ -1398,7 +1446,7 @@
       "earlyDoAndTurbidityCalibration": false
     },
     {
-      "station": "ST-01",
+      "station": "HWW-TLH-001",
       "month": 2,
       "ph": true,
       "doCleaning": true,
@@ -1406,7 +1454,7 @@
       "earlyDoAndTurbidityCalibration": true
     },
     {
-      "station": "ST-01",
+      "station": "HWW-TLH-001",
       "month": 3,
       "ph": true,
       "doCleaning": true,
@@ -1414,7 +1462,7 @@
       "earlyDoAndTurbidityCalibration": false
     },
     {
-      "station": "ST-01",
+      "station": "HWW-TLH-001",
       "month": 4,
       "ph": true,
       "doCleaning": true,
@@ -1422,7 +1470,7 @@
       "earlyDoAndTurbidityCalibration": true
     },
     {
-      "station": "ST-01",
+      "station": "HWW-TLH-001",
       "month": 5,
       "ph": true,
       "doCleaning": true,
@@ -1430,7 +1478,7 @@
       "earlyDoAndTurbidityCalibration": false
     },
     {
-      "station": "ST-01",
+      "station": "HWW-TLH-001",
       "month": 6,
       "ph": true,
       "doCleaning": true,
@@ -1438,7 +1486,7 @@
       "earlyDoAndTurbidityCalibration": true
     },
     {
-      "station": "ST-01",
+      "station": "HWW-TLH-001",
       "month": 7,
       "ph": true,
       "doCleaning": true,
@@ -1446,7 +1494,7 @@
       "earlyDoAndTurbidityCalibration": false
     },
     {
-      "station": "ST-01",
+      "station": "HWW-TLH-001",
       "month": 8,
       "ph": true,
       "doCleaning": true,
@@ -1454,7 +1502,7 @@
       "earlyDoAndTurbidityCalibration": true
     },
     {
-      "station": "ST-01",
+      "station": "HWW-TLH-001",
       "month": 9,
       "ph": true,
       "doCleaning": true,
@@ -1462,7 +1510,7 @@
       "earlyDoAndTurbidityCalibration": false
     },
     {
-      "station": "ST-01",
+      "station": "HWW-TLH-001",
       "month": 10,
       "ph": true,
       "doCleaning": true,
@@ -1470,7 +1518,7 @@
       "earlyDoAndTurbidityCalibration": true
     },
     {
-      "station": "ST-01",
+      "station": "HWW-TLH-001",
       "month": 11,
       "ph": true,
       "doCleaning": true,
@@ -1478,7 +1526,7 @@
       "earlyDoAndTurbidityCalibration": false
     },
     {
-      "station": "ST-01",
+      "station": "HWW-TLH-001",
       "month": 12,
       "ph": true,
       "doCleaning": true,
@@ -1486,7 +1534,7 @@
       "earlyDoAndTurbidityCalibration": true
     },
     {
-      "station": "ST-01",
+      "station": "HWW-TLH-001",
       "month": 13,
       "ph": true,
       "doCleaning": true,
@@ -1494,7 +1542,7 @@
       "earlyDoAndTurbidityCalibration": false
     },
     {
-      "station": "ST-01",
+      "station": "HWW-TLH-001",
       "month": 14,
       "ph": true,
       "doCleaning": true,
@@ -1502,7 +1550,7 @@
       "earlyDoAndTurbidityCalibration": true
     },
     {
-      "station": "ST-01",
+      "station": "HWW-TLH-001",
       "month": 15,
       "ph": true,
       "doCleaning": true,
@@ -1510,7 +1558,7 @@
       "earlyDoAndTurbidityCalibration": false
     },
     {
-      "station": "ST-01",
+      "station": "HWW-TLH-001",
       "month": 16,
       "ph": true,
       "doCleaning": true,
@@ -1518,7 +1566,7 @@
       "earlyDoAndTurbidityCalibration": true
     },
     {
-      "station": "ST-01",
+      "station": "HWW-TLH-001",
       "month": 17,
       "ph": true,
       "doCleaning": true,
@@ -1526,7 +1574,7 @@
       "earlyDoAndTurbidityCalibration": false
     },
     {
-      "station": "ST-01",
+      "station": "HWW-TLH-001",
       "month": 18,
       "ph": true,
       "doCleaning": true,
@@ -1534,7 +1582,7 @@
       "earlyDoAndTurbidityCalibration": true
     },
     {
-      "station": "ST-01",
+      "station": "HWW-TLH-001",
       "month": 19,
       "ph": true,
       "doCleaning": true,
@@ -1542,7 +1590,7 @@
       "earlyDoAndTurbidityCalibration": false
     },
     {
-      "station": "ST-01",
+      "station": "HWW-TLH-001",
       "month": 20,
       "ph": true,
       "doCleaning": true,
@@ -1550,7 +1598,7 @@
       "earlyDoAndTurbidityCalibration": true
     },
     {
-      "station": "ST-01",
+      "station": "HWW-TLH-001",
       "month": 21,
       "ph": true,
       "doCleaning": true,
@@ -1558,7 +1606,7 @@
       "earlyDoAndTurbidityCalibration": false
     },
     {
-      "station": "ST-01",
+      "station": "HWW-TLH-001",
       "month": 22,
       "ph": true,
       "doCleaning": true,
@@ -1566,7 +1614,7 @@
       "earlyDoAndTurbidityCalibration": true
     },
     {
-      "station": "ST-01",
+      "station": "HWW-TLH-001",
       "month": 23,
       "ph": true,
       "doCleaning": true,
@@ -1574,7 +1622,7 @@
       "earlyDoAndTurbidityCalibration": false
     },
     {
-      "station": "ST-01",
+      "station": "HWW-TLH-001",
       "month": 24,
       "ph": true,
       "doCleaning": true,
@@ -1582,7 +1630,7 @@
       "earlyDoAndTurbidityCalibration": true
     },
     {
-      "station": "ST-01",
+      "station": "HWW-TLH-001",
       "month": 25,
       "ph": true,
       "doCleaning": true,
@@ -1590,7 +1638,7 @@
       "earlyDoAndTurbidityCalibration": false
     },
     {
-      "station": "ST-01",
+      "station": "HWW-TLH-001",
       "month": 26,
       "ph": true,
       "doCleaning": true,
@@ -1598,7 +1646,7 @@
       "earlyDoAndTurbidityCalibration": true
     },
     {
-      "station": "ST-01",
+      "station": "HWW-TLH-001",
       "month": 27,
       "ph": true,
       "doCleaning": true,
@@ -1606,7 +1654,7 @@
       "earlyDoAndTurbidityCalibration": false
     },
     {
-      "station": "ST-01",
+      "station": "HWW-TLH-001",
       "month": 28,
       "ph": true,
       "doCleaning": true,
@@ -1614,7 +1662,7 @@
       "earlyDoAndTurbidityCalibration": true
     },
     {
-      "station": "ST-01",
+      "station": "HWW-TLH-001",
       "month": 29,
       "ph": true,
       "doCleaning": true,
@@ -1622,7 +1670,7 @@
       "earlyDoAndTurbidityCalibration": false
     },
     {
-      "station": "ST-01",
+      "station": "HWW-TLH-001",
       "month": 30,
       "ph": true,
       "doCleaning": true,
@@ -1630,7 +1678,7 @@
       "earlyDoAndTurbidityCalibration": true
     },
     {
-      "station": "ST-01",
+      "station": "HWW-TLH-001",
       "month": 31,
       "ph": true,
       "doCleaning": true,
@@ -1638,7 +1686,7 @@
       "earlyDoAndTurbidityCalibration": false
     },
     {
-      "station": "ST-01",
+      "station": "HWW-TLH-001",
       "month": 32,
       "ph": true,
       "doCleaning": true,
@@ -1646,7 +1694,7 @@
       "earlyDoAndTurbidityCalibration": true
     },
     {
-      "station": "ST-01",
+      "station": "HWW-TLH-001",
       "month": 33,
       "ph": true,
       "doCleaning": true,
@@ -1654,7 +1702,7 @@
       "earlyDoAndTurbidityCalibration": false
     },
     {
-      "station": "ST-01",
+      "station": "HWW-TLH-001",
       "month": 34,
       "ph": true,
       "doCleaning": true,
@@ -1662,7 +1710,7 @@
       "earlyDoAndTurbidityCalibration": true
     },
     {
-      "station": "ST-01",
+      "station": "HWW-TLH-001",
       "month": 35,
       "ph": true,
       "doCleaning": true,
@@ -1670,7 +1718,7 @@
       "earlyDoAndTurbidityCalibration": false
     },
     {
-      "station": "ST-01",
+      "station": "HWW-TLH-001",
       "month": 36,
       "ph": true,
       "doCleaning": true,
@@ -1678,7 +1726,7 @@
       "earlyDoAndTurbidityCalibration": true
     },
     {
-      "station": "ST-02",
+      "station": "HWW-KNG-001",
       "month": 7,
       "ph": true,
       "doCleaning": true,
@@ -1686,7 +1734,7 @@
       "earlyDoAndTurbidityCalibration": false
     },
     {
-      "station": "ST-02",
+      "station": "HWW-KNG-001",
       "month": 8,
       "ph": true,
       "doCleaning": true,
@@ -1694,7 +1742,7 @@
       "earlyDoAndTurbidityCalibration": true
     },
     {
-      "station": "ST-02",
+      "station": "HWW-KNG-001",
       "month": 9,
       "ph": true,
       "doCleaning": true,
@@ -1702,7 +1750,7 @@
       "earlyDoAndTurbidityCalibration": false
     },
     {
-      "station": "ST-02",
+      "station": "HWW-KNG-001",
       "month": 10,
       "ph": true,
       "doCleaning": true,
@@ -1710,7 +1758,7 @@
       "earlyDoAndTurbidityCalibration": true
     },
     {
-      "station": "ST-02",
+      "station": "HWW-KNG-001",
       "month": 11,
       "ph": true,
       "doCleaning": true,
@@ -1718,7 +1766,7 @@
       "earlyDoAndTurbidityCalibration": false
     },
     {
-      "station": "ST-02",
+      "station": "HWW-KNG-001",
       "month": 12,
       "ph": true,
       "doCleaning": true,
@@ -1726,7 +1774,7 @@
       "earlyDoAndTurbidityCalibration": true
     },
     {
-      "station": "ST-02",
+      "station": "HWW-KNG-001",
       "month": 13,
       "ph": true,
       "doCleaning": true,
@@ -1734,7 +1782,7 @@
       "earlyDoAndTurbidityCalibration": false
     },
     {
-      "station": "ST-02",
+      "station": "HWW-KNG-001",
       "month": 14,
       "ph": true,
       "doCleaning": true,
@@ -1742,7 +1790,7 @@
       "earlyDoAndTurbidityCalibration": true
     },
     {
-      "station": "ST-02",
+      "station": "HWW-KNG-001",
       "month": 15,
       "ph": true,
       "doCleaning": true,
@@ -1750,7 +1798,7 @@
       "earlyDoAndTurbidityCalibration": false
     },
     {
-      "station": "ST-02",
+      "station": "HWW-KNG-001",
       "month": 16,
       "ph": true,
       "doCleaning": true,
@@ -1758,7 +1806,7 @@
       "earlyDoAndTurbidityCalibration": true
     },
     {
-      "station": "ST-02",
+      "station": "HWW-KNG-001",
       "month": 17,
       "ph": true,
       "doCleaning": true,
@@ -1766,7 +1814,7 @@
       "earlyDoAndTurbidityCalibration": false
     },
     {
-      "station": "ST-02",
+      "station": "HWW-KNG-001",
       "month": 18,
       "ph": true,
       "doCleaning": true,
@@ -1774,7 +1822,7 @@
       "earlyDoAndTurbidityCalibration": true
     },
     {
-      "station": "ST-02",
+      "station": "HWW-KNG-001",
       "month": 19,
       "ph": true,
       "doCleaning": true,
@@ -1782,7 +1830,7 @@
       "earlyDoAndTurbidityCalibration": false
     },
     {
-      "station": "ST-02",
+      "station": "HWW-KNG-001",
       "month": 20,
       "ph": true,
       "doCleaning": true,
@@ -1790,7 +1838,7 @@
       "earlyDoAndTurbidityCalibration": true
     },
     {
-      "station": "ST-02",
+      "station": "HWW-KNG-001",
       "month": 21,
       "ph": true,
       "doCleaning": true,
@@ -1798,7 +1846,7 @@
       "earlyDoAndTurbidityCalibration": false
     },
     {
-      "station": "ST-02",
+      "station": "HWW-KNG-001",
       "month": 22,
       "ph": true,
       "doCleaning": true,
@@ -1806,7 +1854,7 @@
       "earlyDoAndTurbidityCalibration": true
     },
     {
-      "station": "ST-02",
+      "station": "HWW-KNG-001",
       "month": 23,
       "ph": true,
       "doCleaning": true,
@@ -1814,7 +1862,7 @@
       "earlyDoAndTurbidityCalibration": false
     },
     {
-      "station": "ST-02",
+      "station": "HWW-KNG-001",
       "month": 24,
       "ph": true,
       "doCleaning": true,
@@ -1822,7 +1870,7 @@
       "earlyDoAndTurbidityCalibration": true
     },
     {
-      "station": "ST-02",
+      "station": "HWW-KNG-001",
       "month": 25,
       "ph": true,
       "doCleaning": true,
@@ -1830,7 +1878,7 @@
       "earlyDoAndTurbidityCalibration": false
     },
     {
-      "station": "ST-02",
+      "station": "HWW-KNG-001",
       "month": 26,
       "ph": true,
       "doCleaning": true,
@@ -1838,7 +1886,7 @@
       "earlyDoAndTurbidityCalibration": true
     },
     {
-      "station": "ST-02",
+      "station": "HWW-KNG-001",
       "month": 27,
       "ph": true,
       "doCleaning": true,
@@ -1846,7 +1894,7 @@
       "earlyDoAndTurbidityCalibration": false
     },
     {
-      "station": "ST-02",
+      "station": "HWW-KNG-001",
       "month": 28,
       "ph": true,
       "doCleaning": true,
@@ -1854,7 +1902,7 @@
       "earlyDoAndTurbidityCalibration": true
     },
     {
-      "station": "ST-02",
+      "station": "HWW-KNG-001",
       "month": 29,
       "ph": true,
       "doCleaning": true,
@@ -1862,7 +1910,7 @@
       "earlyDoAndTurbidityCalibration": false
     },
     {
-      "station": "ST-02",
+      "station": "HWW-KNG-001",
       "month": 30,
       "ph": true,
       "doCleaning": true,
@@ -1870,7 +1918,7 @@
       "earlyDoAndTurbidityCalibration": true
     },
     {
-      "station": "ST-02",
+      "station": "HWW-KNG-001",
       "month": 31,
       "ph": true,
       "doCleaning": true,
@@ -1878,7 +1926,7 @@
       "earlyDoAndTurbidityCalibration": false
     },
     {
-      "station": "ST-02",
+      "station": "HWW-KNG-001",
       "month": 32,
       "ph": true,
       "doCleaning": true,
@@ -1886,7 +1934,7 @@
       "earlyDoAndTurbidityCalibration": true
     },
     {
-      "station": "ST-02",
+      "station": "HWW-KNG-001",
       "month": 33,
       "ph": true,
       "doCleaning": true,
@@ -1894,7 +1942,7 @@
       "earlyDoAndTurbidityCalibration": false
     },
     {
-      "station": "ST-02",
+      "station": "HWW-KNG-001",
       "month": 34,
       "ph": true,
       "doCleaning": true,
@@ -1902,7 +1950,7 @@
       "earlyDoAndTurbidityCalibration": true
     },
     {
-      "station": "ST-02",
+      "station": "HWW-KNG-001",
       "month": 35,
       "ph": true,
       "doCleaning": true,
@@ -1910,7 +1958,7 @@
       "earlyDoAndTurbidityCalibration": false
     },
     {
-      "station": "ST-02",
+      "station": "HWW-KNG-001",
       "month": 36,
       "ph": true,
       "doCleaning": true,
@@ -1918,7 +1966,7 @@
       "earlyDoAndTurbidityCalibration": true
     },
     {
-      "station": "ST-03",
+      "station": "HWW-NHU-001",
       "month": 7,
       "ph": true,
       "doCleaning": true,
@@ -1926,7 +1974,7 @@
       "earlyDoAndTurbidityCalibration": false
     },
     {
-      "station": "ST-03",
+      "station": "HWW-NHU-001",
       "month": 8,
       "ph": true,
       "doCleaning": true,
@@ -1934,7 +1982,7 @@
       "earlyDoAndTurbidityCalibration": true
     },
     {
-      "station": "ST-03",
+      "station": "HWW-NHU-001",
       "month": 9,
       "ph": true,
       "doCleaning": true,
@@ -1942,7 +1990,7 @@
       "earlyDoAndTurbidityCalibration": false
     },
     {
-      "station": "ST-03",
+      "station": "HWW-NHU-001",
       "month": 10,
       "ph": true,
       "doCleaning": true,
@@ -1950,7 +1998,7 @@
       "earlyDoAndTurbidityCalibration": true
     },
     {
-      "station": "ST-03",
+      "station": "HWW-NHU-001",
       "month": 11,
       "ph": true,
       "doCleaning": true,
@@ -1958,7 +2006,7 @@
       "earlyDoAndTurbidityCalibration": false
     },
     {
-      "station": "ST-03",
+      "station": "HWW-NHU-001",
       "month": 12,
       "ph": true,
       "doCleaning": true,
@@ -1966,7 +2014,7 @@
       "earlyDoAndTurbidityCalibration": true
     },
     {
-      "station": "ST-03",
+      "station": "HWW-NHU-001",
       "month": 13,
       "ph": true,
       "doCleaning": true,
@@ -1974,7 +2022,7 @@
       "earlyDoAndTurbidityCalibration": false
     },
     {
-      "station": "ST-03",
+      "station": "HWW-NHU-001",
       "month": 14,
       "ph": true,
       "doCleaning": true,
@@ -1982,7 +2030,7 @@
       "earlyDoAndTurbidityCalibration": true
     },
     {
-      "station": "ST-03",
+      "station": "HWW-NHU-001",
       "month": 15,
       "ph": true,
       "doCleaning": true,
@@ -1990,7 +2038,7 @@
       "earlyDoAndTurbidityCalibration": false
     },
     {
-      "station": "ST-03",
+      "station": "HWW-NHU-001",
       "month": 16,
       "ph": true,
       "doCleaning": true,
@@ -1998,7 +2046,7 @@
       "earlyDoAndTurbidityCalibration": true
     },
     {
-      "station": "ST-03",
+      "station": "HWW-NHU-001",
       "month": 17,
       "ph": true,
       "doCleaning": true,
@@ -2006,7 +2054,7 @@
       "earlyDoAndTurbidityCalibration": false
     },
     {
-      "station": "ST-03",
+      "station": "HWW-NHU-001",
       "month": 18,
       "ph": true,
       "doCleaning": true,
@@ -2014,7 +2062,7 @@
       "earlyDoAndTurbidityCalibration": true
     },
     {
-      "station": "ST-03",
+      "station": "HWW-NHU-001",
       "month": 19,
       "ph": true,
       "doCleaning": true,
@@ -2022,7 +2070,7 @@
       "earlyDoAndTurbidityCalibration": false
     },
     {
-      "station": "ST-03",
+      "station": "HWW-NHU-001",
       "month": 20,
       "ph": true,
       "doCleaning": true,
@@ -2030,7 +2078,7 @@
       "earlyDoAndTurbidityCalibration": true
     },
     {
-      "station": "ST-03",
+      "station": "HWW-NHU-001",
       "month": 21,
       "ph": true,
       "doCleaning": true,
@@ -2038,7 +2086,7 @@
       "earlyDoAndTurbidityCalibration": false
     },
     {
-      "station": "ST-03",
+      "station": "HWW-NHU-001",
       "month": 22,
       "ph": true,
       "doCleaning": true,
@@ -2046,7 +2094,7 @@
       "earlyDoAndTurbidityCalibration": true
     },
     {
-      "station": "ST-03",
+      "station": "HWW-NHU-001",
       "month": 23,
       "ph": true,
       "doCleaning": true,
@@ -2054,7 +2102,7 @@
       "earlyDoAndTurbidityCalibration": false
     },
     {
-      "station": "ST-03",
+      "station": "HWW-NHU-001",
       "month": 24,
       "ph": true,
       "doCleaning": true,
@@ -2062,7 +2110,7 @@
       "earlyDoAndTurbidityCalibration": true
     },
     {
-      "station": "ST-03",
+      "station": "HWW-NHU-001",
       "month": 25,
       "ph": true,
       "doCleaning": true,
@@ -2070,7 +2118,7 @@
       "earlyDoAndTurbidityCalibration": false
     },
     {
-      "station": "ST-03",
+      "station": "HWW-NHU-001",
       "month": 26,
       "ph": true,
       "doCleaning": true,
@@ -2078,7 +2126,7 @@
       "earlyDoAndTurbidityCalibration": true
     },
     {
-      "station": "ST-03",
+      "station": "HWW-NHU-001",
       "month": 27,
       "ph": true,
       "doCleaning": true,
@@ -2086,7 +2134,7 @@
       "earlyDoAndTurbidityCalibration": false
     },
     {
-      "station": "ST-03",
+      "station": "HWW-NHU-001",
       "month": 28,
       "ph": true,
       "doCleaning": true,
@@ -2094,7 +2142,7 @@
       "earlyDoAndTurbidityCalibration": true
     },
     {
-      "station": "ST-03",
+      "station": "HWW-NHU-001",
       "month": 29,
       "ph": true,
       "doCleaning": true,
@@ -2102,7 +2150,7 @@
       "earlyDoAndTurbidityCalibration": false
     },
     {
-      "station": "ST-03",
+      "station": "HWW-NHU-001",
       "month": 30,
       "ph": true,
       "doCleaning": true,
@@ -2110,7 +2158,7 @@
       "earlyDoAndTurbidityCalibration": true
     },
     {
-      "station": "ST-03",
+      "station": "HWW-NHU-001",
       "month": 31,
       "ph": true,
       "doCleaning": true,
@@ -2118,7 +2166,7 @@
       "earlyDoAndTurbidityCalibration": false
     },
     {
-      "station": "ST-03",
+      "station": "HWW-NHU-001",
       "month": 32,
       "ph": true,
       "doCleaning": true,
@@ -2126,7 +2174,7 @@
       "earlyDoAndTurbidityCalibration": true
     },
     {
-      "station": "ST-03",
+      "station": "HWW-NHU-001",
       "month": 33,
       "ph": true,
       "doCleaning": true,
@@ -2134,7 +2182,7 @@
       "earlyDoAndTurbidityCalibration": false
     },
     {
-      "station": "ST-03",
+      "station": "HWW-NHU-001",
       "month": 34,
       "ph": true,
       "doCleaning": true,
@@ -2142,7 +2190,7 @@
       "earlyDoAndTurbidityCalibration": true
     },
     {
-      "station": "ST-03",
+      "station": "HWW-NHU-001",
       "month": 35,
       "ph": true,
       "doCleaning": true,
@@ -2150,7 +2198,7 @@
       "earlyDoAndTurbidityCalibration": false
     },
     {
-      "station": "ST-03",
+      "station": "HWW-NHU-001",
       "month": 36,
       "ph": true,
       "doCleaning": true,
@@ -2175,7 +2223,7 @@
   "disclosures": [
     "All allowance values are analyst choices, not vendor averages or quotations.",
     "A complete modelled scope is not a complete verified installation. Low/high scenarios are not probability or confidence bounds.",
-    "No student or named teammate is assigned as an operator, payer or field signatory.",
+    "One station per river: Tô Lịch, Kim Ngưu and Nhuệ. Monthly routes must serve three river locations; no distances or travel times have been measured. No student or named teammate is assigned as an operator, payer or field signatory.",
     "No free labour, free cloud capacity, free replacement caps or confirmed grants are assumed."
   ]
 }

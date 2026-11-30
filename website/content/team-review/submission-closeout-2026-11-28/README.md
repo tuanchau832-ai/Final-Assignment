@@ -1,5 +1,7 @@
 # Bá Nguyên — bàn giao chi phí và hồ sơ bài nộp, 28/11/2026
 
+> **Scope superseded 30 November:** [Use the three-river correction and new Word documents](../three-river-alignment-2026-11-30/README.md). Financial listing dates remain historical.
+
 **Đọc gói này thay các hướng dẫn/tổng partial trước đây.** Người dùng cho phép dự toán các khoản chưa có giá bằng allowance nội bộ và cho phép áp đúng gói tích hợp lên final-website. Main và branch Tuấn không thuộc phạm vi sửa. Không còn chờ Akai/Đạt nghiên cứu giá hoặc nhận thêm vai trò.
 
 ## 1. Số liệu đang dùng

@@ -1,0 +1,26 @@
+{
+  "method": "Conservative whitespace count across rendered main pages and Team, including table text and simulation labels; references and appendices excluded.",
+  "pages": [
+    {
+      "page": "p-home",
+      "words": 808
+    },
+    {
+      "page": "p-design",
+      "words": 549
+    },
+    {
+      "page": "p-solution",
+      "words": 1066
+    },
+    {
+      "page": "p-implementation",
+      "words": 1143
+    },
+    {
+      "page": "p-team",
+      "words": 199
+    }
+  ],
+  "total": 3765
+}

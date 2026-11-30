@@ -1,0 +1,14 @@
+{
+  "base": "11c97e738c58ca7822325ea60cf90de9da3536ec",
+  "candidate": "C:\\Users\\admin\\AppData\\Local\\Temp\\hww-three-river-20261130\\website",
+  "changed": [
+    "src\\content\\pages\\home.html",
+    "src\\content\\pages\\implementation.html",
+    "src\\content\\pages\\solution.html",
+    "src\\scenes\\mapScene.ts",
+    "src\\scenes\\riverScene.ts",
+    "src\\scripts\\site.ts",
+    "public\\embed\\simulator\\Simulation.html",
+    "public\\embed\\station\\script.js"
+  ]
+}

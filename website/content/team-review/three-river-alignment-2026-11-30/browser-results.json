@@ -1,0 +1,18 @@
+[
+  {
+    "width": 390,
+    "consistentRiverNamesAndIds": true,
+    "budgetUnchanged": true,
+    "noPageOverflow": true,
+    "appendixAndWordDownloads": true,
+    "runtimeErrors": []
+  },
+  {
+    "width": 1440,
+    "consistentRiverNamesAndIds": true,
+    "budgetUnchanged": true,
+    "noPageOverflow": true,
+    "appendixAndWordDownloads": true,
+    "runtimeErrors": []
+  }
+]

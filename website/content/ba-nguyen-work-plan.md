@@ -1,5 +1,8 @@
 # Kế hoạch phần việc Bá Nguyên — Cost Analysis
 
+> **30/11/2026:** [Current correction: exactly one demo station per river; revised cost/Word/appendix and integration package](team-review/three-river-alignment-2026-11-30/README.md). Earlier geographic scope is superseded; the budget is hypothetical hardware deployment, not current demo expenditure.
+
+
 > **ĐÃ CÓ GÓI THAY THẾ — 28/11:** [Chi phí rút gọn, ngân sách kế hoạch 339.314.885 VND, lịch 36 chuyến và hồ sơ Word/AI](team-review/submission-closeout-2026-11-28/README.md). Những số partial, lịch và yêu cầu chờ trong tài liệu dưới đây là lịch sử khi khác gói mới; không chuyển tiếp như câu hỏi mới.
 
 
