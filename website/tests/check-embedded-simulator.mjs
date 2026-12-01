@@ -63,7 +63,7 @@ for (const [name, rule, overrides, expectedLimit, breached] of cases) {
     measure();
     const state = messages.at(-1);
     assert.equal(state.type, 'station-state', name);
-    assert.equal(state.id, 'NH-04', name);
+    assert.equal(state.id, 'HWW-KNG-001', name);
     assert.equal(state.rule, rule, name);
     assert.equal(state.limit, expectedLimit, name);
     assert.equal(state.breached, breached, name);

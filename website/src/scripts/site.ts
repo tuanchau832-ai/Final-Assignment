@@ -1,6 +1,5 @@
 // @ts-nocheck  (ported from the design prototype; typed loosely on purpose)
 import { CRIT, OPTS, BUILD, PH_KIT, LIFE, TEAM } from '../content/data';
-import { planningSummary } from '../content/planning-budget';
 import { MapScene } from '../scenes/mapScene';
 import { RiverScene } from '../scenes/riverScene';
 
@@ -48,9 +47,8 @@ const dong = v => '₫' + fmt(v);
 const station = BUILD.reduce((a, x) => a + x.p, 0), dearest = Math.max(...BUILD.map(x => x.p));
 $('#bomBuild').innerHTML = BUILD.map(x => `
   <div class="it"><div><b>${esc(x.n)}</b><small>${esc(x.s)}</small></div><div class="bar"><i data-w="${(x.p / dearest * 100).toFixed(1)}"></i></div><span class="p">${dong(x.p)}</span></div>`).join('') + `<div class="tot"><span>Listed subtotal per station</span><span>${dong(station)}</span></div>`;
-const COSTS = { first: station, rest: 2 * station, spare: PH_KIT.p, total: 3 * station + PH_KIT.p };
+const COSTS = { first: station, spare: PH_KIT.p };
 $$('[data-cost]').forEach(el => { el.textContent = dong(COSTS[el.dataset.cost]); });
-$$('[data-budget]').forEach(el => { el.textContent = dong(planningSummary[el.dataset.budget]); });
 
 /* life-cycle wheel */
 const wheel = $('#wheel');

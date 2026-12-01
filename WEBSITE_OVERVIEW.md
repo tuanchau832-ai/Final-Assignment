@@ -1,4 +1,4 @@
-> **Sửa phạm vi 30/11/2026:** Ba trạm demo tổng cộng, mỗi sông một trạm. Tô Lịch phát lại mô phỏng, Kim Ngưu Wokwi mô phỏng, Nhuệ dự kiến/chưa có số đo. Lịch phần cứng 0/6/6 và ngân sách ba năm là giả định tương lai; không là lịch vận hành thực tế của demo.
+> **Cập nhật 01/12/2026.** App demo có ba mục trạm, mỗi sông một mục. Tô Lịch phát lại dữ liệu mô phỏng, Kim Ngưu dùng Wokwi, Nhuệ dự kiến và chưa có số đo. Đề xuất phần cứng là một trạm trên sông Tô Lịch trong bốn tháng, với ngân sách dự toán 54.727.247 VND.
 
 # Hanoi WaterWatch: tổng quan toàn bộ website
 
@@ -27,7 +27,7 @@ Cập nhật ngày 28/11/2026, theo code trong thư mục `website/` trên máy 
 | Nhóm | Group One, 6 thành viên |
 | Môn học | Communication for IT Professionals, tutorial 319265, thứ Ba 9:00–11:50 |
 | Ngôn ngữ trên web | Tiếng Anh (trạm 3D mở riêng có thêm tiếng Việt) |
-| Giới hạn độ dài | Báo cáo chính 4.000 từ; hiện khoảng 2.625 từ |
+| Giới hạn độ dài | Báo cáo chính giới hạn 4.000 từ; xem số đếm trong chân trang |
 
 **Câu hỏi thiết kế:** *How might we detect untreated wastewater discharges into Hanoi's rivers in real time?*
 
@@ -111,7 +111,7 @@ Website là một trang duy nhất, chuyển mục bằng hash (`#trang` hoặc 
 
 ### 5.1 Home
 
-1. **Banner:** tên dự án, câu khẳng định, hai nút (Read the summary, Try the live demo), bốn số nhanh (3 trạm thí điểm, 2 giây mỗi lần đo, 3 lần xấu thì báo, lab kiểm trước khi phạt). Phía sau là bản đồ 3D: Sông Hồng, Đuống, Nhuệ, Tô Lịch, Kim Ngưu và ba trạm demo trên ba sông: HWW-TLH-001 Tô Lịch (replay mô phỏng), HWW-KNG-001 Kim Ngưu (Wokwi mô phỏng), HWW-NHU-001 Nhuệ (dự kiến, chưa có số đo). Lần lượt từng trạm phát hiện xả thải, chuyển đỏ, nước phía hạ lưu đỏ theo, hiện vùng cảnh báo 1 km và tín hiệu bay tới cơ quan (Department).
+1. **Banner:** tên dự án, câu khẳng định, hai nút (Read the summary, Try the live demo), bốn số nhanh (3 mục trạm mô phỏng, 2 giây mỗi lần đo, 3 lần xấu thì báo, lab kiểm trước khi phạt). Phía sau là bản đồ 3D: Sông Hồng, Đuống, Nhuệ, Tô Lịch, Kim Ngưu và ba trạm demo trên ba sông: HWW-TLH-001 Tô Lịch (replay mô phỏng), HWW-KNG-001 Kim Ngưu (Wokwi mô phỏng), HWW-NHU-001 Nhuệ (dự kiến, chưa có số đo). Tình huống minh họa ở Tô Lịch và Kim Ngưu chuyển đỏ khi phát hiện xả thải, hiển thị vùng cảnh báo và truyền tín hiệu tới cơ quan. Nhuệ giữ trạng thái dự kiến.
 2. **Summary:** câu hỏi thiết kế và bảng Problem, Solution, Who benefits, Pilot cost, Status.
 3. **Why it matters:** bốn con số
    - 30% nước thải sinh hoạt hằng ngày của Hà Nội được xử lý (VnExpress, 2024)
@@ -175,35 +175,17 @@ Trong hai tuần đầu, mỗi trạm tự học mức nền của mình. Hạn 
 
 | # | Mục | Nội dung chính |
 |---|---|---|
-| 1 | Rollout plan | Khảo sát và xin báo giá → lắp và thử trạm 1 → mua trạm 2, 3 nếu đạt → vận hành đến năm 3. Có cổng nghiệm thu 5 điều kiện |
-| 2 | Operation | Đơn vị chủ quản, đơn vị vận hành, lab, phường và dân. 6 chuyến bảo trì chung, 18 lượt kiểm trạm, mục tiêu sửa 48 giờ |
-| 3 | Cost analysis | Giá thiết bị đã có, danh sách còn chờ báo giá, link bằng chứng |
+| 1 | Rollout plan | Khảo sát một điểm trên Tô Lịch, đo nền hai tuần, vận hành thử và đánh giá vào cuối tháng 4. |
+| 2 | Operation | Đơn vị chủ quản, đơn vị vận hành, lab, phường và dân. Dự kiến hai chuyến vào tháng 2 và 4. Tần suất thực tế phụ thuộc hướng dẫn thiết bị. Mục tiêu sửa 48 giờ cần thống nhất với đơn vị vận hành. |
+| 3 | Cost analysis | Dự toán 54.727.247 VND cho một trạm trong bốn tháng. Table 4 và Appendix E ghi cơ sở cho từng khoản. |
 | 4 | Risks and community reaction | Số đo sai gần ngưỡng, bám bẩn và trôi, mệt mỏi cảnh báo, mất cắp hoặc ngập, nhà máy phản đối, khoảng cách số |
 | 5 | Life cycle | Bánh xe 6 giai đoạn: Materials, Assembly, Transport, Installation, Use, End of life; mỗi giai đoạn có tác động, bên liên quan, cách ứng phó |
 | 6 | Journey map | Kịch bản bà Lan, 58 tuổi, nuôi cá ở Thanh Trì: 02:00 xả thải → 02:01 phát hiện → 02:02 nhận SMS → 06:00 giữ được cá → ngày 2 lấy mẫu |
 | 7 | Recommendations | Chốt báo giá và bên trả phí; thử 1 trạm ngoài thực địa; thống nhất vai trò pháp lý của dữ liệu; thử với người lớn tuổi; thêm cảm biến amoni; công khai và liên kết dữ liệu |
 
-**Chi phí thiết bị cho một trạm** (giá niêm yết ghi ngày 19–25/11/2026, USD đổi theo ₫25.940):
+Dự toán bốn tháng gồm 37.023.247 VND dựng trạm, 3.000.000 VND cho hai chuyến, 4.004.000 VND cho các dịch vụ, 700.000 VND vật tư bổ sung và quỹ dự phòng cố định 10.000.000 VND. Quỹ dự phòng tương đương 22,36% chi phí trước dự phòng. Khoản dựng trạm đã bao gồm bộ pH dự phòng và dung dịch ban đầu. Ngân sách là ước tính và nguồn tài trợ chưa được xác nhận.
 
-| Thiết bị | Giá (₫) |
-|---|---:|
-| Cảm biến độ đục (SEN0710) | 5.940.260 |
-| Cảm biến oxy hoà tan (SEN0680) | 4.428.000 |
-| Bộ đầu dò pH công nghiệp (SEN0169-V2) | 1.683.506 |
-| Modem 4G (SIM7600G-H-M.2) | 1.566.000 |
-| Board ESP32 | 195.000 |
-| Cảm biến nhiệt độ (DS18B20) | 35.000 |
-| Bộ chuyển RS485 | 35.000 |
-| Bốn đầu siết cáp | 12.700 |
-| **Tổng một trạm** | **13.933.146** |
-
-| Tổng hợp | Giá (₫) |
-|---|---:|
-| Trạm 2 và 3 | 27.790.932 |
-| Một bộ pH dự phòng dùng chung | 1.683.506 |
-| **Đã có giá (3 trạm + dự phòng)** | **43.482.944** |
-
-Đây chưa phải ngân sách đầy đủ: nguồn điện, anten, hộp, lắp đặt, SIM, hosting, bảo trì, sửa chữa và thải bỏ chưa có giá.
+[Chi tiết dự toán và liên kết nguồn](website/public/documents/four-month-pilot-2026-12-01.html)
 
 ### 5.5 Team
 
