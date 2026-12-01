@@ -1,0 +1,291 @@
+{
+  "scope": "One proposed physical station on Tô Lịch for four months; the three-river app remains simulated.",
+  "fxAssumptionVndPerUsd": 25940,
+  "fxDate": "2026-11-19",
+  "sourcePriceDates": "Check individual listings; historic price basis unless separately verified.",
+  "setup": [
+    {
+      "item": "Q190 core equipment",
+      "quantity": 1,
+      "unit": 13933146,
+      "amount": 13933146,
+      "evidence": "listed_price_with_assumed_quantity",
+      "basis": "Same four sensors, RS485 and provisional four glands; native listings converted at historical budget rate.",
+      "sources": [
+        "lilygo-controller",
+        "hshop-do",
+        "dfrobot-ph",
+        "dfrobot-turbidity"
+      ]
+    },
+    {
+      "item": "Reference power, electronics enclosure and microSD",
+      "quantity": 1,
+      "unit": 4312000,
+      "amount": 4312000,
+      "evidence": "listed_price_with_assumed_quantity",
+      "basis": "Six listed components; not a complete tested solar installation.",
+      "sources": [
+        "giva-panel",
+        "solar-controller",
+        "vac-battery",
+        "e360-buck",
+        "haidang-enclosure",
+        "phongvu-card"
+      ]
+    },
+    {
+      "item": "One optional shared pH kit, included in this scenario",
+      "quantity": 1,
+      "unit": 1683506,
+      "amount": 1683506,
+      "evidence": "listed_price_with_assumed_quantity",
+      "basis": "One physical shared kit at a time; not three initial spares.",
+      "sources": [
+        "dfrobot-ph"
+      ]
+    },
+    {
+      "item": "Initial shared buffer and KCl stock",
+      "quantity": 1,
+      "unit": 1048000,
+      "amount": 1048000,
+      "evidence": "listed_price_with_assumed_quantity",
+      "basis": "Two 500mL buffer bottles and one 18mL KCl bottle. Replenishment below excludes these starter bottles.",
+      "sources": [
+        "dongbac-ph4",
+        "dongbac-ph7",
+        "mlab-storage"
+      ]
+    },
+    {
+      "item": "Panel/probe brackets and protective cage",
+      "quantity": 1,
+      "unit": 2000000,
+      "amount": 2000000,
+      "evidence": "analyst_planning_allowance_not_quote",
+      "basis": "Per-site fabricated support allowance; no supplier quote or structural acceptance.",
+      "sources": []
+    },
+    {
+      "item": "Ventilated weather protection for AGM battery",
+      "quantity": 1,
+      "unit": 600000,
+      "amount": 600000,
+      "evidence": "analyst_planning_allowance_not_quote",
+      "basis": "Separate from the listed electronics enclosure; mounting/fit/ventilation still engineering assumptions.",
+      "sources": []
+    },
+    {
+      "item": "Outdoor wire, conduit and connectors",
+      "quantity": 1,
+      "unit": 500000,
+      "amount": 500000,
+      "evidence": "analyst_planning_allowance_not_quote",
+      "basis": "Allow 10m/site at 30000 VND/m plus 200000 fittings in base; lengths are assumptions, not surveyed measurements.",
+      "sources": []
+    },
+    {
+      "item": "DC fuses, isolation and terminals",
+      "quantity": 1,
+      "unit": 400000,
+      "amount": 400000,
+      "evidence": "analyst_planning_allowance_not_quote",
+      "basis": "Per-site parts allowance, not a validated protection design.",
+      "sources": []
+    },
+    {
+      "item": "Earthing and surge-protection materials",
+      "quantity": 1,
+      "unit": 500000,
+      "amount": 500000,
+      "evidence": "analyst_planning_allowance_not_quote",
+      "basis": "Cost allowance; soil/lightning/site requirements may alter scope.",
+      "sources": []
+    },
+    {
+      "item": "Additional analog/interface and small integration parts",
+      "quantity": 1,
+      "unit": 150000,
+      "amount": 150000,
+      "evidence": "analyst_planning_allowance_not_quote",
+      "basis": "Excludes the already priced RS485 converter; not an assertion that a particular ADC is required.",
+      "sources": []
+    },
+    {
+      "item": "Bench integration, firmware and offline-buffer work",
+      "quantity": 6,
+      "unit": 600000,
+      "amount": 3600000,
+      "evidence": "analyst_planning_allowance_not_quote",
+      "basis": "Six 8-hour person-days; not completed engineering work or field validation.",
+      "sources": [
+        "fdi-labour-benchmark",
+        "tiasang-labour-benchmark"
+      ]
+    },
+    {
+      "item": "Site assembly and initial commissioning labour",
+      "quantity": 2,
+      "unit": 600000,
+      "amount": 1200000,
+      "evidence": "analyst_planning_allowance_not_quote",
+      "basis": "Two person-days/site, including initial calibration labour; materials and reference services separately itemised.",
+      "sources": [
+        "fdi-labour-benchmark",
+        "tiasang-labour-benchmark"
+      ]
+    },
+    {
+      "item": "Planning, survey and deployment preparation labour",
+      "quantity": 2,
+      "unit": 600000,
+      "amount": 1200000,
+      "evidence": "analyst_planning_allowance_not_quote",
+      "basis": "Two person-days/project; no survey results are claimed.",
+      "sources": [
+        "fdi-labour-benchmark"
+      ]
+    },
+    {
+      "item": "Operator training and handover labour",
+      "quantity": 2,
+      "unit": 600000,
+      "amount": 1200000,
+      "evidence": "analyst_planning_allowance_not_quote",
+      "basis": "Two person-days/project; recipients remain proposed.",
+      "sources": [
+        "tiasang-labour-benchmark"
+      ]
+    },
+    {
+      "item": "Reference instruments / independent acceptance service",
+      "quantity": 1,
+      "unit": 1500000,
+      "amount": 1500000,
+      "evidence": "analyst_planning_allowance_not_quote",
+      "basis": "Allowance/site for hire or verification; not arranged free equipment or a certified laboratory quotation.",
+      "sources": []
+    },
+    {
+      "item": "International shipment allowance",
+      "quantity": 1,
+      "unit": 1000000,
+      "amount": 1000000,
+      "evidence": "analyst_planning_allowance_not_quote",
+      "basis": "One planned international shipment; final shipping charges unverified.",
+      "sources": []
+    },
+    {
+      "item": "Domestic equipment delivery allowance",
+      "quantity": 1,
+      "unit": 200000,
+      "amount": 200000,
+      "evidence": "analyst_planning_allowance_not_quote",
+      "basis": "Cargo delivery/site; the public 110000 Hanoi minimum is a benchmark, not a complete quoted route. Not crew transport.",
+      "sources": [
+        "lalamove-freight-benchmark"
+      ]
+    },
+    {
+      "item": "Additional commissioning mobilisation",
+      "quantity": 1,
+      "unit": 300000,
+      "amount": 300000,
+      "evidence": "analyst_planning_allowance_not_quote",
+      "basis": "One additional commissioning trip beyond the two routine visits.",
+      "sources": []
+    },
+    {
+      "item": "Unspecified supply tax/import/payment allowance",
+      "quantity": 1,
+      "unit": 1696595,
+      "amount": 1696595,
+      "evidence": "analyst_planning_allowance_not_quote",
+      "basis": "Allocated provisional reserve for uncertain taxes/freight; not a legal tax rate.",
+      "sources": []
+    }
+  ],
+  "visits": [
+    {
+      "item": "Two visits: two technicians at 600,000 VND/person-day",
+      "quantity": 4,
+      "unit": 600000,
+      "amount": 2400000
+    },
+    {
+      "item": "Travel for two visits",
+      "quantity": 2,
+      "unit": 300000,
+      "amount": 600000
+    }
+  ],
+  "services": [
+    {
+      "item": "Cloud compute",
+      "quantity": 4,
+      "unit": 337220,
+      "amount": 1348880
+    },
+    {
+      "item": "Postgres storage, 20 GB",
+      "quantity": 4,
+      "unit": 155640,
+      "amount": 622560
+    },
+    {
+      "item": "Cloud usage reserve",
+      "quantity": 4,
+      "unit": 155640,
+      "amount": 622560
+    },
+    {
+      "item": "Software support allowance",
+      "quantity": 4,
+      "unit": 300000,
+      "amount": 1200000
+    },
+    {
+      "item": "Connect8: 30-day cycles",
+      "quantity": 5,
+      "unit": 8000,
+      "amount": 40000
+    },
+    {
+      "item": "Additional messages allowance",
+      "quantity": 4,
+      "unit": 30000,
+      "amount": 120000
+    },
+    {
+      "item": "One SIM activation allowance",
+      "quantity": 1,
+      "unit": 50000,
+      "amount": 50000
+    }
+  ],
+  "supplies": [
+    {
+      "item": "Additional calibration/cleaning materials, excluding initial buffer and KCl stock",
+      "quantity": 1,
+      "unit": 700000,
+      "amount": 700000
+    }
+  ],
+  "contingency": 10000000,
+  "setupTotal": 37023247,
+  "visitsTotal": 3000000,
+  "servicesTotal": 4004000,
+  "suppliesTotal": 700000,
+  "subtotal": 44727247,
+  "total": 54727247,
+  "contingencyPercentageOfSubtotal": 22.35773643747848,
+  "notes": [
+    "The 150,000 VND activation allowance for three SIMs in the previous model is reduced to 50,000 VND for one SIM.",
+    "Five cycles cover a possible 121–150-day calendar period; actual billing depends on dates.",
+    "The four-month consumables allowance excludes the 1,048,000 VND starter buffers and KCl in setup.",
+    "The 36-month model is historical and not added to this budget.",
+    "Two visits are an assumed schedule; manufacturer guidance on more frequent pH calibration and DO cleaning remains a limitation.",
+    "Monthly remote monitoring and unpriced disposal remain outside the stated scope; 48-hour repair is a target, not a contract."
+  ]
+}

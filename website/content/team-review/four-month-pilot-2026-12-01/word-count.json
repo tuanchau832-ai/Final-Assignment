@@ -1,0 +1,26 @@
+{
+  "method": "Rendered main articles and Team; includes table cells and all lifecycle stages, excludes navigation, references and appendices. Recount before submission.",
+  "pages": [
+    {
+      "id": "p-home",
+      "count": 807
+    },
+    {
+      "id": "p-design",
+      "count": 544
+    },
+    {
+      "id": "p-solution",
+      "count": 1049
+    },
+    {
+      "id": "p-implementation",
+      "count": 967
+    },
+    {
+      "id": "p-team",
+      "count": 199
+    }
+  ],
+  "total": 3675
+}

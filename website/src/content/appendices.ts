@@ -1,6 +1,6 @@
 import type { ReportSection } from './types';
 import { references } from './references';
-import { planningDetailRows } from './planning-budget';
+import { pilotDetailRows } from './four-month-budget';
 import { currentCostComparisonRows } from './current-cost-comparison';
 import { referenceAdditionRows } from './reference-cost-scenario';
 
@@ -48,21 +48,19 @@ export default {
       id: "cost-budget-detail",
       title: "Appendix E — cost ledger and assumptions",
       paragraphs: [{
-        text: "The project has one demo station on each of the Tô Lịch, Kim Ngưu and Nhuệ rivers. Tô Lịch uses simulated replay, Kim Ngưu uses simulated Wokwi input, and Nhuệ is planned with no measurements. The hardware budget is a hypothetical future deployment across these three rivers, not money already spent on the demo. This cost-only appendix separates listings from analyst allowances, not supplier quotations or field results. The independent 32-task strict-90-day illustration is historical; this model uses 48 early two-monthly DO/turbidity tasks within 36 monthly field routes. Six testing rounds and 16 station checks are included in those visits. Hardware renewal figures are funding reserves, not failure predictions.",
+        text: "The proposed hardware pilot is one Tô Lịch station for four months; the three-river software demo is separate. The ledger retains starter pH buffers and KCl in setup; the additional supplies allowance excludes these. Two visits are budgeted in months 2 and 4; manufacturer guidance for more frequent care remains a limitation. Prices are listings or planning amounts, not supplier quotations.",
         citations: references.filter(r => ["fdi-labour-benchmark","tiasang-labour-benchmark","dfrobot-do-maintenance","dfrobot-ph-calibration","dfrobot-turbidity","render-storage-benchmark","lalamove-freight-benchmark","recycling-scope-benchmark"].includes(r.id)),
       }],
       table: {
         id: "cost-budget-ledger",
-        caption: "Appendix E1. Base planning-budget ledger; unit prices and allowances in VND",
-        columns: ["Item", "Evidence class", "Quantity", "Unit VND", "Amount VND", "Assumptions and scope"],
-        rows: planningDetailRows, wide: true,
+        caption: "Appendix E1. Four-month pilot ledger; quantities and VND",
+        columns: ["Item", "Quantity", "Unit VND", "Amount VND", "Evidence class", "Assumptions and scope"],
+        rows: pilotDetailRows, wide: true,
         scrollHint: "Scroll horizontally for quantities, evidence class and exclusions.",
       },
       documents: [
-        {title:"Current three-river correction and revised Word",url:"/documents/ba-nguyen-three-river-correction-2026-11-30.html"},
-        {title:"Budget workbook and funding proposal",url:"/documents/ba-nguyen-three-river-correction-2026-11-30.html"},
-        {title:"Cost section and appendices (Word)",url:"/documents/ba-nguyen-cost-submission-2026-11-30.docx"},
-        {title:"Group Word compilation draft — URL and team evidence still required",url:"/documents/hanoi-waterwatch-group-compilation-draft-2026-11-30.docx"},
+        {title:"Four-month budget and assumptions",url:"/documents/four-month-pilot-2026-12-01.html"},
+        {title:"Cost section and appendices (Word)",url:"/documents/ba-nguyen-cost-submission-2026-12-01.docx"},
       ],
     },
     {
@@ -77,7 +75,7 @@ export default {
     },
     {
       id: "cost-reference-components",
-      title: "Appendix E3 — listed reference additions",
+      title: "Appendix E3 — historical three-station reference additions (not used)",
       paragraphs: [{text:"The last two partial totals below belong to the earlier listing-only scenario. They reconcile prices and are not additional amounts to add to the newer planning budget. The 25,940 VND/USD rate remains a historical assumption.", citations: references.filter(r => ["giva-panel","solar-controller","vac-battery","e360-buck","haidang-enclosure","phongvu-card","dongbac-ph4","dongbac-ph7","mlab-storage"].includes(r.id))}],
       table:{
         id:"reference-additions-table",caption:"Earlier reference component scenario; not a validated kit or quotation",

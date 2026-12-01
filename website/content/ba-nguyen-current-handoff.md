@@ -1,5 +1,8 @@
 # Bá Nguyên — bắt đầu đọc tại đây
 
+> **C?p nh?t 01/12/2026:** [?? xu?t m?t tr?m T? L?ch trong b?n th?ng v? h? s? b?n giao m?i](team-review/four-month-pilot-2026-12-01/README.md): 54.727.247 VND, g?m qu? d? ph?ng c? ??nh 10.000.000 VND. ?? xu?t ph?n c?ng ba n?m d??i ??y l? l?ch s?. G?i b?n giao ???c chia s? tr?n nh?nh B? Nguy?n; website chung ch?a t?ch h?p patch.
+
+
 > **30/11/2026:** [Current correction: exactly one demo station per river; revised cost/Word/appendix and integration package](team-review/three-river-alignment-2026-11-30/README.md). Earlier geographic scope is superseded; the budget is hypothetical hardware deployment, not current demo expenditure.
 
 

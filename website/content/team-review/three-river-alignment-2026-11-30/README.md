@@ -1,5 +1,7 @@
 # Sửa thống nhất ba sông — Bá Nguyên, 30/11/2026
 
+> **C?p nh?t 01/12:** [?? xu?t ph?n c?ng m?t tr?m, b?n th?ng](../four-month-pilot-2026-12-01/README.md) thay ng?n s?ch ba tr?m/ba n?m; c?u h?nh ba tr?m demo v?n gi?.
+
 **Phạm vi chính thức:** ba trạm demo tổng cộng, mỗi sông một trạm. Không dùng phương án ba trạm trên Tô Lịch. Bản sửa này thay cách mô tả phạm vi trong gói bàn giao 28/11.
 
 | Mã thống nhất | Sông | Trạng thái theo registry của app |
