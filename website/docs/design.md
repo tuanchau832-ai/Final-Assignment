@@ -1,57 +1,34 @@
-Hanoi WaterWatch report redesign specification
-Current visual system
-The assessment is a hash-routed report with an animated 3D river map on Home, animated river headers on report pages, full-width reading bands and a content width of up to 1,240 px. Match the existing typography and tokens in src/styles/base.css. Use Oswald for headings, Source Serif 4 for reading, Public Sans for interface text and IBM Plex Mono for instrument readouts. The base palette uses deep river blue #0b2238, light reading ground #f2f5f8, lime #c8f169, coral #ff6b57 and teal #7fd6e8. Use the theme-aware text and line tokens for contrast.
 
-The new layouts use open spacing, section rules and clear type hierarchy wherever the requested redesign removes cards. Chart categories, alert states and selected controls also need readable text or shape cues. Keep figures and assessment evidence near the content they support.
-Homepage
-Problem statements. Give the needs statement and the ideal-situation statement their own pull-quote block, with a large decorative quotation mark, a short accent rule and larger serif text. Keep Ideal situation as a distinct label and retain the inline emphasis in the needs statement. Mark decoration as hidden from assistive technology. Keep the statements presented as the team’s framing.
+## Approved accessibility and evidence follow-up
 
-Cause and consequence. Use two equal desktop columns with a thin vertical rule down the middle. Make both headings visibly larger and bold. Align each cause with its matching consequence and use row spacing or horizontal rules to make the four pairings easy to scan. On small screens each pair reads Cause followed by Consequence, with both labels available.
-Design
-Design criteria. Figure 1 becomes one centered circular chart. Draw six sectors clockwise from the top, with external leader lines ending at their corresponding text. Include the criterion name, percentage, description, rationale and proposed target. Distribute callouts around the chart and route lines without crossings. On narrow screens, put a compact chart above a text key ordered to match the sectors.
-Criterion	Weight	Existing colour
-Timely	25%	#c8f169
-Traceable	20%	#4a9fd8
-Reliable	20%	#2f8f83
-Clear for residents	15%	#f2a541
-Durable	10%	#8ea6b8
-Affordable	10%	#ff9b8a
+These refinements build on the original report redesign. Keep the report's claims, supporting evidence, and scenario distinctions intact. In particular, the three-river software demo uses simulated or planned entries, and the four-month hardware pilot proposes a single Tô Lịch station.
 
+### Home and Design
 
-Scores behind each total. Place the table under “See the scores behind each total,” spanning the report column so all six criteria fit. The table has three body rows and six score columns, plus a row-header stub for the options. Each score shows five stars, with filled stars for the points earned and outlined stars for the remainder. A cell with four filled stars reads “4 out of 5” to assistive technology. Keep the existing score reasons accessible by keyboard and touch, for example in concise cell text. At narrow widths, keep the 3 × 6 relationship in a labelled, horizontally scrollable table.
-Option	Timely	Traceable	Reliable	Clear for residents	Durable	Affordable
-A · Sensor stations	5	5	4	4	3	3
-B · Test kits and app	2	2	2	4	5	4
-C · Manual sampling	1	3	5	2	4	2
+- Use “Early warning for untreated wastewater at Hanoi’s river outfalls.” as the hero lead. Directly above the buttons, keep “Simulated demo · Proposed hardware pilot” visible at all widths. Supporting hero copy uses 18 px / 1.5 on desktop and 16 px / 1.5 on mobile. Keep the full river-by-river context in the summary. Retain the planned problem pull quotes and paired causes and consequences.
+- Near the summary heading, put an evidence list with “The problem” → #home-problem, “Why sensor stations won” → #design-selection, “Prototype test results” → #solution-testing, and “Four-month pilot budget” → #implementation-cost.
+- Wrap Figure 3 around its chart and caption. Its hash should place the figure below the combined header and section navigation with 12 px of clearance. A keyboard-activated link focuses the comparison heading. Maintain the existing figure hash.
+- Number the clockwise criteria sectors and their matching key entries 1–6 while retaining percentages, colours, and text. At widths below 480 px, use a 112 px sticky Option column. Put “Scroll for all six criteria” before the horizontally scrollable score table and keep rationales at 15 px / 1.45.
 
+### Solution
 
-Keep Figure 3’s bars as the weighted summary. The table shows the raw ratings behind those bars.
-Solution
-Section	Layout and behavior
-Detailed Design	Keep the five steps and Figure 4 on the dark river band. As the flow enters view, illuminate the border around each step’s icon in sequence. Use the existing lime accent, keep all descriptions visible and let reduced motion show a static flow. The effect is an explanation of the process.
-Inside a station	Match the left model viewport to the full right column at desktop widths. Let the model fill its wrapper without distorting it, and use a bounded aspect ratio when stacked. Put Play tour beside the numbered parts and switch the control to Pause tour during playback. Start on demand, move through parts 1–5 once, stop on the final part and offer replay. Manual selection stops playback and selects the requested part. Keep the active marker, model camera and description in sync.
-Alert Rules	Put the rule introduction and Table 2 heading on the left and the pH, dissolved oxygen, turbidity and temperature metrics on the right, two per row. Each metric has a distinct two-tone fill-and-outline icon, label, live value, threshold and explanation. Use open spacing with no surrounding card frame. Keep recognizable text or styling for a breached metric. Stack the columns as needed and keep the simulator below.
-Prototyping	Show one open slide at a time, with a single image, caption, editorial text and relevant links. Use Previous/Next controls and “P1 of 3” style position feedback or a prototype label. Keep swipe optional and provide working buttons and keyboard controls. Keep rotation manual, and reveal the appropriate slide if a figure deep link points to it.
-FAQ	Place FAQ immediately after Testing as the final Solution section. Use a simple vertical list of expandable question headings. Reuse the existing answers about false alarms, access to readings without an account, alerts for older residents, and theft or floods. Link from Solution navigation to #solution-faq.
+- At mobile widths, place the station tour button and “Part n of 5 · Name” directly below the model, then the part list. Show a clear unselected state. Keep a synchronized camera, marker and list selection, accessible keyboard operation, and a reduced-motion camera transition.
+- Give simulator presets and labelled numeric fields a 44 px minimum interactive height, with 16 px mobile input text. Continue to support direct value editing and the graphical controls. Preserve the existing station-state protocol and alert behavior.
+- Include the active name in the carousel counter, such as “P2 of 3 · Map app”. Keep the native FAQ. The coral alert badge in the 3D embed uses #0b2238 text and continues to describe the alert in words.
 
+### Implementation
 
-Prototype images. Use a screenshot of the browser simulator for P1 and a screenshot of the actual 3D embed for P3. Neither screenshot is currently in public/img/. Use public/img/app-v2.jpg for P2, retaining Figure 9 and its simulated-data/historical screenshot caption. Figure 8’s credited AI-assisted concept belongs with its Appendix F evidence if it moves out of the carousel. Keep its caption and attribution with the image and check links to both figures. Remove the version-change summaries from the carousel.
-Implementation
-Rollout plan. Use a continuous horizontal line with four nodes and the existing dates, headings and notes. Read left to right from Before launch / Survey and prepare through Weeks 1–2 / Baseline and test, Months 1–4 / Operate, and Month 4 / Decide. At mobile widths the same order runs down a vertical line.
+- Below 720 px, lead Cost analysis with 54,727,247 VND at 32 px / 1.1, “One station · four months · includes the fixed reserve”, and an “Open Appendix E ledger” link before supporting prose and component costs. Keep the desktop row, Table 4, and its calculation columns. Put a visible horizontal-scroll hint before the table at narrow widths.
+- Keep the single-row life-cycle selector and active underline. On narrow screens, show edge cues only while more options are available in that direction. Above the detail rows, print “Stage n of 6 · Name”. Preserve keyboard navigation with arrows, Home and End.
 
-Operation. Lay out the Department of Agriculture and Environment, system operator, accredited laboratory, and wards and residents as four open columns on desktop. Place a visually related icon above each role heading and its responsibilities below. Show the maintenance figures and supporting note as open content beneath the roles. Use readable columns or a single stack at smaller widths.
+### Team, References, and Appendices
 
-Cost analysis. Put the three headline numbers in a desktop row. Each item reads heading, large value, then a short description.
-Headline	Value	Supporting description
-Core equipment	13,933,146 VND	Listed core components for one station.
-Spare pH kit	1,683,506 VND	One shared spare included in setup.
-Four-month total	54,727,247 VND	Planning budget for one station, including a fixed 10,000,000 VND reserve.
+- On mobile, use 112 px portraits or initials tiles beside each member's name and role. Link each member to a unique declaration entry as “View [name]’s contribution”. Display the draft status above those records.
+- References has a persistent “Search sources” label. Set bibliography type to 17 px / 1.6 and a 70ch measure on desktop, and 16 px / 1.6 with a 16 px hanging indent on mobile. A report citation jumps to the matching internal reference. Preserve the full APA text and URL, and provide a clearly named “Open source” action where an external URL exists.
+- Add “Evidence quick links” above the Appendix accordions for decision notes (B), prototype results and CSV (D), cost ledger and Word file (E), and AI evidence (F). Put key downloads near the start of D and E. Keep Appendix E’s Item column pinned in its own scroll region. Keep existing appendix hashes working, and give the ledger a direct route-prefixed hash.
 
+### Shared navigation
 
-Keep Table 4’s Item, VND, How calculated and Type columns with roomier rows and right-aligned values. Render CAPEX, OPEX and Reserve as text tags with restrained colour. Give the total row a stronger top rule, a light theme-aware tint and bold value. Below the table, show Who pays? and After the pilot in two open columns with a narrow-screen stack. Use a decorative ₫ marker for each funding bullet and keep the proposed payer, households’ zero payment, month-four decision and funding alternatives clear.
-
-Risks and community reaction. Use an illustrative exchange between User and Admin. Align the speaker bubbles on opposite sides and distinguish speakers by text labels and bubble framing. Each concern keeps its likelihood and impact and each reply keeps the corresponding response and source. Give replies a short typing cue as their exchange enters view, then show the full text. Keep the transcript in reading order and use a static display with reduced motion.
-
-Life cycle. Use a horizontal selector in place of the wheel-and-cards arrangement. Order the stages Materials, Assembly, Transport, Installation, Use and End of life. Keep the controls on one line and underline the selected stage. At narrow widths, scroll the selector locally so the full labels remain usable. Below it, present Impact, Stakeholders and Response as three labelled rows, with optional horizontal rules between them. Keep Figure 10’s caption associated with the selector and details.
-
-Recommendations. Display the six recommendations as a three-column, two-row grid on desktop, with two columns or one column as width decreases. Give each section a single top rule, heading and explanation. Use the current recommendation order and remove the numbered card framing.
+- Below 720 px, show the active section next to a “Sections” disclosure in the sticky section bar. Keyboard users can open it, enter its links, close it with Escape, and return focus to its control. Choose a section without trapping focus. Wide layouts retain the existing labelled links.
+- Use #17606f for focus on light reading backgrounds, and bright teal for dark ones. Retain visible press, selected, and disabled states without changing the demo’s logic.
+- Use compact evidence headers for References and Appendices, with headings sized 44 px / 1.1 on desktop and 36 px / 1.1 on mobile. Preserve the report's typefaces and visual identity.
