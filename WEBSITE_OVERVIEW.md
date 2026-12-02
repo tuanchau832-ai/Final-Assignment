@@ -156,7 +156,7 @@ Nhóm giữ lại ý hay của hai phương án còn lại: dân báo ô nhiễm
 | Mục | Nội dung |
 |---|---|
 | Detailed design | Năm bước: Sense → Check → Send → Alert → Confirm |
-| Inside a station | Trạm 3D và 5 bộ phận: pin mặt trời 20 W; hộp điều khiển ESP32 + 4G; lồng đầu dò inox có chổi gạt; hộp khoá trên mực ngập; biển ID và mã QR |
+| Inside a station | Trạm 3D và 5 bộ phận: pin mặt trời 20 W; hộp điều khiển ESP32 + 4G; lồng đầu dò inox (vệ sinh bằng tay khi bảo trì); hộp khoá trên mực ngập; biển ID và mã QR |
 | Alert rules | Ngưỡng theo QCVN 08:2023/BTNMT, kèm simulator cảm biến |
 | Live demo | Demo điện thoại, ô trạng thái, nút điều khiển, nhật ký |
 | Prototyping | Ba tab: P1 Sensor station (ESP32 trên Wokwi), P2 Map app (web app mobile, Việt–Anh, chữ lớn), P3 Station model (Tinkercad ghép ảnh bờ kè) |

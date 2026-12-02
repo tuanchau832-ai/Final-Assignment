@@ -66,7 +66,7 @@ Báo cáo cuối kỳ của **Group One** (6 thành viên), môn *Communication 
 - **Bên trong một trạm (trạm 3D tương tác):**
   - Pin mặt trời 20 W kèm pin sạc.
   - Hộp điều khiển ESP32 với modem 4G, lưu số đo offline khi mất mạng.
-  - Cage đầu dò bằng inox có chổi gạt chống bám bẩn, chứa 4 đầu dò pH, DO, độ đục, nhiệt độ.
+  - Cage đầu dò bằng inox, vệ sinh bằng tay mỗi lần bảo trì, chứa 4 đầu dò pH, DO, độ đục, nhiệt độ.
   - Hộp có khoá, bắt vào tường kè phía trên mực ngập.
   - Biển số cửa xả và mã QR để dân xem tình trạng trực tiếp.
 - **Luật cảnh báo (theo QCVN 08:2023/BTNMT):**
@@ -106,7 +106,7 @@ Trang đi theo 7 bước: Rollout plan → Operation → Cost analysis → Risks
 | Rủi ro | Mức độ | Ứng phó |
 |---|---|---|
 | Số đo sai khi gần ngưỡng | Possible, tác động cao | Đối chiếu máy tham chiếu trước khi mua thêm (độ đục khoảng ±50 NTU, DO ±0,6 mg/L) |
-| Đầu dò bám bẩn và trôi số đo | Likely, tác động vừa | Chổi gạt, vệ sinh theo lịch, thêm chuyến khi số đo trôi |
+| Đầu dò bám bẩn và trôi số đo | Likely, tác động vừa | Vệ sinh bằng tay theo lịch, thêm chuyến khi số đo trôi |
 | Mệt mỏi vì cảnh báo | Possible, tác động cao | Luật 3 lần đo và nền riêng từng trạm |
 | Mất cắp hoặc ngập | Possible, tác động vừa | Lồng khoá trên mực ngập, phường trông |
 | Nhà máy phản đối | Possible, tác động cao | Lab xác nhận trước khi phạt, cụm công nghiệp dùng cảnh báo để sửa xử lý |

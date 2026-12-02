@@ -20,7 +20,7 @@ btns:"Buttons: TEST checks the sensors, SYNC sends stored data now, CAL is for c
 howE:"Part 2",howT:"How the station works",howP:"Tap a step, or press Play to run through all five.",
 steps:[
 ["Wastewater leaves the drain","Household and industrial wastewater flows through the underground drain and comes out here, before it mixes with the river. Measuring at the mouth shows which outlet the pollution comes from."],
-["The probe measures","The probe hangs in the outflow and measures pH, dissolved oxygen (DO), turbidity and temperature every few minutes. A wiper brush keeps the sensors clean."],
+["The probe measures","The probe hangs in the outflow and measures pH, dissolved oxygen (DO), turbidity and temperature every few minutes. Technicians clean the sensors by hand at each service visit."],
 ["Readings travel up the cable","A sealed cable runs up the embankment wall to the white box on the railing post, above flood level."],
 ["The box checks the limits","The controller compares each reading with the QCVN limit and shows it on the screen. Only 3 readings in a row over the limit turn the light red."],
 ["The alert goes out","The 4G / LoRa antenna sends every reading to the cloud. When the light turns red, the beacon flashes, people nearby get a phone alert and the authority sees it on the map."]],
@@ -45,7 +45,7 @@ btns:"Nút bấm: TEST kiểm tra cảm biến, SYNC gửi ngay dữ liệu đan
 howE:"Bộ phận 2",howT:"Trạm hoạt động như thế nào",howP:"Bấm vào từng bước, hoặc bấm Chạy để xem cả năm bước.",
 steps:[
 ["Nước thải chảy ra từ cống","Nước thải sinh hoạt và công nghiệp chảy qua cống ngầm và đổ ra ở đây, trước khi hoà vào sông. Đo ngay tại miệng cống cho biết ô nhiễm đến từ cửa xả nào."],
-["Đầu dò đo nước","Đầu dò treo trong dòng nước thải, đo pH, oxy hoà tan (DO), độ đục và nhiệt độ vài phút một lần. Chổi gạt giữ cho cảm biến sạch."],
+["Đầu dò đo nước","Đầu dò treo trong dòng nước thải, đo pH, oxy hoà tan (DO), độ đục và nhiệt độ vài phút một lần. Kỹ thuật viên vệ sinh cảm biến bằng tay mỗi lần bảo trì."],
 ["Số đo chạy lên theo cáp","Cáp kín nước chạy dọc tường kè lên hộp trắng gắn trên cột lan can, cao hơn mức ngập."],
 ["Hộp so với ngưỡng","Bộ điều khiển so từng số đo với ngưỡng QCVN và hiện lên màn hình. Chỉ khi 3 lần đo liên tiếp vượt ngưỡng thì đèn mới chuyển đỏ."],
 ["Gửi cảnh báo","Ăng-ten 4G / LoRa gửi mọi số đo lên hệ thống. Khi đèn đỏ, đèn báo động nháy, người dân gần đó nhận cảnh báo trên điện thoại và cơ quan quản lý thấy trên bản đồ."]],
@@ -173,7 +173,7 @@ cyl(0.08,0.42,M(0xF2F4F6,{roughness:.4}),0,0,0,probeG);
 const pcap=new THREE.Mesh(new THREE.SphereGeometry(0.08,14,8,0,Math.PI*2,0,Math.PI/2),M(0xF2F4F6));pcap.position.y=0.21;probeG.add(pcap);
 box(0.17,0.02,0.17,M(0x1F3A5A),0,0.02,0,probeG);
 [[-0.035,-0.035],[0.035,-0.035],[-0.035,0.035],[0.035,0.035]].forEach(([x,z])=>cyl(0.012,0.07,M(0x1d7fc4),x,-0.24,z,probeG,8));
-const wiper=box(0.02,0.16,0.02,M(0x1F3A5A),0.09,-0.16,0,probeG);wiper.rotation.z=0.4;
+
 const pulseMat=new THREE.MeshBasicMaterial({color:0xFFD447,transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide});
 const pulses=[0,1,2].map(i=>{const r=new THREE.Mesh(new THREE.RingGeometry(0.16,0.2,32),pulseMat.clone());r.rotation.x=-Math.PI/2;r.position.set(0.42,WATER_Y+0.03,NEAR-0.72);r.userData.t=i/3;scene.add(r);return r});
 const outletHit=new THREE.Mesh(new THREE.SphereGeometry(0.75,10,8),new THREE.MeshBasicMaterial({visible:false}));outletHit.position.set(0.15,-1.7,NEAR-0.6);outletG.add(outletHit);
