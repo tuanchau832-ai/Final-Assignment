@@ -81,3 +81,30 @@ dialog.zoom button{position:fixed;top:14px;right:14px;width:48px;height:48px;bor
   .phead h1{font-size:38px}
   .bom .tot{flex-wrap:wrap;gap:4px 12px}
 }
+
+/* ---------- live demo: verification steps ---------- */
+.dots i.clean{background:#4caf50}
+.ctrl .log .warn{color:var(--amber)}
+.alert small{display:block;margin-top:6px;font:600 12px/1.35 var(--sans);color:#5b6b78}
+.alert small:empty{display:none}
+.alert.clear{border-left-color:#4caf50}
+.alert.clear b{color:#2f6b1a}
+.cycles{display:flex;align-items:center;gap:10px;font:600 11px/1.2 var(--sans);color:#5b6b78}
+.cyc{display:flex;gap:4px;flex:none}
+.cyc i{width:12px;height:12px;border-radius:50%;background:#e1e7ec;transition:background .3s}
+.cyc i.ok{background:#4caf50}
+.cyc i.bad{background:#ff6b57}
+
+/* ---------- cross-references and citations ---------- */
+a.xref{font-weight:600;text-decoration-style:dotted}
+a.cite-link{text-decoration-style:dotted;text-decoration-thickness:1px}
+a.cite-link[target=_blank]::after{content:"↗";font-size:.75em;margin-left:1px;vertical-align:super;text-decoration:none;display:inline-block}
+.xref-flash{animation:xrefFlash 1.8s ease-out}
+@keyframes xrefFlash{0%,35%{box-shadow:0 0 0 4px color-mix(in srgb,var(--blue) 55%,transparent);border-radius:12px}100%{box-shadow:0 0 0 4px transparent}}
+
+.sheet .ttl{gap:8px}
+.sheet .ttl .badge{flex:none}
+
+/* measurable target under each design criterion */
+.crit .tgt{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font:500 13.5px/1.45 var(--sans);color:var(--ink)}
+.crit .tgt b{color:var(--lime-ink)}

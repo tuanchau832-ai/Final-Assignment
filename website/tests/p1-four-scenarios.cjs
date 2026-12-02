@@ -1,22 +1,25 @@
 // P1 test: four scenarios x 10 runs on the embedded ESP32 simulator, driven through the report page.
+// Alert rule under test: 3 bad readings in a row confirm a latched alert; 3 clean readings in a row clear it (all clear).
 // Run `npm run build && npx vite preview --port 4173` in website/, then `node tests/p1-four-scenarios.cjs`.
 // Needs Playwright (npm i -D playwright). Results are written to OUT as JSON.
-const { chromium } = require('playwright');
+const { chromium } = require(process.env.PW || 'playwright');
 const fs = require('fs');
 const OUT = process.env.OUT || '.';
 (async () => {
-  const b = await chromium.launch();
+  const b = await chromium.launch(process.env.PW_CHANNEL ? { channel: process.env.PW_CHANNEL } : {});
   const p = await b.newPage({ viewport: { width: 1400, height: 1000 } });
   await p.route(/fonts\.(googleapis|gstatic)\.com/, r => r.abort());
   await p.goto('http://127.0.0.1:4173/#solution-demo'); await p.waitForTimeout(4000);
   // record every state message the page receives from the simulator
-  await p.evaluate(() => { window.__S = []; addEventListener('message', e => { const d = e.data; if (d && d.type === 'station-state') { window.__last = d.sim; window.__S.push({ t: performance.now(), sim: d.sim, cnt: d.cnt, alert: d.alert, mode: d.mode, v: d.values }); } }); });
+  await p.evaluate(() => { window.__S = []; addEventListener('message', e => { const d = e.data; if (d && d.type === 'station-state') { window.__last = d.sim; window.__S.push({ t: performance.now(), sim: d.sim, reads: d.reads, phase: d.phase, cnt: d.cnt, alert: d.alert, mode: d.mode, v: d.values }); } }); });
   const sim = async js => p.evaluate(js);
   const frameClick = sel => sim(`document.querySelector('#simFrame').contentDocument.querySelector('${sel}').click()`);
   const speed = x => frameClick(`#spd [data-s="${x}"]`);
   const normalMode = () => frameClick('#modes [data-m="normal"]');
   const states = () => sim('window.__S.splice(0)');
-  const phoneAlert = () => sim(`document.querySelector('#appAlert').classList.contains('show')`);
+  // the red alert on the phone (the green all-clear notice that replaces it does not count)
+  const phoneAlert = () => sim(`(e => e.classList.contains('show') && !e.classList.contains('clear'))(document.querySelector('#appAlert'))`);
+  const phoneAllClear = () => sim(`document.querySelector('#appAlert').classList.contains('clear')`);
   const mapBadge = () => sim(`document.querySelector('#ptBadge').textContent`);
   const reset = async () => { await p.evaluate(() => document.querySelector('#btnReset').click()); await p.waitForTimeout(600); await states(); };
   const rows = [];
@@ -41,11 +44,15 @@ const OUT = process.env.OUT || '.';
     const s = await states(); const first = s.find(x => x.alert);
     rows.push({ scenario: 'Sudden discharge', run: r, alert_raised: !!first, station_alert_sim_s: first ? +(first.sim - s0).toFixed(1) : null, phone_alert_wall_s: toPhone != null ? +(toPhone / 1000).toFixed(1) : null, map: await mapBadge(), pass: !!first && toPhone != null });
     console.log(JSON.stringify(rows[rows.length - 1]));
-    // 4. Return to normal: water clears (mode back to normal, no reset); time until the alert clears and the map is green
-    await normalMode(); const w1 = Date.now();
-    const cleared = await waitUntil(async () => !(await phoneAlert()) && (await mapBadge()) === 'Normal', 60000);
-    const s2 = await states(); const end = s2.find(x => !x.alert && x.cnt === 0);
-    rows.push({ scenario: 'Return to normal', run: r, cleared: cleared != null, clear_wall_s: cleared != null ? +(cleared / 1000).toFixed(1) : null, map: await mapBadge(), pass: cleared != null });
+    // the alert must still be on 6 s into the discharge (latched, not a one-off flash)
+    await p.waitForTimeout(6000); const held = await phoneAlert();
+    rows[rows.length - 1].alert_held_after_6s = held; rows[rows.length - 1].pass = rows[rows.length - 1].pass && held;
+    // 4. Return to normal: the discharge stops (no reset); the alert stays until 3 clean readings, then the all clear
+    await p.evaluate(() => document.querySelector('#btnStop').click());
+    const cleared = await waitUntil(async () => (await phoneAllClear()) && (await mapBadge()) === 'Normal', 60000);
+    const s2 = await states(); const firstClean = s2.find(x => x.phase === 'clearing'), end = s2.find(x => x.phase === 'normal');
+    const heldWhileClearing = s2.filter(x => x.phase === 'clearing').every(x => x.alert);
+    rows.push({ scenario: 'Return to normal', run: r, cleared: cleared != null, clear_wall_s: cleared != null ? +(cleared / 1000).toFixed(1) : null, clean_readings_to_clear: firstClean && end ? end.reads - firstClean.reads + 1 : null, alert_held_while_clearing: heldWhileClearing, map: await mapBadge(), pass: cleared != null && heldWhileClearing });
     console.log(JSON.stringify(rows[rows.length - 1]));
   }
   // 3. One odd reading (debris on the probe)

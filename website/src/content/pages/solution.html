@@ -6,6 +6,7 @@
     <a class="btn ghost" href="#solution-demo">← Back to Solution</a>
     <div class="row">
       <button class="btn lime" type="button" data-proxy="btnDischarge">Simulate a discharge</button>
+      <button class="btn ghost" type="button" data-proxy="btnStop">Stop discharge</button>
       <button class="btn ghost" type="button" data-proxy="btnSpike">Single spike</button>
       <button class="btn ghost" type="button" data-proxy="btnReset">Reset</button>
     </div>
@@ -102,18 +103,20 @@
               <circle cx="176" cy="176" r="7" fill="#2f6df6" stroke="#fff" stroke-width="3"/>
               <text x="187" y="180" style="font:700 10px Public Sans,Arial;fill:#2f6df6">You</text>
             </svg>
-            <div class="alert" id="appAlert" role="status"><b>Red alert · Kim Ngưu River, simulated demo</b>Untreated wastewater detected at <span id="alertTime">02:15</span>. Do not use river water for crops or fish. 400 m from you.</div>
+            <div class="alert" id="appAlert" role="status"><b id="alertHd">Red alert · Kim Ngưu River, simulated demo</b><span id="alertMsg">Untreated wastewater confirmed at <span id="alertTime">02:15</span> after 3 readings in a row. Do not use river water for crops or fish. 400 m from you.</span><small id="alertSub"></small></div>
           </div>
           <div class="sheet">
             <div class="ttl"><span>HWW-KNG-001 · Kim Ngưu, simulated demo</span><span class="badge" id="ptBadge">Normal</span></div>
             <div class="reads"><div><small>pH</small><b id="rPh">7.2</b></div><div><small>DO</small><b id="rDo">5.1</b></div><div><small>NTU</small><b id="rTu">38</b></div><div><small>°C</small><b id="rTe">27.4</b></div></div>
+            <div class="cycles"><span class="cyc" id="cycDots" aria-hidden="true"></span><small id="cycNote">Last 6 readings · 3 red in a row confirms</small></div>
           </div>
         </div>
       </div>
       <div class="ctrl">
-        <div class="head reveal" style="margin:0"><p class="kicker">Live demo</p><h2>Make the river dirty</h2><p class="lede">Three bad readings in a row raise an alert; a single spike is ignored.</p><p class="cap" style="margin-top:10px"><b>Figure 7.</b> Resident phone view, driven by the simulator.</p></div>
+        <div class="head reveal" style="margin:0"><p class="kicker">Live demo</p><h2>Make the river dirty</h2><p class="lede">Every 2 seconds the station checks one reading. Three bad readings in a row confirm an alert, a single spike is ignored, and a confirmed alert stays on until three readings in a row are back within limits.</p><p class="cap" style="margin-top:10px"><b>Figure 7.</b> Resident phone view, driven by the simulator.</p></div>
         <div class="row">
           <button class="btn lime" id="btnDischarge" type="button">Simulate a discharge</button>
+          <button class="btn ghost" id="btnStop" type="button">Stop discharge</button>
           <button class="btn ghost" id="btnSpike" type="button">Single spike</button>
           <button class="btn ghost" id="btnReset" type="button">Reset</button>
           <a class="btn ghost demo-open" id="btnDemo" href="#solution-live">Full-screen demo ⤢</a>
@@ -137,7 +140,7 @@
           <div><b>How it was made</b><p>A browser ESP32 model with sliders as probes (Figure 6), plus Wokwi firmware that feeds the app.</p></div>
           <div><b>Form and function</b><p>Reads every 2 s, applies Table 2 and the three-reading rule, and turns the map and phone red.</p></div>
           <div><b>How it was tested</b><p>Four scenarios, ten automated runs each (Table 3).</p></div>
-          <div><b>Results</b><p>39 of 40 runs passed; phones warned a median 5.4 s after a discharge; no false alarms.</p></div>
+          <div><b>Results</b><p>40 of 40 runs passed; phones warned a median 5.5 s after a discharge, the alert stayed on until 3 clean readings, and there were no false alarms.</p></div>
           <div><b>Changes in version 2</b><p>A fixed turbidity limit alarmed constantly on polluted water, so version 2 compares with each station’s baseline.</p></div>
         </div>
         <div class="btnrow" style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn ghost" href="#solution-rules">Open the simulator</a><a class="btn ghost" href="#appendices-testing">Test log (Appendix D)</a></div>
@@ -153,7 +156,7 @@
             <div><b>Changes in version 2</b><p>Three pages, logo colours with red only for pollution, larger labelled pins, one alert per event.</p></div>
           </div>
           <div style="display:grid;gap:18px">
-            <figure style="margin:0;display:grid;gap:14px"><div class="figframe"><img src="img/app-v1.jpg" alt="First mock-up of the WaterWatch app: a red alert for the Nhue River above a colour-coded map, with callouts explaining push alerts, red points, the river map and station details." loading="lazy"></div><figcaption class="cap"><b>Figure 8.</b> P2 version 1: first mock-up of the resident app.</figcaption></figure>
+            <figure style="margin:0;display:grid;gap:14px"><div class="figframe"><img src="/img/ai-evidence/akai-monitoring-app-concept.png" width="1672" height="941" alt="Three phone screens of the WaterWatch app: a monitoring map to locate a station, the station's pH, dissolved oxygen, turbidity and temperature readings with an unusual-reading flag awaiting review, and a form to report an observation with a photo." loading="lazy"></div><figcaption class="cap"><b>Figure 8.</b> P2 resident flow: locate a station, review its readings, report an observation. AI-assisted concept mock-up with simulated data (Appendix F, Output F1).</figcaption></figure>
             <figure style="margin:0;display:grid;gap:14px"><div class="figframe"><img src="img/app-v2.jpg" alt="Version 2 of the WaterWatch app: a phone map with the Tô Lịch station selected and its four readings, the Alerts page listing pollution events with their handling status, and the administrator Notifications page with station controls." loading="lazy"></div><figcaption class="cap"><b>Figure 9.</b> Historical prototype screenshots; any earlier station labels are not the current three-river mapping. P2 version 2: station map, Alerts page and administrator page (simulated data).</figcaption></figure>
           </div>
         </div>
@@ -173,17 +176,17 @@
 
   <section class="band" id="solution-testing">
     <div class="wrap">
-      <div class="head reveal"><p class="kicker">Testing</p><h2>Does it catch a discharge, and only a real one?</h2><p class="lede">Ten automated runs per scenario on the simulated station and phone (Figures 6–7), 29 November 2026.</p></div>
-      <p class="cap" style="margin:0 0 12px"><b>Table 3.</b> P1 simulator test results from 29 November, before the three-river update.</p>
+      <div class="head reveal"><p class="kicker">Testing</p><h2>Does it catch a discharge, and only a real one?</h2><p class="lede">Ten automated runs per scenario on the simulated station and phone (Figures 6–7), 2 December 2026, with the verified, latched alert rule.</p></div>
+      <p class="cap" style="margin:0 0 12px"><b>Table 3.</b> P1 simulator test results, 2 December 2026 (Appendix D1).</p>
       <div class="scen">
         <div class="card reveal"><b>Normal water, 5 minutes</b><p>Expected: no alert, map stays green.</p><span class="res">10/10 · no alert in 5 minutes</span></div>
-        <div class="card reveal d1"><b>Sudden discharge</b><p>Expected: alert; time from discharge to phone.</p><span class="res part">9/10 · phone warned in 5.0–5.9 s; 1 check timed out</span></div>
-        <div class="card reveal d2"><b>Single false spike</b><p>Expected: no alert.</p><span class="res">10/10 · spike ignored</span></div>
-        <div class="card reveal d3"><b>Return to normal</b><p>Expected: map back to green.</p><span class="res">10/10 · green again in 9–15 s</span></div>
+        <div class="card reveal d1"><b>Sudden discharge</b><p>Expected: alert after 3 bad readings, kept on the phone.</p><span class="res">10/10 · phone warned in 5.3–5.5 s; still on 6 s later</span></div>
+        <div class="card reveal d2"><b>Single false spike</b><p>Expected: no alert.</p><span class="res">10/10 · count reached 1/3, then reset</span></div>
+        <div class="card reveal d3"><b>Return to normal</b><p>Expected: alert held until 3 clean readings, then all clear.</p><span class="res">10/10 · all clear 13.9–16 s after the discharge stopped</span></div>
       </div>
       <div class="grid2" style="margin-top:20px;align-items:stretch">
         <div class="card reveal"><h3>Feedback and changes</h3><ul class="fbl"><li><b>Fixed turbidity limit alarms on a polluted river</b>Baseline rule (P1)</li><li><b>App: too much text, one colour</b>Three pages, logo colours (P2)</li><li><b>Labels hid the 3D station</b>Numbered markers (P3)</li></ul></div>
-        <div class="note reveal d1"><b>Limitation</b><p>The simulator tests detection and alert logic, not sensor accuracy in real water. Oxygen probes need frequent calibration, and real outfalls bring fouling and floods, so a field pilot comes first.</p></div>
+        <div class="note reveal d1"><b>Limitation</b><p>The simulator tests detection and alert logic, not sensor accuracy in real water. Oxygen probes need frequent calibration, and real outfalls bring fouling and floods, so a field pilot comes first. A station shows when and at which outfall polluted water leaves the drain; it cannot name the household or factory responsible, which needs upstream inspection and laboratory samples.</p></div>
       </div>
     </div>
   </section>

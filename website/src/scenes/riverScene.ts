@@ -42,9 +42,10 @@ export const RiverScene = class {
       L.bh = 46 * L.k; L.bw = 34 * L.k; L.by = L.wt - L.bh - 22 * L.k;
       L.probe = { x: L.ox + L.r * .2, y: L.oy + L.r * 1.75 };
       L.imp = { x: L.ox - L.r * .28, y: L.wy };
-      L.bridgeEnd = L.x0 + 40;
+      L.bridgeStart = -40; L.bridgeEnd = L.x0 + 40; // runs in from the left edge and ends behind the embankment wall
     } else {
-      L.bridgeEnd = W * .62;
+      // page headers: the bridge sits on the right, away from the title, leaves a bank on land and runs out of frame
+      L.bridgeStart = W * (W < 720 ? .42 : .56); L.bridgeEnd = W + 40;
     }
     // skyline
     this.s = this.o.seed * 1000 + 17;
@@ -104,14 +105,21 @@ export const RiverScene = class {
     drawB(this.near);
     // truss bridge (Long Bien style)
     const dk = L.hz - L.sh * .055, span = Math.max(70, L.sh * .13), hh = span * .32;
+    const b0 = L.bridgeStart, b1 = L.bridgeEnd, n = Math.max(1, Math.ceil((b1 - b0) / span)), sw = (b1 - b0) / n;
+    // far bank under the skyline, so the city and the bridge stand on land
+    g.fillStyle = '#0a2033'; g.fillRect(0, L.hz - 3 * L.k, W, 3 * L.k + 1);
     g.strokeStyle = 'rgba(6,22,38,.95)'; g.fillStyle = 'rgba(6,22,38,.95)'; g.lineWidth = 2.2;
-    for (let x = -span * .3; x < L.bridgeEnd; x += span) {
-      const x1 = Math.min(x + span, L.bridgeEnd + span);
+    // whole spans only: every arch ends on a pier, none stops in mid-air
+    for (let i = 0; i < n; i++) {
+      const x = b0 + i * sw, x1 = x + sw;
       g.beginPath(); g.moveTo(x, dk); g.quadraticCurveTo((x + x1) / 2, dk - hh * 2, x1, dk); g.stroke();
-      for (let k = 1; k < 6; k++) { const xa = x + (x1 - x) * k / 6, ya = dk - 4 * hh * (k / 6) * (1 - k / 6); g.beginPath(); g.moveTo(xa, dk); g.lineTo(xa, ya); g.stroke(); const xb = x + (x1 - x) * (k + 1) / 6; g.beginPath(); g.moveTo(xa, ya); g.lineTo(xb, dk); g.stroke(); }
+      for (let k = 1; k < 6; k++) { const xa = x + sw * k / 6, ya = dk - 4 * hh * (k / 6) * (1 - k / 6); g.beginPath(); g.moveTo(xa, dk); g.lineTo(xa, ya); g.stroke(); const xb = x + sw * (k + 1) / 6; g.beginPath(); g.moveTo(xa, ya); g.lineTo(xb, dk); g.stroke(); }
       g.fillRect(x1 - 4, dk, 8, L.hz - dk + 6);
     }
-    g.fillRect(-10, dk - 2, L.bridgeEnd + 10, 5);
+    g.fillRect(b0 - 4, dk, 8, L.hz - dk + 6);
+    g.fillRect(b0, dk - 2, b1 - b0, 5);
+    // abutment: on the page headers the deck ramps down to the bank where the bridge begins
+    if (b0 > 0) { const ramp = 46 * L.k; g.beginPath(); g.moveTo(b0, dk - 2); g.lineTo(b0, dk + 3); g.lineTo(b0 - ramp, L.hz - 2 * L.k); g.lineTo(b0 - ramp - 6, L.hz - 2 * L.k); g.closePath(); g.fill(); }
     // water
     gr = g.createLinearGradient(0, L.hz, 0, H);
     gr.addColorStop(0, '#2b5470'); gr.addColorStop(.12, '#143a5c'); gr.addColorStop(1, '#071c30');
@@ -231,7 +239,7 @@ export const RiverScene = class {
     }
     // bridge lamps
     const dk = L.hz - L.sh * .055;
-    for (let x = 10, i = 0; x < L.bridgeEnd; x += 34, i++) { c.globalAlpha = .55 + .45 * Math.sin(t * 2 + i); c.drawImage(this.spWarm, x - 5, dk - 6, 10, 10); }
+    for (let x = Math.max(10, L.bridgeStart + 10), i = 0; x < Math.min(L.bridgeEnd, L.W); x += 34, i++) { c.globalAlpha = .55 + .45 * Math.sin(t * 2 + i); c.drawImage(this.spWarm, x - 5, dk - 6, 10, 10); }
     // reflections of city lights
     for (const w of this.refl) {
       const len = (L.H - L.hz) * .35;

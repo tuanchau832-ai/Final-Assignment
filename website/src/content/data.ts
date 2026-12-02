@@ -1,12 +1,12 @@
 // @ts-nocheck  (ported from the design prototype; typed loosely on purpose)
 /* Figures and lists behind the charts and cards: criteria, options, costs, life cycle, team. */
 export const CRIT = [
-  { k: 'Timely', w: 25, c: '#c8f169', d: 'Alerts within minutes of a breach, day or night.', why: 'Discharges happen at night; lab tests take five days.' },
-  { k: 'Traceable', w: 20, c: '#4a9fd8', d: 'Ties each reading to one outfall and time; a lab sample confirms before any fine.', why: 'Authorities need evidence that holds up.' },
-  { k: 'Reliable', w: 20, c: '#2f8f83', d: 'Rare false alarms; faulty or missing readings flagged.', why: 'Residents ignore alerts that are often wrong.' },
-  { k: 'Clear for residents', w: 15, c: '#f2a541', d: 'Vietnamese text, colour plus symbols, readable by older users.', why: 'The people most affected are often the least digital.' },
-  { k: 'Durable', w: 10, c: '#8ea6b8', d: 'Survives dirty water and floods; solar powered; stores data offline.', why: 'Outfalls flood in the rainy season.' },
-  { k: 'Affordable', w: 10, c: '#ff9b8a', d: 'Cheap enough per site, upkeep included, to cover many outfalls.', why: 'The city budget is already stretched.' }
+  { k: 'Timely', w: 25, c: '#c8f169', d: 'Alerts within minutes of a breach, day or night.', why: 'Discharges happen at night; lab tests take five days.', t: 'Residents warned within 10 minutes of the third bad reading, day or night.' },
+  { k: 'Traceable', w: 20, c: '#4a9fd8', d: 'Ties each reading to one outfall and time; a lab sample confirms before any fine.', why: 'Authorities need evidence that holds up.', t: 'Every reading stored with outfall ID, time and calibration date.' },
+  { k: 'Reliable', w: 20, c: '#2f8f83', d: 'Rare false alarms; faulty or missing readings flagged.', why: 'Residents ignore alerts that are often wrong.', t: 'A single odd reading never alerts; each false alert is logged and reviewed.' },
+  { k: 'Clear for residents', w: 15, c: '#f2a541', d: 'Vietnamese text, colour plus symbols, readable by older users.', why: 'The people most affected are often the least digital.', t: 'Testers, including older residents, read the alert and its advice correctly (Appendix D2).' },
+  { k: 'Durable', w: 10, c: '#8ea6b8', d: 'Survives dirty water and floods; solar powered; stores data offline.', why: 'Outfalls flood in the rainy season.', t: 'Runs through the four-month pilot; no data lost when 4G drops.' },
+  { k: 'Affordable', w: 10, c: '#ff9b8a', d: 'Cheap enough per site, upkeep included, to cover many outfalls.', why: 'The city budget is already stretched.', t: 'About ₫14 million of core equipment per station (Cost analysis).' }
 ];
 export const OPTS = [
   { k: 'A · Sensor stations', s: [5, 5, 4, 4, 3, 3], r: ['Reads every 2 s; alerts in minutes', 'One station per outfall', 'Three-reading rule; probes can drift', 'Colour map plus SMS', 'Fouling and floods need care', 'About ₫13.9 million in parts per site, plus upkeep'] },

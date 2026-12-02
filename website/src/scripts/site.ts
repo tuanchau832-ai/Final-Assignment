@@ -18,11 +18,18 @@ const fmt = (n, d = 0) => n.toLocaleString('en-US', { minimumFractionDigits: d, 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const initials = n => n.split(' ').filter(Boolean).slice(-2).map(w => w[0]).join('');
 
-$('#critGrid').innerHTML = CRIT.map((c, i) => `
+/* Each ring is one slice of the same 100% circle: Timely fills 0-25%, Traceable 25-45%, and so on, in the
+   decision-matrix colours. The six slices are drawn one after another, clockwise from the top, once the grid
+   is on screen, so together they add up to the whole decision. */
+const RING = 2 * Math.PI * 32;
+let ringAt = 0;
+$('#critGrid').innerHTML = CRIT.map((c, i) => { const s = ringAt; ringAt += c.w; return `
   <div class="card lift reveal d${i % 3}">
-    <div class="ring"><svg viewBox="0 0 76 76" aria-hidden="true"><circle class="bgc" cx="38" cy="38" r="32"/><circle class="fg" cx="38" cy="38" r="32" stroke-dasharray="201" stroke-dashoffset="201" data-w="${c.w}"/></svg><b>${c.w}%</b></div>
-    <div><h3>${esc(c.k)}</h3><p>${esc(c.d)}</p><p class="why">Why: ${esc(c.why)}</p></div>
-  </div>`).join('');
+    <div class="ring"><svg viewBox="0 0 76 76" aria-hidden="true"><circle class="bgc" cx="38" cy="38" r="32"/><circle class="fg" cx="38" cy="38" r="32" style="--c:${c.c};transition-delay:${(i * .45).toFixed(2)}s" stroke-dasharray="0 ${RING.toFixed(2)}" stroke-dashoffset="${(-RING * s / 100).toFixed(2)}" data-len="${(RING * c.w / 100).toFixed(2)}"/></svg><b>${c.w}%</b></div>
+    <div><h3>${esc(c.k)}</h3><p>${esc(c.d)}</p><p class="why">Why: ${esc(c.why)}</p><p class="tgt"><b>Target:</b> ${esc(c.t)}</p></div>
+  </div>`; }).join('');
+new IntersectionObserver((es, o) => { if (!es.some(e => e.isIntersecting)) return; o.disconnect();
+  $$('#critGrid .ring .fg').forEach(f => f.setAttribute('stroke-dasharray', `${f.dataset.len} ${RING.toFixed(2)}`)); }, { threshold: .25 }).observe($('#critGrid'));
 
 /* decision matrix */
 const total = o => o.s.reduce((a, v, i) => a + v * CRIT[i].w, 0) / 5;
@@ -159,7 +166,6 @@ const activate = el => {
   el.classList.add('in');
   $$('[data-count-to]', el).concat(el.matches('[data-count-to]') ? [el] : []).forEach(n => { if (!n.dataset.done) { n.dataset.done = 1; countUp(n); } });
   $$('.meter i[data-w], .mbar i[data-w], .bom .bar i[data-w]', el).forEach(i => { i.style.width = i.dataset.w + '%'; });
-  $$('.ring .fg', el).forEach(c => { c.style.strokeDashoffset = 201 - 201 * (+c.dataset.w / 25) * .96; });
 };
 const revealObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { activate(e.target); revealObs.unobserve(e.target); } }), { threshold: .12, rootMargin: '0px 0px -6% 0px' });
 const observeReveals = () => {
@@ -200,22 +206,60 @@ const clockOf = sec => { const t = 2 * 3600 + 14 * 60 + Math.floor(sec); return 
 let S = null, prev = null;
 const say = (msg, cls = '') => { const c = clockOf(S ? S.sim : 0), line = document.createElement('div'); if (cls) line.className = cls; line.textContent = `${c.join(':')}  ${msg}`; log.appendChild(line); while (log.children.length > 40) log.firstChild.remove(); log.scrollTop = log.scrollHeight; };
 const LIVE = { ph: v => v.ph.toFixed(1), do: v => v.do.toFixed(1) + ' mg/L', turb: (v, s) => Math.round(v.turb) + ' NTU · limit ' + Math.round(s.limit), temp: v => v.temp.toFixed(1) + ' °C' };
+/* One message per simulator update. The simulator decides the phase:
+   normal -> checking (1-2 bad readings in a row) -> alert (3 in a row, latched) -> clearing (1-2 clean in a row) -> normal (3 clean = all clear).
+   Residents are only notified of confirmed events: the alert card stays until the all clear replaces it. */
+const PHASE = { normal: 'Normal', checking: 'Checking', alert: 'Alert confirmed', clearing: 'Clearing' };
+const hm = sec => clockOf(sec).slice(0, 2).join(':');
 const onState = s => {
-  S = s; const v = s.values, [hh, mm] = clockOf(s.sim);
+  S = s; const v = s.values;
+  const phase = PHASE[s.phase] ? s.phase : s.alert ? 'alert' : s.cnt > 0 ? 'checking' : 'normal';
+  const streak = s.streak ?? s.cnt, ok = s.okRun || 0, held = phase === 'alert' || phase === 'clearing';
   $$('.thr .card[data-k]').forEach(c => { const k = c.dataset.k; c.classList.toggle('hit', !!s.bad[k]); const l = $('.live', c); if (l) l.textContent = LIVE[k](v, s); });
   $('#rPh').textContent = v.ph.toFixed(1); $('#rDo').textContent = v.do.toFixed(1); $('#rTu').textContent = Math.round(v.turb); $('#rTe').textContent = v.temp.toFixed(1);
   $('#rPh').classList.toggle('hi', !!s.bad.ph); $('#rDo').classList.toggle('hi', !!s.bad.do); $('#rTu').classList.toggle('hi', !!s.bad.turb);
-  $('#clock').textContent = `${hh}:${mm}`;
-  const col = s.alert ? '#ff6b57' : s.cnt > 0 ? '#f2a541' : '#4caf50';
-  $('#pt').setAttribute('fill', col); $('#ptRing').setAttribute('stroke', col); $('#ptRing').setAttribute('opacity', s.alert ? 1 : 0);
-  const pb = $('#ptBadge'); pb.textContent = s.alert ? 'Alert' : s.cnt > 0 ? `Checking ${s.cnt}/3` : 'Normal'; pb.className = 'badge' + (s.alert ? ' bad' : s.cnt > 0 ? ' warn' : '');
-  const ab = $('#appBadge'); ab.textContent = s.alert ? '1 alert' : 'All clear'; ab.className = 'badge' + (s.alert ? ' bad' : '');
-  $('#appAlert').classList.toggle('show', !!s.alert);
-  if (s.alert) $('#alertTime').textContent = `${hh}:${mm}`;
-  if (!prev || s.sim < prev.sim - 1) { log.innerHTML = ''; say('Station HWW-KNG-001 (Kim Ngưu demo) online. Reading every 2 seconds.', 'ok'); }
-  else if (s.alert && !prev.alert) say('ALERT sent to the Department dashboard and nearby residents', 'bad');
-  else if (s.cnt > prev.cnt && !s.alert) say(`Outside limit (${s.cnt}/3): pH ${v.ph.toFixed(1)}, DO ${v.do.toFixed(1)} mg/L, ${Math.round(v.turb)} NTU`, 'bad');
-  else if (s.cnt === 0 && (prev.cnt > 0 || prev.alert)) say(prev.alert ? 'Back within limits: alert cleared' : 'Back within limits: single spike ignored, no alert', 'ok');
+  $('#clock').textContent = hm(s.sim);
+  const col = held ? '#ff6b57' : phase === 'checking' ? '#f2a541' : '#4caf50';
+  $('#pt').setAttribute('fill', col); $('#ptRing').setAttribute('stroke', col); $('#ptRing').setAttribute('opacity', held ? 1 : 0);
+  const pb = $('#ptBadge'); pb.textContent = phase === 'checking' ? `Checking ${streak}/3` : phase === 'clearing' ? `Clearing ${ok}/3` : phase === 'alert' ? 'Alert' : 'Normal'; pb.className = 'badge' + (held ? ' bad' : phase === 'checking' ? ' warn' : '');
+  const ab = $('#appBadge'); ab.textContent = held ? '1 active alert' : 'All clear'; ab.className = 'badge' + (held ? ' bad' : '');
+  // the resident's notification: shown only once an alert is confirmed, kept until the all clear
+  const box = $('#appAlert');
+  if (held) {
+    if (box.dataset.mode !== 'alert') {
+      $('#alertHd').textContent = 'Red alert · Kim Ngưu River, simulated demo';
+      $('#alertMsg').innerHTML = `Untreated wastewater confirmed at <span id="alertTime">${hm(s.alertAt ?? s.sim)}</span> after 3 readings in a row. Do not use river water for crops or fish. 400 m from you.`;
+    }
+    $('#alertSub').textContent = phase === 'clearing' ? `Readings back within limits: ${ok} of 3. The alert stays until 3 in a row are clean.` : 'Still outside the limits. This alert stays until the water recovers.';
+    box.dataset.mode = 'alert'; box.classList.add('show'); box.classList.remove('clear');
+  } else if (s.clearedAt != null) {
+    if (box.dataset.mode !== 'clear') {
+      $('#alertHd').textContent = 'All clear · Kim Ngưu River, simulated demo';
+      $('#alertMsg').textContent = `Readings were back within limits for 3 readings in a row at ${hm(s.clearedAt)}. The inspector’s laboratory sample is still pending.`;
+      $('#alertSub').textContent = '';
+    }
+    box.dataset.mode = 'clear'; box.classList.add('show', 'clear');
+  } else { box.dataset.mode = ''; box.classList.remove('show', 'clear'); }
+  // the last six monitoring cycles, oldest on the left
+  const hist = (s.hist || []).slice(-6);
+  $('#cycDots').innerHTML = Array.from({ length: 6 - hist.length }, () => '<i></i>').concat(hist.map(b => `<i class="${b ? 'bad' : 'ok'}"></i>`)).join('');
+  $('#cycNote').textContent = phase === 'checking' ? `${streak} of 3 in a row outside limits` : phase === 'alert' ? 'Confirmed: 3 in a row outside limits' : phase === 'clearing' ? `${ok} of 3 clean readings to clear` : 'Last 6 readings · 3 red in a row confirms';
+  // the log: one line per monitoring cycle, so the verification can be followed step by step
+  if (!prev || s.sim < prev.sim - 1 || (s.reads ?? 0) < (prev.reads ?? 0)) { log.innerHTML = ''; say('Station HWW-KNG-001 (Kim Ngưu demo) online. One reading every 2 seconds.', 'ok'); }
+  else if (s.reads !== prev.reads) {
+    const was = PHASE[prev.phase] ? prev.phase : 'normal', r = `pH ${v.ph.toFixed(1)}, DO ${v.do.toFixed(1)}, ${Math.round(v.turb)} NTU`;
+    let msg = `${r}: within limits`, cls = '';
+    if (phase === 'alert' && !(was === 'alert' || was === 'clearing')) { msg = `${r}: outside limits 3/3. ALERT CONFIRMED and sent to the Department and nearby residents`; cls = 'bad'; }
+    else if (phase === 'alert') { msg = `${r}: still outside limits, alert held`; cls = 'bad'; }
+    else if (phase === 'clearing') { msg = `${r}: within limits, clean ${ok}/3, alert held`; cls = 'warn'; }
+    else if (phase === 'checking') { msg = `${r}: outside limits ${streak}/3, checking, no alert yet`; cls = 'warn'; }
+    else if (was === 'alert' || was === 'clearing') { msg = `${r}: clean 3/3. ALL CLEAR sent to residents`; cls = 'ok'; }
+    else if (was === 'checking') { msg = `${r}: within limits, ${prev.streak ?? prev.cnt} odd reading${(prev.streak ?? prev.cnt) > 1 ? 's' : ''} ignored, no alert`; cls = 'ok'; }
+    // quiet cycles share one line ("Cycles 12–30"), so the events above them stay in view
+    const lastLine = log.lastElementChild;
+    if (!cls && lastLine && lastLine.dataset.from) lastLine.textContent = `${clockOf(s.sim).join(':')}  Cycles ${lastLine.dataset.from}–${s.reads} · ${msg}`;
+    else { say(`Cycle ${s.reads} · ${msg}`, cls); if (!cls) log.lastElementChild.dataset.from = s.reads; }
+  }
   prev = s;
 };
 addEventListener('message', e => {
@@ -225,7 +269,8 @@ addEventListener('message', e => {
     else if (d.type === 'sim-height' && d.h) simF.style.height = Math.ceil(d.h) + 'px';
   } else if (stF && e.source === stF.contentWindow && d.type === 'station-part' && d.part >= 0) hsSet(d.part);
 });
-$('#btnDischarge').addEventListener('click', () => { toSim({ cmd: 'discharge' }); say('Discharge starts upstream of the probe'); });
+$('#btnDischarge').addEventListener('click', () => { toSim({ cmd: 'discharge' }); say('Discharge starts upstream of the probe. Watch the next readings.'); });
+$('#btnStop').addEventListener('click', () => { toSim({ cmd: 'stop' }); say('Discharge stops. The outflow clears over the next readings; the alert stays until 3 are clean.'); });
 $('#btnSpike').addEventListener('click', () => { toSim({ cmd: 'spike' }); say('Debris hits the probe: one odd reading'); });
 $('#btnReset').addEventListener('click', () => toSim({ cmd: 'reset' }));
 $$('[data-proxy]').forEach(b => b.addEventListener('click', () => $('#' + b.dataset.proxy).click()));

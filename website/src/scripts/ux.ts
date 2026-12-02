@@ -102,38 +102,57 @@ function initSameHashLinks() {
     const a = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
     if (!a || a.id === 'skip' || a.hash !== location.hash || !a.hash.includes('-')) return;
     document.getElementById(a.hash.slice(1))?.scrollIntoView({ behavior: reduce() ? 'auto' : 'smooth', block: 'start' });
+    showFigure(false);
   });
 }
 
 /* ---------- live demo: status readout and button states ---------- */
-interface StationState { type: string; alert: boolean; cnt: number }
+type Phase = 'normal' | 'checking' | 'alert' | 'clearing';
+interface StationState { type: string; alert: number | boolean; cnt: number; streak?: number; okRun?: number; phase?: Phase; mode?: string }
+
+/* The three steps of verification, as the reader sees them: suspect, confirm, clear. */
+const STEP: Record<Phase, { cls: string; head: string; line: (n: number) => string }> = {
+  normal: { cls: 'ok', head: 'Monitoring: water within limits', line: () => 'One reading every 2 seconds. 3 bad readings in a row confirm an alert.' },
+  checking: { cls: 'warn', head: 'Checking a possible discharge', line: n => `${n} of 3 readings in a row outside limits. No alert yet.` },
+  alert: { cls: 'bad', head: 'Alert confirmed and sent', line: () => 'Residents keep seeing it until 3 readings in a row are clean.' },
+  clearing: { cls: 'bad', head: 'Alert held: water recovering', line: n => `${n} of 3 clean readings in a row needed for the all clear.` },
+};
 
 function initStation() {
   const dots = '<span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>';
-  const status = el('div', 'status wait', `<span class="lamp" aria-hidden="true"></span><div><b role="status">Connecting to the station…</b><small>Over limit in a row: <span class="n">0</span> of 3</small></div>${dots}`);
+  const status = el('div', 'status wait', `<span class="lamp" aria-hidden="true"></span><div><b role="status">Connecting to the station…</b><small>Waiting for the first reading</small></div>${dots}`);
   $('.ctrl .row')?.before(status);
 
-  const buttons = () => $$<HTMLButtonElement>('#btnDischarge,#btnSpike,#btnReset,[data-proxy]');
-  buttons().forEach(b => { b.disabled = true; });
+  const all = () => $$<HTMLButtonElement>('#btnDischarge,#btnStop,#btnSpike,#btnReset,[data-proxy]');
+  all().forEach(b => { b.disabled = true; });
+  // a button is usable only when it makes sense: no second discharge while one runs, no spike during an event
+  const setButtons = (d: StationState, phase: Phase) => {
+    const spill = d.mode === 'spill';
+    const allowed: Record<string, boolean> = { btnDischarge: !spill, btnStop: spill, btnSpike: !spill && phase === 'normal', btnReset: true };
+    all().forEach(b => { const id = b.id || b.dataset.proxy || ''; b.disabled = !(allowed[id] ?? true); });
+  };
 
-  let ready = false;
   let last = '';
   addEventListener('message', e => {
     const frame = $<HTMLIFrameElement>('#simFrame');
     const d = e.data as StationState | null;
     if (!frame || e.source !== frame.contentWindow || d?.type !== 'station-state') return;
-    if (!ready) { ready = true; buttons().forEach(b => { b.disabled = false; }); }
-    const streak = Math.max(0, Math.min(3, d.cnt));
-    const state = d.alert ? 'bad' : streak ? 'warn' : 'ok';
-    const key = state + streak;
-    if (key === last) return; // only touch the DOM when something changed, so screen readers are not flooded
+    const phase: Phase = d.phase && d.phase in STEP ? d.phase : d.alert ? 'alert' : d.cnt ? 'checking' : 'normal';
+    const n = phase === 'clearing' ? d.okRun ?? 0 : Math.max(0, Math.min(3, d.streak ?? d.cnt));
+    setButtons(d, phase);
+    const key = `${phase}${n}`;
+    if (key === last) return; // only touch the text when something changed, so screen readers are not flooded
     last = key;
-    const text = d.alert ? 'Alert sent' : streak ? `Checking ${streak} of 3` : 'Water normal';
+    const step = STEP[phase];
     status.classList.remove('wait', 'ok', 'warn', 'bad');
-    status.classList.add(state);
-    $('b', status)!.textContent = text;
-    $$('.dots i', status).forEach((dot, i) => dot.classList.toggle('on', d.alert || i < streak));
-    $('.n', status)!.textContent = String(d.alert ? 3 : streak);
+    status.classList.add(step.cls);
+    status.dataset.phase = phase;
+    $('b', status)!.textContent = step.head;
+    $('small', status)!.textContent = step.line(n);
+    // the three dots count bad readings while checking, and clean readings while an alert is held
+    $$('.dots i', status).forEach((dot, i) => {
+      dot.className = phase === 'alert' ? 'on' : phase === 'clearing' ? (i < n ? 'clean' : 'on') : i < n ? 'on' : '';
+    });
   });
 }
 
@@ -178,6 +197,152 @@ function initReferences() {
   });
 }
 
+/* ---------- links in the text: "(Figure 3)" to the figure, "(Nguyen, 2019)" to the source ---------- */
+const SKIP = 'a, script, style, svg, code, textarea, input, button, caption, .refs, .log, .phone, .crumbs, .subnav, [data-xlabel]';
+function textNodes(root: Element): Text[] {
+  const out: Text[] = [];
+  const walker = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, {
+    acceptNode: n => (n.parentElement?.closest(SKIP) ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT),
+  });
+  while (walker.nextNode()) out.push(walker.currentNode as Text);
+  return out;
+}
+/* Replaces each regex match in a text node with what make() returns (a node, or null to leave it as text). */
+function linkify(node: Text, re: RegExp, make: (m: RegExpExecArray) => Node | null) {
+  const s = node.data, parts: (string | Node)[] = [];
+  let at = 0, m: RegExpExecArray | null;
+  re.lastIndex = 0;
+  while ((m = re.exec(s))) {
+    const made = make(m);
+    if (!made) continue;
+    parts.push(s.slice(at, m.index), made);
+    at = m.index + m[0].length;
+  }
+  if (!parts.length) return;
+  parts.push(s.slice(at));
+  node.replaceWith(...parts.filter(p => p !== ''));
+}
+
+/* Figure and table captions get ids (#design-figure-3, #home-table-1), and every mention links to them. */
+function initFigureLinks() {
+  const found = new Map<string, HTMLElement>();
+  for (const cap of $$('.page p, .page figcaption, .page caption')) {
+    const label = cap.tagName === 'CAPTION' ? cap : cap.firstElementChild as HTMLElement | null;
+    const m = label && (cap.tagName === 'CAPTION' ? /^(Figure|Table) (\d+)\./ : /^(Figure|Table) (\d+)\.$/).exec(label.textContent?.trim() || '');
+    const page = cap.closest<HTMLElement>('.page')?.dataset.page;
+    if (!m || !page || (label !== cap && !/^(B|STRONG)$/.test(label!.tagName))) continue;
+    const id = `${page}-${m[1].toLowerCase()}-${m[2]}`;
+    if (found.has(id)) continue;
+    cap.id = id;
+    if (label !== cap) label!.dataset.xlabel = '';
+    found.set(`${m[1].toLowerCase()} ${m[2]}`, cap);
+  }
+  const re = /\b(Figures?|Tables?) (\d+)(?:\s?[–-]\s?(\d+))?/g;
+  for (const page of $$('.page')) for (const node of textNodes(page)) {
+    linkify(node, re, m => {
+      const cap = found.get(`${m[1].replace(/s$/, '').toLowerCase()} ${m[2]}`);
+      if (!cap) return null;
+      const a = el('a', 'xref');
+      a.href = '#' + cap.id;
+      a.textContent = m[0];
+      return a;
+    });
+  }
+}
+/* After the router has opened the page, put the figure itself (not just its caption) in view and flash it. */
+function showFigure(changedPage: boolean) {
+  const cap = /-(figure|table)-\d+$/.test(location.hash) ? document.getElementById(location.hash.slice(1)) : null;
+  if (!cap) return;
+  setTimeout(() => {
+    const before = cap.tagName === 'CAPTION' || cap.nextElementSibling; // a caption above its table or figure
+    const prev = cap.previousElementSibling as HTMLElement | null;
+    const target = cap.tagName === 'CAPTION' ? cap.closest<HTMLElement>('.tablewrap, table')!
+      : before ? cap : prev && prev.offsetHeight < innerHeight * .8 ? prev : cap;
+    target.scrollIntoView({ behavior: changedPage || reduce() ? 'instant' : 'smooth', block: before || target !== cap ? 'start' : 'end' });
+    for (const x of new Set([target, cap])) { x.classList.remove('xref-flash'); void x.offsetWidth; x.classList.add('xref-flash'); }
+  }, 80);
+}
+
+/* In-text citations link to the original publication; the full reference shows on hover. */
+interface Ref { key: string; year: string; url: string; text: string; id: string }
+const fold = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/gi, 'd').toLowerCase().trim();
+const YEAR = String.raw`(?:\d{4}[a-z]?|n\.d\.(?:-[a-z])?)`;
+function initCitationLinks() {
+  const refs: Ref[] = [];
+  $$('#p-references .refs > p:not(.refempty)').forEach((p, i) => {
+    const text = (p.textContent || '').replace(/\s+/g, ' ').trim();
+    const m = new RegExp(String.raw`^(.+?)\.?\s\((${YEAR})(?:,[^)]*)?\)`).exec(text);
+    if (!m) return;
+    // people are cited by the first surname ("Nguyen, D. D." -> nguyen), organisations by their full name
+    const person = /^[^,]+, [A-ZĐ]/.test(m[1]);
+    const key = fold(person ? m[1].split(',')[0] : m[1].replace(/\s*\[[^\]]*\]$/, ''));
+    p.id ||= `references-entry-${i + 1}`;
+    const url = p.querySelector<HTMLAnchorElement>('a[href^="http"]')?.href || '';
+    refs.push({ key, year: m[2], url, text, id: p.id });
+  });
+  const lookup = (author: string, year: string) => {
+    const name = author.replace(/^(?:e\.g\.,?|see|cited in|citing)\s+/i, '');
+    // an organisation is matched whole; for people, the first surname before "et al.", "&" or "and"
+    const keys = [fold(name), fold(name.split(/\s+(?:et al\.?|&|and)\b/)[0].replace(/[,\s]+$/, ''))];
+    return refs.find(r => r.year === year && keys.includes(r.key));
+  };
+  const cite = (label: string, r: Ref) => {
+    const a = el('a', 'cite-link');
+    a.textContent = label;
+    a.href = r.url || '#' + r.id;
+    a.title = r.text;
+    if (r.url) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+    return a;
+  };
+  // citations already linked to the reference list now point at the source as well
+  $$<HTMLAnchorElement>('.page a[href="#references"]').forEach(a => {
+    const m = new RegExp(String.raw`^(.+?),\s*(${YEAR})$`).exec(a.textContent?.trim() || '');
+    const r = m && lookup(m[1], m[2]);
+    if (!r) return;
+    a.classList.add('cite-link'); a.title = r.text;
+    if (r.url) { a.href = r.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; } else a.href = '#' + r.id;
+  });
+  const paren = new RegExp(String.raw`\(([^()]*?${YEAR}[^()]*)\)`, 'g');
+  const narrative = new RegExp(String.raw`((?:[\p{Lu}][\p{L}\p{M}.’'&-]*|et al\.)(?: (?:[\p{Lu}][\p{L}\p{M}.’'&-]*|et al\.|of|and|&))*) \((${YEAR})\)`, 'gu');
+  const part = new RegExp(String.raw`^(\s*)(.+?),\s*(${YEAR}(?:,\s*${YEAR})*)(\s*)$`);
+  for (const page of $$('.page:not(#p-references)')) for (const node of textNodes(page)) {
+    linkify(node, paren, m => {
+      // "(DFRobot, n.d.-b, n.d.-c; Pule et al., 2017)": one link per work, the rest stays text
+      const frag = document.createDocumentFragment();
+      let any = false;
+      frag.append('(');
+      m[1].split(';').forEach((seg, i) => {
+        if (i) frag.append(';');
+        const pm = part.exec(seg);
+        const years = pm ? pm[3].split(/,\s*/) : [];
+        const hits = pm ? years.map(y => lookup(pm[2], y)) : [];
+        if (!pm || !hits.every(Boolean)) { frag.append(seg); return; }
+        any = true;
+        frag.append(pm[1]);
+        hits.forEach((r, k) => { if (k) frag.append(', '); frag.append(cite(k ? years[k] : `${pm[2]}, ${years[k]}`, r!)); });
+        frag.append(pm[4]);
+      });
+      frag.append(')');
+      return any ? frag : null;
+    });
+  }
+  // narrative citations: "VnExpress (2024)", "Báo Pháp Luật (2021)"
+  for (const page of $$('.page:not(#p-references)')) for (const node of textNodes(page)) {
+    linkify(node, narrative, m => {
+      const words = m[1].split(' ');
+      for (let k = 0; k < words.length; k++) { // the longest run of words before "(year)" that names a source
+        const author = words.slice(k).join(' '), r = lookup(author, m[2]);
+        if (!r) continue;
+        const frag = document.createDocumentFragment();
+        if (k) frag.append(words.slice(0, k).join(' ') + ' ');
+        frag.append(cite(`${author} (${m[2]})`, r));
+        return frag;
+      }
+      return null;
+    });
+  }
+}
+
 /* ---------- click a figure to enlarge it ---------- */
 function initZoom() {
   if (!('showModal' in HTMLDialogElement.prototype)) return;
@@ -210,6 +375,8 @@ export function initUx(): void {
   initTheme();
   initSameHashLinks();
   initReferences();
+  initFigureLinks();
+  initCitationLinks();
   initZoom();
   const updateBar = initSectionBar();
   initStation();
@@ -227,6 +394,7 @@ export function initUx(): void {
   addEventListener('hashchange', () => {
     // runs after the router in site.ts, which was registered first
     const page = activePage();
+    showFigure(page !== shown);
     if (page !== shown) {
       shown = page;
       // tell keyboard and screen-reader users that a new page opened
@@ -242,5 +410,6 @@ export function initUx(): void {
   // leaving the phone layout with the menu open would otherwise keep the page scroll locked
   matchMedia('(min-width: 981px)').addEventListener('change', e => { if (e.matches && $('#menu.open')) $('#burger')?.click(); });
 
+  showFigure(true);
   onScroll();
 }
