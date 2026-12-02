@@ -71,9 +71,17 @@ for (const [name, rule, overrides, expectedLimit, breached] of cases) {
     assert.equal(state.alert, Number(breached && reading === 3), name);
   }
   setInputs(normal);
-  measure();
-  assert.equal(messages.at(-1).cnt, 0, name);
-  assert.equal(messages.at(-1).alert, 0, name);
+  for (let reading = 1; reading <= 3; reading++) {
+    measure();
+    const state = messages.at(-1);
+    const alertHeld = breached && reading < 3;
+    assert.equal(state.breached, false, name);
+    assert.equal(state.streak, 0, name);
+    assert.equal(state.cnt, alertHeld ? 3 : 0, name);
+    assert.equal(state.okRun, alertHeld ? reading : 0, name);
+    assert.equal(state.alert, Number(alertHeld), name);
+    assert.equal(state.phase, alertHeld ? 'clearing' : 'normal', name);
+  }
 }
 
 reset('team');
