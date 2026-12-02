@@ -3,8 +3,8 @@
   "station": {
     "code": "HWW-NHU-001",
     "name": {
-      "en": "Nhuệ River, demo station 1",
-      "vi": "Sông Nhuệ, trạm mô phỏng 1"
+      "en": "Nhuệ River",
+      "vi": "Sông Nhuệ"
     },
     "river": "Nhuệ",
     "location": {
