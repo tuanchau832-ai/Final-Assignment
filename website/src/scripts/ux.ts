@@ -4,6 +4,7 @@
  * Everything here is created outside the counted report text, so the word count is unaffected.
  * Call initUx() once, after initSite().
  */
+import { revealPrototypeContaining } from './solution-redesign';
 
 const $ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector<T>(s);
 const $$ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => [...r.querySelectorAll<T>(s)];
@@ -251,13 +252,17 @@ function initFigureLinks() {
 }
 /* After the router has opened the page, put the figure itself (not just its caption) in view and flash it. */
 function showFigure(changedPage: boolean) {
-  const cap = /-(figure|table)-\d+$/.test(location.hash) ? document.getElementById(location.hash.slice(1)) : null;
+  const hash = location.hash;
+  const cap = /-(figure|table)-\d+$/.test(hash) ? document.getElementById(hash.slice(1)) : null;
   if (!cap) return;
+  revealPrototypeContaining(cap);
   setTimeout(() => {
+    if (location.hash !== hash) return;
     const before = cap.tagName === 'CAPTION' || cap.nextElementSibling; // a caption above its table or figure
     const prev = cap.previousElementSibling as HTMLElement | null;
     const target = cap.tagName === 'CAPTION' ? cap.closest<HTMLElement>('.tablewrap, table')!
       : before ? cap : prev && prev.offsetHeight < innerHeight * .8 ? prev : cap;
+    target.classList.add('xref-target');
     target.scrollIntoView({ behavior: changedPage || reduce() ? 'instant' : 'smooth', block: before || target !== cap ? 'start' : 'end' });
     for (const x of new Set([target, cap])) { x.classList.remove('xref-flash'); void x.offsetWidth; x.classList.add('xref-flash'); }
   }, 80);

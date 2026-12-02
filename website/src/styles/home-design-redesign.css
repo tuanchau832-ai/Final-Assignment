@@ -1,0 +1,238 @@
+/* Home: Group One's problem framing and paired outcomes */
+#home-problem .problem-framing {
+  font: 700 15px/1.4 var(--sans);
+  color: var(--ink-2);
+  margin-bottom: 16px;
+}
+
+.problem-quotes {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(24px, 4vw, 60px);
+  margin-bottom: clamp(40px, 6vw, 76px);
+}
+
+.problem-quote {
+  --quote-accent: var(--blue-ink);
+  position: relative;
+  margin: 0;
+  padding: 50px 0 0 clamp(28px, 3vw, 44px);
+  font: 400 clamp(21px, 2.25vw, 30px)/1.42 var(--serif);
+}
+
+.problem-quote:last-child { --quote-accent: var(--lime-ink); }
+.problem-quote b { color: var(--lime-ink); font-weight: 650; }
+
+.problem-quote .quote-mark {
+  position: absolute;
+  top: 0;
+  left: 0;
+  color: var(--quote-accent);
+  font: 600 76px/.92 var(--serif);
+}
+
+.problem-quote::before {
+  content: '';
+  position: absolute;
+  inset: 24px auto auto clamp(38px, 3.5vw, 50px);
+  width: 42px;
+  height: 2px;
+  background: var(--quote-accent);
+}
+
+.problem-quote .quote-label {
+  color: var(--quote-accent);
+  font: 700 15px/1.3 var(--sans);
+  margin-bottom: 8px;
+}
+
+#cc {
+  --pair-divider: color-mix(in srgb, var(--ink-2) 36%, var(--line));
+  --pair-padding: clamp(18px, 3vw, 42px);
+}
+
+.cause-columns,
+.cause-pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border-bottom: 1px solid var(--line);
+}
+
+.cause-columns {
+  font: 700 clamp(24px, 3vw, 36px)/1.15 var(--display);
+  border-bottom-color: var(--pair-divider);
+}
+
+.cause-columns > span { padding-bottom: 12px; }
+.cause-pairs { list-style: none; margin: 0; padding: 0; }
+.cause-pair > div { padding-block: clamp(16px, 2.4vw, 30px); }
+.cause-pair h3 { font: 700 clamp(16px, 1.6vw, 20px)/1.25 var(--sans); }
+.cause-pair h3 + p { margin-top: 6px; color: var(--ink-2); }
+
+.cause-columns > :first-child,
+.cause-pair > :first-child {
+  padding-right: var(--pair-padding);
+  border-right: 1px solid var(--pair-divider);
+}
+
+.cause-columns > :last-child,
+.cause-pair > :last-child { padding-left: var(--pair-padding); }
+
+.cause-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+/* Design: pie sectors, ordered key and report-width scores */
+.criteria-figure { margin: 0; }
+.criteria-figure .cap { margin: 0 0 clamp(18px, 2.8vw, 34px); }
+
+.criteria-layout {
+  position: relative;
+  display: grid;
+  gap: clamp(24px, 4vw, 48px);
+}
+
+.criteria-chart {
+  display: block;
+  width: min(100%, 280px);
+  height: auto;
+  aspect-ratio: 1;
+  justify-self: center;
+}
+
+.criteria-chart path { stroke: var(--bg); stroke-width: 1.5; }
+.criteria-chart text { fill: #08131f; font: 750 14px/1 var(--sans); }
+.criteria-leaders { display: none; }
+
+.criteria-key {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(20px, 3vw, 40px);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.criteria-key h3 {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  width: fit-content;
+  margin-bottom: 8px;
+  font-size: clamp(20px, 2vw, 26px);
+  text-wrap: wrap;
+}
+
+.criteria-key p { font-size: 16px; line-height: 1.45; }
+.criteria-key p + p { margin-top: 5px; color: var(--ink-2); }
+.criteria-key b { font: 700 13px/1.3 var(--sans); color: var(--ink); }
+
+.criterion-marker {
+  flex: 0 0 auto;
+  width: 12px;
+  height: 12px;
+  border: 1px solid #354755;
+  border-radius: 50%;
+}
+
+.criterion-weight { color: var(--blue-ink); font: 700 15px/1 var(--mono); }
+
+.selection-prose { margin-top: clamp(24px, 4vw, 52px); }
+.score-heading { margin: clamp(30px, 4vw, 52px) 0 14px; }
+.raw-score-scroll:focus-visible { outline-color: var(--blue-ink); }
+
+.page .raw-scores {
+  width: 100%;
+  min-width: 56rem;
+  table-layout: fixed;
+}
+
+.raw-scores th:first-child {
+  position: sticky;
+  left: 0;
+  width: 9.5rem;
+  border-right: 1px solid var(--line);
+}
+
+.raw-scores tbody th { background: var(--bg); }
+.page .raw-scores :is(th, td) { padding: 14px 10px; }
+.raw-scores td p { font: 15px/1.4 var(--serif); }
+
+.score-stars {
+  display: flex;
+  gap: 2px;
+  align-items: center;
+  margin-bottom: 3px;
+  color: var(--amber-ink);
+}
+
+.score-stars svg { width: 15px; height: 15px; stroke: currentColor; stroke-width: 1.7; }
+.score-stars .earned { fill: currentColor; }
+.score-stars .unearned { fill: none; }
+.score-value { display: block; margin-bottom: 6px; color: var(--ink); font-size: 13px; }
+
+@media (min-width: 980px) {
+  .criteria-layout { min-height: 420px; }
+
+  .criteria-chart {
+    position: absolute;
+    inset: 50% auto auto 50%;
+    width: min(32%, 390px);
+    transform: translate(-50%, -50%);
+  }
+
+  .criteria-key {
+    grid-template-columns: minmax(0, 1fr) min(32%, 390px) minmax(0, 1fr);
+    column-gap: clamp(24px, 3vw, 40px);
+    align-content: center;
+  }
+
+  .criteria-key li:nth-child(-n+3) { grid-column: 3; }
+  .criteria-key li:nth-child(n+4) { grid-column: 1; text-align: right; }
+  .criteria-key li:nth-child(1), .criteria-key li:nth-child(6) { grid-row: 1; }
+  .criteria-key li:nth-child(2), .criteria-key li:nth-child(5) { grid-row: 2; }
+  .criteria-key li:nth-child(3), .criteria-key li:nth-child(4) { grid-row: 3; }
+  .criteria-key li:nth-child(n+4) h3 { margin-left: auto; }
+  .criteria-key li:nth-child(n+4) .criterion-marker { order: 1; }
+
+  .criteria-leaders {
+    display: block;
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    fill: none;
+    stroke: var(--ink-2);
+    stroke-width: 1.25;
+  }
+}
+
+@media (max-width: 680px) {
+  .problem-quotes, .criteria-key { grid-template-columns: minmax(0, 1fr); }
+  .cause-columns { display: none; }
+  .cause-pair { display: block; padding-block: 16px 20px; }
+  .cause-pair:first-child { border-top: 1px solid var(--pair-divider); }
+  .cause-pair > div { padding: 0; }
+  .cause-pair > :first-child { padding-right: 0; border: 0; }
+  .cause-pair > :last-child { padding-left: 0; margin-top: 16px; }
+
+  .cause-label {
+    position: static;
+    width: auto;
+    height: auto;
+    overflow: visible;
+    clip-path: none;
+    font: 700 17px/1.2 var(--sans);
+    color: var(--blue-ink);
+    margin-bottom: 5px;
+  }
+
+  .criteria-chart { width: min(80%, 240px); }
+}

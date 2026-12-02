@@ -284,7 +284,10 @@ function setStep(n){step=n;pbody.querySelectorAll("[data-step]").forEach(b=>b.se
   if(n===4&&level<80&&playing){animateLevel(85)}
   const foc={1:[V(0.1,-1.6,-1.0),V(3.2,0.2,-5.6)],2:[V(0.4,-1.8,-1.1),V(2.4,-0.6,-4.2)],3:[V(0.25,0.2,-0.4),V(4.2,1.6,-5.4)],4:[V(0,2.15,-0.4),V(1.6,2.6,-3.2)],5:[V(0.1,2.2,-0.3),V(5.5,4.2,-7.2)]}[n];
   if(foc)flyTo(foc[1],foc[0])}
-function select(v){say(v==="screen"?1:v==="outlet"?2:-1);stopPlay();view=v;step=v==="outlet"?1:0;showPanel(true);openSheet();
+function select(v){
+  const part=v==="screen"?1:v==="outlet"?2:-1;
+  if(EMBED&&part>=0){focusPart(part);say(part);return}
+  say(part);stopPlay();view=v;step=v==="outlet"?1:0;showPanel(true);openSheet();
   if(v==="screen")flyTo(V(1.5,2.5,-3.4),V(0,2.1,-0.4));else if(v==="outlet")setStep(1);else flyTo(HOME.pos,HOME.tgt)}
 const FOCI=[[V(3.2,5.2,-3.8),V(0,3.5,0.05)],[V(1.5,2.5,-3.4),V(0,2.1,-0.4)],[V(2.4,-0.6,-4.2),V(0.4,-1.8,-1.1)],[V(5.0,1.0,-6.4),V(0.3,-0.3,-0.4)],[V(1.9,2.0,-2.7),V(0.78,1.75,BZ)]];
 function say(part){try{if(window.parent!==window)window.parent.postMessage({type:"station-part",part},"*")}catch(e){}}
@@ -294,7 +297,7 @@ $("infoBtn").onclick=()=>panel.classList.toggle("open");
 
 /* ================= camera tween ================= */
 let tween=null;
-function flyTo(pos,tgt,ms=1100){if(matchMedia("(prefers-reduced-motion: reduce)").matches){camera.position.copy(pos);controls.target.copy(tgt);return}
+function flyTo(pos,tgt,ms=1100){if(matchMedia("(prefers-reduced-motion: reduce)").matches){tween=null;camera.position.copy(pos);controls.target.copy(tgt);return}
   tween={p0:camera.position.clone(),t0:controls.target.clone(),p1:pos.clone(),t1:tgt.clone(),s:performance.now(),ms}}
 
 /* ================= buttons ================= */
@@ -319,13 +322,15 @@ const tags=[["flood",V(1.6,FLOOD_Y,NEAR-0.012)],["plate",V(0.78,1.95,BZ)],["sola
 /* In the report page the model shows numbered dots that match the numbered list beside it.
    A part's name appears only when it is picked (here or in the list), so the model stays visible. */
 const PARTS=[["solar",V(0,3.95,0.05)],["box",V(-0.5,2.3,BZ-0.2)],["cage",V(0.4,-1.8,-1.1)],["flood",V(1.6,FLOOD_Y,NEAR-0.012)],["plate",V(0.78,1.95,BZ)]];
-let selPart=-1;
 const nums=PARTS.map(([k,p],i)=>{const b=document.createElement("button");b.type="button";b.className="pmk";b.innerHTML=`<i>${i+1}</i><span class="nl"></span>`;
+  b.setAttribute("aria-pressed","false");
   b.onclick=()=>{focusPart(i);say(i)};stage.appendChild(b);return {el:b,p,k}});
-function focusPart(i){selPart=i;nums.forEach((n,j)=>{n.el.classList.toggle("sel",j===i);n.el.setAttribute("aria-pressed",j===i)});const f=FOCI[i];if(f){stopPlay();flyTo(f[0],f[1])}}
+function focusPart(i){nums.forEach((n,j)=>{n.el.classList.toggle("sel",j===i);n.el.setAttribute("aria-pressed",j===i)});const f=FOCI[i];if(f){stopPlay();flyTo(f[0],f[1])}}
+function clearReportPart(){if(EMBED&&nums.some(n=>n.el.classList.contains("sel"))){focusPart(-1);say(-1)}}
 const tmp=new THREE.Vector3();
 function place(el,p,dx=0){tmp.copy(p).project(camera);const w=stage.clientWidth,h=stage.clientHeight;
   if(tmp.z>1||Math.abs(tmp.x)>1.05||Math.abs(tmp.y)>1.05){el.style.display="none";return}
+  if(el.classList.contains("pmk"))el.classList.toggle("label-left",tmp.x>0);
   el.style.display="";el.style.transform=(el.classList.contains("tag")?"translate(-50%,-140%) ":"")+`translate(${(tmp.x*.5+.5)*w}px,${(-tmp.y*.5+.5)*h}px)`;
   if(!el.classList.contains("tag"))el.style.transform=`translate(${(tmp.x*.5+.5)*w}px,${(-tmp.y*.5+.5)*h}px)`;
   if(el.classList.contains("tag"))el.style.transform=`translate(${(tmp.x*.5+.5)*w}px,${(-tmp.y*.5+.5)*h}px) translate(-50%,-140%)`}
@@ -337,10 +342,10 @@ function pick(e){const r=renderer.domElement.getBoundingClientRect();mouse.set((
 renderer.domElement.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;const id=pick(e);if(id!==hover){hover=id;renderer.domElement.style.cursor=id?"pointer":"grab";whiteMat.emissive.setHex(id==="screen"?0x3a3200:0x000000)}});
 renderer.domElement.addEventListener("pointerdown",e=>{down={x:e.clientX,y:e.clientY}});
 renderer.domElement.addEventListener("pointerup",e=>{if(!down)return;const mv=Math.hypot(e.clientX-down.x,e.clientY-down.y);down=null;if(mv>6)return;const id=pick(e);if(id)select(id)});
-controls.addEventListener("start",()=>{tween=null});
+controls.addEventListener("start",()=>{tween=null;clearReportPart()});
 
 const TMIN=V(-18,-3.5,-22),TMAX=V(18,8,14),FOCUS_T=V(0.2,0.6,-1.2);
-const focusBtn=$("focusBtn");focusBtn.onclick=()=>{controls.autoRotate=false;$("spinBtn").setAttribute("aria-pressed","false");flyTo(HOME.pos,HOME.tgt)};
+const focusBtn=$("focusBtn");focusBtn.onclick=()=>{clearReportPart();controls.autoRotate=false;$("spinBtn").setAttribute("aria-pressed","false");flyTo(HOME.pos,HOME.tgt)};
 /* ================= language ================= */
 function applyLang(){document.documentElement.lang=L;
   document.querySelectorAll("[data-i]").forEach(el=>{const v=T[L][el.dataset.i];if(el.hasAttribute("data-html"))el.innerHTML=v;else el.textContent=v});

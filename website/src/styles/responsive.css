@@ -20,13 +20,12 @@
   .opt .art{height:auto;min-height:180px}
   .road{grid-template-columns:repeat(2,minmax(0,1fr))}
   .team{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .six{grid-template-columns:repeat(2,minmax(0,1fr))}
   footer .cols{grid-template-columns:repeat(2,minmax(0,1fr))}
   .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:720px){
   body{font-size:16.5px}
-  .grid2,.grid3,.grid4,.six,.road,.team,.ideal{grid-template-columns:minmax(0,1fr)}
+  .grid2,.grid3,.grid4,.road,.team,.ideal{grid-template-columns:minmax(0,1fr)}
   .opt{grid-template-columns:minmax(0,1fr)}
   .opt .art{min-height:150px}
   .tl{grid-template-columns:minmax(0,1fr);padding-top:0;padding-left:40px;gap:26px}
@@ -46,8 +45,6 @@
   .flow .st{grid-template-columns:72px minmax(0,1fr);justify-items:start;text-align:left;align-items:center;padding:0}
   .flow .st .ico{width:72px;height:72px;grid-row:span 2}
   .flow .line{top:20px;bottom:20px;left:35px;right:auto;width:2px;height:auto}
-  .flow .pulse{left:29px!important;animation:travelv 5s cubic-bezier(.6,0,.4,1) infinite}
-  @keyframes travelv{0%{top:4%;opacity:0}8%{opacity:1}92%{opacity:1}100%{top:92%;opacity:0}}
   .journey{grid-template-columns:minmax(0,1fr)}
   .glance div,.declare div{grid-template-columns:minmax(0,1fr);gap:4px}
   .bom .it{grid-template-columns:minmax(0,1fr) auto}

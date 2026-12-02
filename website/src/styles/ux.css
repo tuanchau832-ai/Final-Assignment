@@ -24,10 +24,11 @@ h1[tabindex="-1"]:focus,section[tabindex="-1"]:focus{outline:none}
 /* buttons */
 .btn:active{transform:translateY(0) scale(.97)}
 .btn:disabled{opacity:.45;cursor:progress;transform:none}
-.tabs button:hover:not([aria-selected=true]),.stage-btns button:hover:not([aria-pressed=true]){border-color:var(--blue)}
+.stage-btns button:hover:not([aria-pressed=true]){border-color:var(--blue)}
 .hot-list button:hover{border-color:var(--blue)}
 
 /* sticky section bar */
+.xref-target{scroll-margin-block-start:44px}
 .secbar{position:fixed;left:0;right:0;top:var(--nav-h);z-index:45;background:color-mix(in srgb,var(--surface) 94%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);box-shadow:0 10px 24px -20px rgba(0,0,0,.6);padding:0 calc(max(5vw,16px) - 14px);opacity:0;visibility:hidden;transform:translateY(-8px);transition:opacity .25s,transform .25s,visibility .25s}
 .secbar.show{opacity:1;visibility:visible;transform:none}
 .secbar-track{position:relative;display:flex;gap:4px;max-width:calc(var(--max) + 28px);margin:0 auto;padding:6px 0;overflow-x:auto;scrollbar-width:none}

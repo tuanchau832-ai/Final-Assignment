@@ -2,6 +2,9 @@
 import { CRIT, OPTS, BUILD, PH_KIT, LIFE, TEAM } from '../content/data';
 import { MapScene } from '../scenes/mapScene';
 import { RiverScene } from '../scenes/riverScene';
+import { initDesignRedesign } from './design-redesign';
+import { initImplementationRedesign } from './implementation-redesign';
+import { initPrototypeCarousel, initStationTour, revealPrototypeContaining } from './solution-redesign';
 
 let started = false;
 /** Wires up navigation, reveals, demos, charts and canvases once the page markup is in the DOM. */
@@ -18,18 +21,7 @@ const fmt = (n, d = 0) => n.toLocaleString('en-US', { minimumFractionDigits: d, 
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const initials = n => n.split(' ').filter(Boolean).slice(-2).map(w => w[0]).join('');
 
-/* Each ring is one slice of the same 100% circle: Timely fills 0-25%, Traceable 25-45%, and so on, in the
-   decision-matrix colours. The six slices are drawn one after another, clockwise from the top, once the grid
-   is on screen, so together they add up to the whole decision. */
-const RING = 2 * Math.PI * 32;
-let ringAt = 0;
-$('#critGrid').innerHTML = CRIT.map((c, i) => { const s = ringAt; ringAt += c.w; return `
-  <div class="card lift reveal d${i % 3}">
-    <div class="ring"><svg viewBox="0 0 76 76" aria-hidden="true"><circle class="bgc" cx="38" cy="38" r="32"/><circle class="fg" cx="38" cy="38" r="32" style="--c:${c.c};transition-delay:${(i * .45).toFixed(2)}s" stroke-dasharray="0 ${RING.toFixed(2)}" stroke-dashoffset="${(-RING * s / 100).toFixed(2)}" data-len="${(RING * c.w / 100).toFixed(2)}"/></svg><b>${c.w}%</b></div>
-    <div><h3>${esc(c.k)}</h3><p>${esc(c.d)}</p><p class="why">Why: ${esc(c.why)}</p><p class="tgt"><b>Target:</b> ${esc(c.t)}</p></div>
-  </div>`; }).join('');
-new IntersectionObserver((es, o) => { if (!es.some(e => e.isIntersecting)) return; o.disconnect();
-  $$('#critGrid .ring .fg').forEach(f => f.setAttribute('stroke-dasharray', `${f.dataset.len} ${RING.toFixed(2)}`)); }, { threshold: .25 }).observe($('#critGrid'));
+initDesignRedesign();
 
 /* decision matrix */
 const total = o => o.s.reduce((a, v, i) => a + v * CRIT[i].w, 0) / 5;
@@ -40,15 +32,6 @@ $('#matrix').innerHTML = OPTS.map((o, oi) => `
     <div class="mbar" role="img" aria-label="${esc(o.k)}: ${total(o)} out of 100">${o.s.map((v, i) => `<i style="background:${CRIT[i].c}" data-w="${v * CRIT[i].w / 5}" title="${esc(CRIT[i].k)}: ${v}/5"></i>`).join('')}</div>
     <div class="tot">${total(o)}</div>
   </div>`).join('');
-const pick = $('#pick');
-pick.innerHTML = OPTS.map((o, i) => `<button type="button" aria-pressed="${i === 0}" data-o="${i}">${esc(o.k)}</button>`).join('');
-const showScores = i => {
-  $$('button', pick).forEach(b => b.setAttribute('aria-pressed', b.dataset.o == i));
-  $('#scoreDetail').innerHTML = OPTS[i].s.map((v, k) => `<div><b>${esc(CRIT[k].k)}</b><span>${v} / 5</span><em>${esc(OPTS[i].r[k])}</em></div>`).join('');
-};
-pick.addEventListener('click', e => { const b = e.target.closest('button'); if (b) showScores(+b.dataset.o); });
-showScores(0);
-
 /* cost analysis: parts list and the totals derived from it */
 const dong = v => '₫' + fmt(v);
 const station = BUILD.reduce((a, x) => a + x.p, 0), dearest = Math.max(...BUILD.map(x => x.p));
@@ -57,28 +40,7 @@ $('#bomBuild').innerHTML = BUILD.map(x => `
 const COSTS = { first: station, spare: PH_KIT.p };
 $$('[data-cost]').forEach(el => { el.textContent = dong(COSTS[el.dataset.cost]); });
 
-/* life-cycle wheel */
-const wheel = $('#wheel');
-const R1 = 210, R0 = 118, seg = Math.PI * 2 / LIFE.length;
-const pt = (r, a) => `${(r * Math.cos(a)).toFixed(1)} ${(r * Math.sin(a)).toFixed(1)}`;
-wheel.innerHTML = LIFE.map((s, i) => {
-  const a0 = i * seg - Math.PI / 2 + 0.02, a1 = (i + 1) * seg - Math.PI / 2 - 0.02, am = (a0 + a1) / 2;
-  const d = `M${pt(R1, a0)} A${R1} ${R1} 0 0 1 ${pt(R1, a1)} L${pt(R0, a1)} A${R0} ${R0} 0 0 0 ${pt(R0, a0)}Z`;
-  const tx = ((R0 + R1) / 2 * Math.cos(am)).toFixed(1), ty = ((R0 + R1) / 2 * Math.sin(am)).toFixed(1);
-  return `<g class="seg" data-i="${i}" tabindex="0" role="button" aria-label="${esc(s.k)}"><path d="${d}" fill="${i % 2 ? '#1a3f63' : '#12304d'}" stroke="#0b2238" stroke-width="2"/><text x="${tx}" y="${(+ty - 4).toFixed(1)}" text-anchor="middle">${i + 1}</text><text x="${tx}" y="${(+ty + 14).toFixed(1)}" text-anchor="middle">${esc(s.k)}</text></g>`;
-}).join('') + `<text class="mid" x="0" y="-6" text-anchor="middle">Station</text><text class="mid" x="0" y="22" text-anchor="middle">life cycle</text>`;
-const stageBtns = $('#stageBtns');
-stageBtns.innerHTML = LIFE.map((s, i) => `<button type="button" data-i="${i}" aria-pressed="false">${i + 1}. ${esc(s.k)}</button>`).join('');
-const showStage = i => {
-  const s = LIFE[i];
-  $$('.seg', wheel).forEach(g => g.classList.toggle('on', +g.dataset.i === i));
-  $$('button', stageBtns).forEach(b => b.setAttribute('aria-pressed', +b.dataset.i === i));
-  $('#stage').innerHTML = `<span class="n">Stage ${i + 1} of ${LIFE.length}</span><h3>${esc(s.k)}</h3><dl><div><dt>Impact</dt><dd>${esc(s.imp)}</dd></div><div><dt>Stakeholders</dt><dd>${esc(s.who)}</dd></div><div><dt>Response</dt><dd>${esc(s.act)}</dd></div></dl>`;
-};
-wheel.addEventListener('click', e => { const g = e.target.closest('.seg'); if (g) showStage(+g.dataset.i); });
-wheel.addEventListener('keydown', e => { const g = e.target.closest('.seg'); if (g && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); showStage(+g.dataset.i); } });
-stageBtns.addEventListener('click', e => { const b = e.target.closest('button'); if (b) showStage(+b.dataset.i); });
-showStage(0);
+initImplementationRedesign();
 
 /* team */
 $('#teamGrid').innerHTML = TEAM.map((m, i) => `
@@ -117,10 +79,16 @@ menu.addEventListener('click', e => { if (e.target.closest('a')) { setMenu(false
 let current = null;
 const route = () => {
   setMenu(false); closeDrops();
-  const h = decodeURIComponent(location.hash.slice(1)) || 'home';
+  let h = decodeURIComponent(location.hash.slice(1)) || 'home';
+  if (h === 'solution-figure-8') {
+    h = 'appendices-figure-8';
+    history.replaceState(history.state, '', '#' + h);
+  }
   let page = h.split('-')[0];
+  if (/^(pt|tb)[1-3]$/.test(h)) page = 'solution';
   if (!PAGES.includes(page)) page = 'home';
   const changed = page !== current;
+  stationTour.stopForNavigation();
   // #solution-live is a hidden view of the Solution page: only the phone and the 3D station
   const live = h === 'solution-live', wasLive = document.body.classList.contains('livedemo');
   document.body.classList.toggle('livedemo', live);
@@ -138,7 +106,8 @@ const route = () => {
   if (live) document.title = 'Demo · Hanoi WaterWatch';
   else if (wasLive) document.title = `${page[0].toUpperCase() + page.slice(1)} · Hanoi WaterWatch`;
   const target = !live && h !== page ? document.getElementById(h) : null;
-  if (target instanceof HTMLDetailsElement) target.open = true;
+  for (let detail = target?.closest('details'); detail; detail = detail.parentElement?.closest('details')) detail.open = true;
+  revealPrototypeContaining(target);
   requestAnimationFrame(() => {
     if (target) target.scrollIntoView({ behavior: changed || wasLive || reduce ? 'instant' : 'smooth', block: 'start' });
     else if (changed || live) window.scrollTo({ top: 0, behavior: 'instant' });
@@ -176,34 +145,19 @@ const observeReveals = () => {
 };
 $$('.cta .reveal, footer .reveal').forEach(el => revealObs.observe(el));
 
-/* cause and consequence pairs */
-$$('#cc .pair').forEach(p => {
-  const on = () => { $$('#cc .pair').forEach(q => q.classList.remove('hot')); p.classList.add('hot'); };
-  $$('.cell', p).forEach(c => { c.addEventListener('mouseenter', on); c.addEventListener('click', on); });
-  p.addEventListener('focus', on);
-});
-
-/* station hotspots */
-const hsSet = i => { $$('#anatomy .hs').forEach(g => g.classList.toggle('on', +g.dataset.h === i)); $$('#hotList button').forEach(b => b.classList.toggle('on', +b.dataset.h === i)); };
-$$('#anatomy .hs').forEach(g => g.addEventListener('click', () => hsSet(+g.dataset.h)));
-$$('#hotList button').forEach(b => { b.addEventListener('click', () => hsSet(+b.dataset.h)); b.addEventListener('mouseenter', () => hsSet(+b.dataset.h)); });
-hsSet(0);
-
-/* tabs */
-const tabs = $$('[role=tab]');
-const selTab = t => { tabs.forEach(x => { const on = x === t; x.setAttribute('aria-selected', on); x.tabIndex = on ? 0 : -1; $('#' + x.getAttribute('aria-controls')).classList.toggle('on', on); }); };
-tabs.forEach((t, i) => { t.addEventListener('click', () => selTab(t)); t.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { const n = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length]; selTab(n); n.focus(); } }); });
-
 /* ================= LIVE DEMO: one shared station =================
    The sensor simulator (iframe under "Alert rules") is the single source of truth.
-   Page <- simulator state -> 3D station, phone demo, rule cards and log. Buttons send commands back. */
+   Page <- simulator state -> 3D station, phone demo, rule metrics and log. Buttons send commands back. */
 const simF = $('#simFrame'), stF = $('#stationFrame'), log = $('#log');
+initPrototypeCarousel();
+const stationTour = initStationTour(stF);
 function loadFrames() { $$('iframe[data-src]').forEach(f => { if (!f.src || f.src === 'about:blank' || !f.getAttribute('src')) f.src = f.dataset.src; }); }
 const toSim = m => simF && simF.contentWindow && simF.contentWindow.postMessage({ type: 'sim-cmd', ...m }, '*');
 const toStation = m => stF && stF.contentWindow && stF.contentWindow.postMessage(m, '*');
 const p2 = n => String(n).padStart(2, '0');
 const clockOf = sec => { const t = 2 * 3600 + 14 * 60 + Math.floor(sec); return [Math.floor(t / 3600) % 24, Math.floor(t / 60) % 60, t % 60].map(p2); };
 let S = null, prev = null;
+stF?.addEventListener('load', () => { if (S) toStation(S); });
 const say = (msg, cls = '') => { const c = clockOf(S ? S.sim : 0), line = document.createElement('div'); if (cls) line.className = cls; line.textContent = `${c.join(':')}  ${msg}`; log.appendChild(line); while (log.children.length > 40) log.firstChild.remove(); log.scrollTop = log.scrollHeight; };
 const LIVE = { ph: v => v.ph.toFixed(1), do: v => v.do.toFixed(1) + ' mg/L', turb: (v, s) => Math.round(v.turb) + ' NTU · limit ' + Math.round(s.limit), temp: v => v.temp.toFixed(1) + ' °C' };
 /* One message per simulator update. The simulator decides the phase:
@@ -215,7 +169,12 @@ const onState = s => {
   S = s; const v = s.values;
   const phase = PHASE[s.phase] ? s.phase : s.alert ? 'alert' : s.cnt > 0 ? 'checking' : 'normal';
   const streak = s.streak ?? s.cnt, ok = s.okRun || 0, held = phase === 'alert' || phase === 'clearing';
-  $$('.thr .card[data-k]').forEach(c => { const k = c.dataset.k; c.classList.toggle('hit', !!s.bad[k]); const l = $('.live', c); if (l) l.textContent = LIVE[k](v, s); });
+  $$('.thr .rule-metric[data-k]').forEach(metric => {
+    const k = metric.dataset.k, breached = !!s.bad[k];
+    metric.classList.toggle('hit', breached);
+    $('.metric-breach', metric).hidden = !breached;
+    $('.live', metric).textContent = LIVE[k](v, s);
+  });
   $('#rPh').textContent = v.ph.toFixed(1); $('#rDo').textContent = v.do.toFixed(1); $('#rTu').textContent = Math.round(v.turb); $('#rTe').textContent = v.temp.toFixed(1);
   $('#rPh').classList.toggle('hi', !!s.bad.ph); $('#rDo').classList.toggle('hi', !!s.bad.do); $('#rTu').classList.toggle('hi', !!s.bad.turb);
   $('#clock').textContent = hm(s.sim);
@@ -267,14 +226,15 @@ addEventListener('message', e => {
   if (simF && e.source === simF.contentWindow) {
     if (d.type === 'station-state' && d.values && d.bad) { onState(d); toStation(d); }
     else if (d.type === 'sim-height' && d.h) simF.style.height = Math.ceil(d.h) + 'px';
-  } else if (stF && e.source === stF.contentWindow && d.type === 'station-part' && d.part >= 0) hsSet(d.part);
+  } else if (stF && e.source === stF.contentWindow && e.origin === location.origin && d.type === 'station-part') {
+    stationTour.selectInModel(d.part);
+  }
 });
 $('#btnDischarge').addEventListener('click', () => { toSim({ cmd: 'discharge' }); say('Discharge starts upstream of the probe. Watch the next readings.'); });
 $('#btnStop').addEventListener('click', () => { toSim({ cmd: 'stop' }); say('Discharge stops. The outflow clears over the next readings; the alert stays until 3 are clean.'); });
 $('#btnSpike').addEventListener('click', () => { toSim({ cmd: 'spike' }); say('Debris hits the probe: one odd reading'); });
 $('#btnReset').addEventListener('click', () => toSim({ cmd: 'reset' }));
 $$('[data-proxy]').forEach(b => b.addEventListener('click', () => $('#' + b.dataset.proxy).click()));
-$$('#hotList button').forEach(b => b.addEventListener('click', () => toStation({ type: 'station-focus', part: +b.dataset.h })));
 if (log) { log.textContent = 'Waiting for the simulated station… (open the Solution page)'; }
 
 /* ================= RIVER SCENES ================= */
