@@ -27,6 +27,8 @@ The image builds the React app and serves it from FastAPI. The API runs one work
 
 ## Development
 
+For a hosted deployment, use the [Vercel and Supabase guide](docs/deployment/vercel-supabase.md) to set up the website, FastAPI container, database migrations and staging checks.
+
 ```powershell
 # API (with environment variables loaded and backend dependencies installed)
 cd backend

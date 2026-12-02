@@ -20,7 +20,6 @@ const copy = {
     submitting: 'Signing in…', guest: 'Explore the map', show: 'Show password', hide: 'Hide password',
     denied: 'Sign-in failed. Check your username and password.', wait: 'Too many attempts. Try again in a minute.',
     failed: 'Unable to reach the sign-in service. Check your connection and try again.',
-    credit: 'Illustrative river pollution simulation · No pathogen measurements',
     skip: 'Skip to sign in', language: 'Switch to Vietnamese',
   },
   vi: {
@@ -186,9 +185,5 @@ export default function LoginPage() {
         <Link className="entry-guest" to="/map"><Map size={16}/>{strings.guest}<ArrowRight size={15}/></Link>
       </section>
     </main>
-    <div className="entry-foot">
-      <div className="entry-disclosure" role="note"><FlaskConical size={18} aria-hidden="true"/><p>{t('banner')}</p></div>
-      <small>{strings.credit}</small>
-    </div>
   </div>;
 }

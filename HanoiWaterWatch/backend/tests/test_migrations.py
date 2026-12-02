@@ -1,18 +1,23 @@
 ﻿import os
 from pathlib import Path
+import pytest
 from alembic import command
 from alembic.config import Config
 from sqlalchemy import create_engine,inspect,select,func
 from app.models import Base,Rule,Measurement,Station
 from app.service import Service, stamp
+from app.production import require_migrated_schema
 from sqlalchemy.orm import Session
 from sqlalchemy.schema import CreateTable
 from sqlalchemy.dialects import postgresql
 
 def test_empty_database_migrations(tmp_path,monkeypatch):
     url='sqlite:///'+str(tmp_path/'migrations.db');monkeypatch.setenv('DATABASE_URL',url)
-    config=Config(str(Path(__file__).resolve().parents[1]/'alembic.ini'));command.upgrade(config,'head')
     engine=create_engine(url)
+    with pytest.raises(RuntimeError, match='Alembic upgrade head'):
+        require_migrated_schema(engine)
+    config=Config(str(Path(__file__).resolve().parents[1]/'alembic.ini'));command.upgrade(config,'head')
+    require_migrated_schema(engine)
     assert set(Base.metadata.tables).issubset(set(inspect(engine).get_table_names()))
     with Session(engine) as db:assert db.scalar(select(func.count()).select_from(Rule))==6
     engine.dispose()

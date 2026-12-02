@@ -65,6 +65,12 @@ Depends on NW-02–NW-06.
 - [x] Update the latest readings to one borderless row per sensor with color on the glyph and a transparent icon background. Verify at 320 and 1440 px.
 - [x] Give the Dashboard and Alerts shortcuts blue and red outline icons respectively. Verify hover and keyboard focus.
 
+## Vercel and Supabase deployment preparation
+
+- [x] Prepare and verify the Vercel routing, FastAPI production settings, and Supabase rollout guide.
+- [x] Remove the root environment files from Git tracking while keeping the local copies. Rotate their local credentials and verify that the running app rejects the previous credentials.
+- [ ] Verify a staging deployment with a Supabase database and the public HTTPS routes before switching production traffic.
+
 ## Prior implementation checklist
 
 Historical checkmarks apply to the earlier product behavior. Some checked tasks describe navigation or screens that the latest revision retires. Retain their evidence and use NW-01–NW-07 to track the new acceptance criteria. In the original checklist, M-01–M-03 appear in two revisions. Refer to the revision heading when citing those IDs.

@@ -60,6 +60,10 @@ Lifecycle and user-access checks run on the server. Maintenance remains visible 
 
 The explicit local demo only simulates announcements to the authorized profile present in that browser. The demo in-memory history resets on reload. Standard deployments exclude demo fixtures.
 
+### D-047 — Vercel frontend and Supabase database
+
+Deploy the Vite frontend to Vercel and send same-origin API requests to a single continuously running FastAPI container. This preserves the existing session cookie, freshness monitor and replay execution model. Store app records in Supabase Postgres over verified TLS. Apply schema migrations and bootstrap accounts with the database owner, then start the API with a separate runtime role. Stage and verify the deployed origins before switching traffic.
+
 ## Prior decision log
 
 This log separates user requirements from proposed design choices. No implementation decisions have been validated against the existing repository yet.

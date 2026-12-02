@@ -231,7 +231,8 @@ html body .user-button span { background: var(--ww-green-t); color: var(--ww-gre
 html body :is(.dashboard-kpis strong, .dashboard-events section > strong) { color: var(--ww-ink); }
 html body .water-dashboard .sensor-card .reading { color: var(--ww-ink); }
 html body .chart-series button[aria-pressed=true] { background: var(--ww-green-t); color: var(--ww-green); }
-html body :is(.dashboard-events a, .dashboard-network a) { color: var(--ww-blue); }
+html body .dashboard-events a { color: var(--ww-blue); }
+html body .dashboard-network a { color: #2b5877; }
 html body .dashboard-network strong { color: var(--ww-green); }
 
 /* ---------- login page ---------- */

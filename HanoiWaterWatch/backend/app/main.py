@@ -14,11 +14,20 @@ from .service import Service,Problem,now,stamp,dt,ROOT
 from .schemas import Batch
 from .models import *
 from .notifications import notification_routes
+from .production import require_migrated_schema, require_production_database
 
 DEMO_LOOPS = {'HWW-TLH-001': 'tlh-demo', 'HWW-KNG-001': 'kng-demo', 'HWW-NHU-001': 'nhu-demo'}
 
 def create_app(database_url=None,testing=False):
-    service=Service(database_url or os.getenv('DATABASE_URL','sqlite:///./waterwatch.db'),testing)
+    database_url = database_url or os.getenv('DATABASE_URL')
+    production = os.getenv('APP_ENV') == 'production'
+    if production:
+        require_production_database(database_url)
+        if os.getenv('COOKIE_SECURE', 'true').lower() != 'true':
+            raise RuntimeError('Production requires COOKIE_SECURE=true.')
+        if os.getenv('DEMO_MODE', 'true').lower() != 'false' or os.getenv('REPLAY_TLH_ENABLED', 'true').lower() != 'false':
+            raise RuntimeError('Production requires DEMO_MODE=false and REPLAY_TLH_ENABLED=false.')
+    service=Service(database_url or 'sqlite:///./waterwatch.db',testing)
     secret=os.getenv('JWT_SECRET','test-only-secret-32-characters-long' if testing else '')
     if len(secret)<32: raise RuntimeError('JWT_SECRET must contain at least 32 characters')
     runs={};tasks=set();limits={};login_limits={};started=time.monotonic()
@@ -61,7 +70,10 @@ def create_app(database_url=None,testing=False):
             except SQLAlchemyError:pass
     @asynccontextmanager
     async def lifespan(app):
-        service.seed()
+        if production:
+            require_migrated_schema(service.engine)
+        else:
+            service.seed()
         if not testing:
             track(asyncio.create_task(monitor()))
             if demo_loops_on():
