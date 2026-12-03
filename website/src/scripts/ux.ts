@@ -60,10 +60,39 @@ function initSectionBar() {
   const bar = el('nav', 'secbar');
   bar.setAttribute('aria-label', 'Sections of this page');
   const track = el('div', 'secbar-track');
-  bar.append(track);
+  track.id = 'secbarTrack';
+  // narrow screens: the current section's name beside a "Sections" disclosure (see followup.css)
+  const compact = el('div', 'secbar-compact');
+  const now = el('span', 'secbar-now');
+  const toggle = el('button', 'secbar-toggle', 'Sections');
+  toggle.type = 'button';
+  toggle.setAttribute('aria-controls', track.id);
+  compact.append(now, toggle);
+  bar.append(compact, track);
   document.body.append(bar);
   let builtFor: HTMLElement | null = null;
   let current = '';
+
+  const setOpen = (open: boolean) => {
+    bar.classList.toggle('open', open);
+    toggle.setAttribute('aria-expanded', String(open));
+  };
+  setOpen(false);
+  toggle.addEventListener('click', e => {
+    const open = !bar.classList.contains('open');
+    setOpen(open);
+    if (open && e.detail === 0) ($('a[aria-current]', track) || $('a', track))?.focus(); // keyboard: step into the list
+  });
+  bar.addEventListener('keydown', e => {
+    if (e.key !== 'Escape' || !bar.classList.contains('open')) return;
+    e.stopPropagation();
+    setOpen(false);
+    toggle.focus();
+  });
+  track.addEventListener('click', e => { if ((e.target as Element).closest('a')) setOpen(false); });
+  // leaving the bar by Tab or by clicking elsewhere closes the list; focus is never trapped
+  bar.addEventListener('focusout', e => { if (e.relatedTarget && !bar.contains(e.relatedTarget as Node)) setOpen(false); });
+  document.addEventListener('click', e => { if (!bar.contains(e.target as Node)) setOpen(false); });
 
   return () => {
     const page = activePage();
@@ -72,12 +101,14 @@ function initSectionBar() {
       current = '';
       track.replaceChildren(...(page ? $$<HTMLAnchorElement>('.subnav a', page) : []).map(a => a.cloneNode(true)));
       track.scrollLeft = 0;
+      now.textContent = (page && $('h1', page)?.textContent) || '';
+      setOpen(false);
     }
     const links = $$<HTMLAnchorElement>('a', track);
     const head = page && $('.phead', page);
     const show = !!links.length && !!head && !isLiveView() && head.getBoundingClientRect().bottom <= 80;
     bar.classList.toggle('show', show);
-    if (!show) return;
+    if (!show) { if (bar.classList.contains('open')) setOpen(false); return; }
 
     // the current section is the last one whose top has passed the bar
     let next = '';
@@ -87,6 +118,7 @@ function initSectionBar() {
     }
     if (next === current) return;
     current = next;
+    now.textContent = links.find(a => a.hash === next)?.textContent || (page && $('h1', page)?.textContent) || '';
     for (const a of links) {
       const on = a.hash === next;
       if (on) {
@@ -181,7 +213,7 @@ function initReferences() {
     }
   }
 
-  const tools = el('div', 'reftools', `<input type="search" placeholder="Search by author, year or title" aria-label="Search references"><span role="status">${items.length} sources</span>`);
+  const tools = el('div', 'reftools', `<label for="refSearch">Search sources</label><input id="refSearch" type="search" placeholder="Author, year or title" autocomplete="off"><span role="status">${items.length} sources</span>`);
   const empty = el('p', 'refempty', 'No source matches that search.');
   empty.hidden = true;
   list.prepend(tools);
@@ -234,9 +266,11 @@ function initFigureLinks() {
     if (!m || !page || (label !== cap && !/^(B|STRONG)$/.test(label!.tagName))) continue;
     const id = `${page}-${m[1].toLowerCase()}-${m[2]}`;
     if (found.has(id)) continue;
-    cap.id = id;
+    // a figure grouped with its caption (class xfig) is itself the target
+    const host = cap.closest<HTMLElement>('figure.xfig');
+    if (host?.id !== id) cap.id = id;
     if (label !== cap) label!.dataset.xlabel = '';
-    found.set(`${m[1].toLowerCase()} ${m[2]}`, cap);
+    found.set(`${m[1].toLowerCase()} ${m[2]}`, host?.id === id ? host : cap);
   }
   const re = /\b(Figures?|Tables?) (\d+)(?:\s?[–-]\s?(\d+))?/g;
   for (const page of $$('.page')) for (const node of textNodes(page)) {
@@ -244,20 +278,38 @@ function initFigureLinks() {
       const cap = found.get(`${m[1].replace(/s$/, '').toLowerCase()} ${m[2]}`);
       if (!cap) return null;
       const a = el('a', 'xref');
-      a.href = '#' + cap.id;
+      a.href = '#' + (cap.closest('figure.xfig') || cap).id;
       a.textContent = m[0];
       return a;
     });
   }
 }
 /* After the router has opened the page, put the figure itself (not just its caption) in view and flash it. */
+let figureByKeyboard = false;
 function showFigure(changedPage: boolean) {
   const hash = location.hash;
   const cap = /-(figure|table)-\d+$/.test(hash) ? document.getElementById(hash.slice(1)) : null;
   if (!cap) return;
   revealPrototypeContaining(cap);
+  const byKeyboard = figureByKeyboard;
+  figureByKeyboard = false;
   setTimeout(() => {
     if (location.hash !== hash) return;
+    if (cap.classList.contains('xfig')) {
+      // land the whole figure 12px below the header and the section bar
+      const place = (behavior: ScrollBehavior) => {
+        const above = ($('.nav')?.offsetHeight ?? 68) + ($('.secbar')?.offsetHeight ?? 0) + 12;
+        scrollTo({ top: cap.getBoundingClientRect().top + scrollY - above, behavior });
+      };
+      place(changedPage || reduce() ? 'instant' : 'smooth');
+      // On a page that was just opened, the router's own scroll and the section bar run in animation
+      // frames that can be late on a slow device: queue behind them, then measure and place again.
+      const settle = () => requestAnimationFrame(() => requestAnimationFrame(() => { if (location.hash === hash) place('instant'); }));
+      setTimeout(settle, changedPage || reduce() ? 200 : 800);
+      if (byKeyboard) $('.matrix-title', cap)?.focus({ preventScroll: true });
+      cap.classList.remove('xref-flash'); void cap.offsetWidth; cap.classList.add('xref-flash');
+      return;
+    }
     const before = cap.tagName === 'CAPTION' || cap.nextElementSibling; // a caption above its table or figure
     const prev = cap.previousElementSibling as HTMLElement | null;
     const target = cap.tagName === 'CAPTION' ? cap.closest<HTMLElement>('.tablewrap, table')!
@@ -268,7 +320,8 @@ function showFigure(changedPage: boolean) {
   }, 80);
 }
 
-/* In-text citations link to the original publication; the full reference shows on hover. */
+/* In-text citations jump to their entry in the reference list; the entry keeps the full APA text and URL
+   and offers "Open source" for the publication itself. */
 interface Ref { key: string; year: string; url: string; text: string; id: string }
 const fold = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/gi, 'd').toLowerCase().trim();
 const YEAR = String.raw`(?:\d{4}[a-z]?|n\.d\.(?:-[a-z])?)`;
@@ -284,6 +337,19 @@ function initCitationLinks() {
     p.id ||= `references-entry-${i + 1}`;
     const url = p.querySelector<HTMLAnchorElement>('a[href^="http"]')?.href || '';
     refs.push({ key, year: m[2], url, text, id: p.id });
+    if (!url) return;
+    const open = el('a', 'ref-open', 'Open source <span aria-hidden="true">↗</span>');
+    open.href = url;
+    open.target = '_blank';
+    open.rel = 'noopener noreferrer';
+    open.setAttribute('aria-label', `Open source: ${m[1]} (${m[2]}), opens in a new tab`);
+    p.append(open);
+  });
+  // a citation must always be able to reach its entry, even while the list is filtered
+  addEventListener('hashchange', () => {
+    const entry = location.hash.startsWith('#references-entry-') ? document.getElementById(location.hash.slice(1)) : null;
+    const search = $<HTMLInputElement>('#refSearch');
+    if (entry?.hidden && search) { search.value = ''; search.dispatchEvent(new Event('input')); }
   });
   const lookup = (author: string, year: string) => {
     const name = author.replace(/^(?:e\.g\.,?|see|cited in|citing)\s+/i, '');
@@ -294,18 +360,17 @@ function initCitationLinks() {
   const cite = (label: string, r: Ref) => {
     const a = el('a', 'cite-link');
     a.textContent = label;
-    a.href = r.url || '#' + r.id;
+    a.href = '#' + r.id;
     a.title = r.text;
-    if (r.url) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
     return a;
   };
-  // citations already linked to the reference list now point at the source as well
+  // citations written as links to the reference list point at their own entry
   $$<HTMLAnchorElement>('.page a[href="#references"]').forEach(a => {
     const m = new RegExp(String.raw`^(.+?),\s*(${YEAR})$`).exec(a.textContent?.trim() || '');
     const r = m && lookup(m[1], m[2]);
     if (!r) return;
     a.classList.add('cite-link'); a.title = r.text;
-    if (r.url) { a.href = r.url; a.target = '_blank'; a.rel = 'noopener noreferrer'; } else a.href = '#' + r.id;
+    a.href = '#' + r.id;
   });
   const paren = new RegExp(String.raw`\(([^()]*?${YEAR}[^()]*)\)`, 'g');
   const narrative = new RegExp(String.raw`((?:[\p{Lu}][\p{L}\p{M}.’'&-]*|et al\.)(?: (?:[\p{Lu}][\p{L}\p{M}.’'&-]*|et al\.|of|and|&))*) \((${YEAR})\)`, 'gu');
@@ -378,6 +443,11 @@ export function initUx(): void {
 
   initSkipLink();
   initTheme();
+  // remember keyboard activation (click without a pointer) of a link to a grouped figure
+  document.addEventListener('click', e => {
+    const a = (e.target as Element).closest<HTMLAnchorElement>('a[href^="#"]');
+    if (a && /-figure-\d+$/.test(a.hash)) figureByKeyboard = e.detail === 0;
+  }, true);
   initSameHashLinks();
   initReferences();
   initFigureLinks();

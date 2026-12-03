@@ -35,6 +35,14 @@
         <g id="wires"></g>
         <g id="parts"></g>
       </svg>
+      <fieldset class="fields">
+        <legend>Probe values (type or drag)</legend>
+        <label id="fwph"><span>pH</span><input id="fxph" type="number" inputmode="decimal" min="0" max="14" step="0.05"></label>
+        <label id="fwturb"><span>Turbidity, NTU</span><input id="fxturb" type="number" inputmode="decimal" min="0" max="250" step="1"></label>
+        <label id="fwdo"><span>Dissolved O2, mg/L</span><input id="fxdo" type="number" inputmode="decimal" min="0" max="12" step="0.1"></label>
+        <label id="fwtds"><span>TDS, ppm</span><input id="fxtds" type="number" inputmode="decimal" min="0" max="2000" step="10"></label>
+        <label id="fwtemp"><span>Temperature, °C</span><input id="fxtemp" type="number" inputmode="decimal" min="0" max="60" step="0.1"></label>
+      </fieldset>
     </div>
 
     <div class="side">
@@ -194,6 +202,20 @@
       inp.addEventListener('change', commit);
       inp.addEventListener('blur', commit);
       inp.addEventListener('keydown', e => { if (e.key === 'Enter') inp.blur(); });
+
+      // 3. Labelled numeric field under the circuit: same value, large enough for touch
+      const fx = $('fx' + p.k);
+      const take = () => {
+        const raw = parseFloat(fx.value);
+        if (isNaN(raw)) return;
+        V[p.k] = Math.max(p.min, Math.min(p.max, raw));
+        setMode('manual');
+        draw();
+      };
+      fx.addEventListener('input', take);
+      fx.addEventListener('change', () => { take(); fx.value = V[p.k].toFixed(p.d); });
+      fx.addEventListener('blur', () => { fx.value = V[p.k].toFixed(p.d); });
+      fx.addEventListener('keydown', e => { if (e.key === 'Enter') fx.blur(); });
     });
 
     // Controls
@@ -229,6 +251,9 @@
           inp.value = V[p.k].toFixed(p.d);
         }
         $('vw' + p.k).classList.toggle('bad', p.bad(V[p.k]));
+        const fx = $('fx' + p.k);
+        if (document.activeElement !== fx) fx.value = V[p.k].toFixed(p.d);
+        $('fw' + p.k).classList.toggle('bad', p.bad(V[p.k]));
       });
       const result = assessment();
       $('rule').textContent = RULE === 'report'

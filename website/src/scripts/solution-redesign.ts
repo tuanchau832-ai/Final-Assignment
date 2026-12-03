@@ -2,7 +2,9 @@ function showSlide(carousel: HTMLElement, slides: HTMLElement[], index: number) 
   const current = (index + slides.length) % slides.length;
   slides.forEach((slide, i) => { slide.hidden = i !== current; });
   const position = carousel.querySelector<HTMLElement>('.prototype-position');
-  if (position) position.textContent = `P${current + 1} of ${slides.length}`;
+  // the slide heading reads "P2 · Map app": show the name beside the position
+  const name = slides[current].querySelector('h3')?.textContent?.split('·').pop()?.trim();
+  if (position) position.textContent = `P${current + 1} of ${slides.length}${name ? ` · ${name}` : ''}`;
 }
 
 export function revealPrototypeContaining(target: Element | null) {
@@ -68,7 +70,10 @@ export function initStationTour(frame: HTMLIFrameElement | null) {
       part.classList.toggle('on', i === index);
       part.setAttribute('aria-pressed', String(i === index));
     });
-    if (playing && status) status.textContent = `Part ${index + 1} of ${parts.length}. ${parts[index].querySelector('b')?.textContent ?? ''}`;
+    if (status) {
+      status.textContent = selected === null ? 'No part selected' : `Part ${index + 1} of ${parts.length} · ${parts[index].querySelector('b')?.textContent ?? ''}`;
+      status.classList.toggle('none', selected === null);
+    }
     if (focusModel) sendSelection();
   }
 
@@ -90,7 +95,6 @@ export function initStationTour(frame: HTMLIFrameElement | null) {
 
     nextPart = 0;
     stop();
-    if (status) status.textContent = '';
     select(index, focusModel);
   }
 
@@ -113,8 +117,7 @@ export function initStationTour(frame: HTMLIFrameElement | null) {
     stopForNavigation() {
       if (!playing && nextPart === 0) return;
       nextPart = 0;
-      stop();
-      if (status) status.textContent = '';
+      stop(); // the current part stays selected and named
     },
     selectInModel(index: number) {
       selectManually(index, false);

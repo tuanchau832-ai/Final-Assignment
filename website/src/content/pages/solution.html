@@ -41,8 +41,10 @@
       <div class="station-description">
         <div class="head reveal" style="margin-bottom:20px"><p class="kicker">Inside a station</p><h2>Built for a dirty, flooding outfall</h2></div>
         <p class="figcap" style="margin:0 0 12px"><b>Figure 5.</b> Interactive 3D station model (P3). Pick a numbered part; the model follows the simulator in Figure 6.</p>
-        <button class="btn ghost station-tour" id="stationTour" type="button" aria-controls="hotList stationFrame">Play tour</button>
-        <p class="station-tour-status" id="stationTourStatus" role="status"></p>
+        <div class="station-tourbar" data-nocount>
+          <button class="btn ghost station-tour" id="stationTour" type="button" aria-controls="hotList stationFrame">Play tour</button>
+          <p class="station-tour-status none" id="stationTourStatus" role="status">No part selected</p>
+        </div>
         <div class="hot-list" id="hotList">
           <button type="button" data-h="0" aria-pressed="false"><i>1</i><span><b>Solar panel and battery</b>20 W solar power; no mains needed.</span></button>
           <button type="button" data-h="1" aria-pressed="false"><i>2</i><span><b>Control box</b>ESP32 with 4G; stores readings offline if the network drops.</span></button>
@@ -144,7 +146,7 @@
       <div class="prototype-carousel" role="region" aria-roledescription="carousel" aria-label="Prototypes">
         <div class="prototype-controls">
           <button type="button" class="btn ghost" data-prototype-move="-1">← Previous</button>
-          <p class="prototype-position" role="status">P1 of 3</p>
+          <p class="prototype-position" role="status" data-nocount>P1 of 3 · Sensor station</p>
           <button type="button" class="btn ghost" data-prototype-move="1">Next →</button>
         </div>
         <div class="prototype-slide" id="pt1" role="group" aria-roledescription="slide" aria-labelledby="tb1">

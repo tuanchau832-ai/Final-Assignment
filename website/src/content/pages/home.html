@@ -6,44 +6,81 @@
     <div class="hero-in">
       <div class="htext">
         <h1 class="brandmark"><span class="h-city">Hanoi</span><span class="h-word">Water<em>Watch</em></span></h1>
-        <p class="claim">A three-river monitoring demo for Hanoi. One station entry per river.</p>
-        <p class="sub">Tô Lịch replays simulated data; Kim Ngưu uses simulated Wokwi input; Nhuệ is planned with no readings. The solar hardware rollout is a future proposal.</p>
+        <p class="claim">Early warning for untreated wastewater at Hanoi’s river outfalls.</p>
+        <p class="sub">Three bad readings in a row warn the Department and nearby residents; a laboratory check comes before any fine.</p>
+        <p class="hero-flag">Simulated demo · Proposed hardware pilot</p>
         <div class="ctas"><a class="btn lime" href="#home-summary">Read the summary</a><a class="btn ghost" href="#solution-demo">Try the live demo</a></div>
         <ul class="facts"><li><b>3</b>demo station entries</li><li><b>2 s</b>between readings</li><li><b>3</b>bad readings to alert</li><li><b>Lab</b>check before a fine</li></ul>
       </div>
     </div>
   </section>
 
-  <section class="band" id="home-summary">
-    <div class="wrap hmw">
-      <p class="q reveal"><span class="lead">How Might We statement</span>How might we <em>detect untreated wastewater discharges into Hanoi’s rivers in real time</em>?</p>
-      <dl class="glance reveal d2" style="margin:0">
-        <div><dt>Design area</dt><span>Water pollution in Hanoi’s rivers</span></div>
-        <div><dt>Group</dt><span>Group One</span></div>
-        <div><dt>Client</dt><span>Hanoi Department of Agriculture and Environment (proposed)</span></div>
-        <div><dt>Pilot cost</dt><span>About ₫14 million in core equipment; about ₫54.7 million for one station over four months (planning budget)</span></div>
-        <div><dt>Demo scope</dt><span>One station per river: Tô Lịch replay, Kim Ngưu Wokwi, Nhuệ planned; no field measurements.</span></div><div><dt>Status</dt><span>Simulated prototype passed 40 of 40 test runs (Table 3)</span></div>
-      </dl>
-      <div class="exec reveal d1">
-        <p class="kicker">Executive summary</p>
-        <p>Untreated wastewater enters Hanoi’s rivers, often at night, and is found days later, when the source can no longer be traced. Hanoi WaterWatch puts solar sensor stations at high-risk drain outfalls. Three bad readings in a row alert the Department and nearby residents; an inspector’s laboratory sample confirms the pollution, and an upstream inspection, not the station, looks for who released it. Stations beat test kits and manual sampling on speed and traceability (Figure 3). In 40 simulated runs, all 40 passed: every discharge was confirmed after three bad readings and stayed on the phone until three clean readings (Table 3). The demo has one station entry per river: Tô Lịch replay, Kim Ngưu Wokwi and Nhuệ planned without readings. The hardware pilot is a separate proposal: one Tô Lịch station for four months.</p>
+  <section class="band hm-summary" id="home-summary">
+    <div class="wrap">
+      <div class="hm-hmw reveal">
+        <p class="q"><span class="lead">How Might We statement</span>How might we <em>detect untreated wastewater discharges into Hanoi’s rivers in real time</em>?</p>
       </div>
+    </div>
+    <svg class="hm-river" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
+      <path class="bed" d="M0 70C180 20 330 110 520 70S860 18 1060 62s280 34 380-8"/>
+      <path class="flow" d="M0 70C180 20 330 110 520 70S860 18 1060 62s280 34 380-8"/>
+      <path class="thin" d="M0 88C180 38 330 128 520 88S860 36 1060 80s280 34 380-8"/>
+    </svg>
+    <div class="wrap hm-brief">
+      <div class="hm-exec reveal">
+        <p class="kicker">Executive summary</p>
+        <h2>At a glance</h2>
+        <p>Untreated wastewater enters Hanoi’s rivers, often at night, and is found days later, when the source can no longer be traced.</p>
+        <p>Hanoi WaterWatch puts solar sensor stations at high-risk drain outfalls. Three bad readings in a row alert the Department and nearby residents; an inspector’s laboratory sample confirms the pollution, and an upstream inspection, not the station, looks for who released it. Stations beat test kits and manual sampling on speed and traceability (Figure 3).</p>
+        <p>In 40 simulated runs, all 40 passed: every discharge was confirmed after three bad readings and stayed on the phone until three clean readings (Table 3). The demo has one station entry per river: Tô Lịch replay, Kim Ngưu Wokwi and Nhuệ planned without readings. The hardware pilot is a separate proposal: one Tô Lịch station for four months.</p>
+        <nav class="hm-evidence" aria-label="Evidence">
+          <ul role="list">
+            <li><a href="#home-problem">The problem</a></li>
+            <li><a href="#design-selection">Why sensor stations won</a></li>
+            <li><a href="#solution-testing">Prototype test results</a></li>
+            <li><a href="#implementation-cost">Four-month pilot budget</a></li>
+          </ul>
+        </nav>
+      </div>
+      <dl class="hm-facts reveal d1">
+        <div><dt>Design area</dt><dd>Water pollution in Hanoi’s rivers</dd></div>
+        <div><dt>Group</dt><dd>Group One</dd></div>
+        <div><dt>Client</dt><dd>Hanoi Department of Agriculture and Environment (proposed)</dd></div>
+        <div><dt>Pilot cost</dt><dd>About <b>₫14 million</b> in core equipment; about <b>₫54.7 million</b> for one station over four months (planning budget)</dd></div>
+        <div><dt>Demo scope</dt><dd>One station per river:
+          <ul class="hm-rivers" role="list"><li data-s="replay">Tô Lịch replay,</li><li data-s="sim">Kim Ngưu Wokwi,</li><li data-s="plan">Nhuệ planned;</li></ul>
+          no field measurements.</dd></div>
+        <div><dt>Status</dt><dd>Simulated prototype passed <b>40 of 40</b> test runs (Table 3)
+          <span class="hm-runs" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span></dd></div>
+      </dl>
     </div>
   </section>
 
-  <section class="band dark" aria-labelledby="whyHd">
+  <section class="band dark hm-why" aria-labelledby="whyHd">
     <div class="wrap">
       <div class="head reveal"><p class="kicker">Why it matters</p><h2 id="whyHd">The cost of finding out too late</h2></div>
-      <div class="grid4 stats">
-        <div class="stat reveal"><span class="tag" style="color:var(--teal)">Treatment</span><span class="num" data-count-to="30" data-suffix="%">30%</span><p class="what">of Hanoi’s daily domestic wastewater, about one million m³, is treated.</p><span class="cite">VnExpress (2024)</span></div>
-        <div class="stat reveal d1"><span class="tag" style="color:var(--amber)">Economy</span><span class="num" data-count-to="3.5" data-dec="1" data-suffix="%">3.5%</span><p class="what">of Vietnam’s GDP could be lost each year by 2035 through water pollution.</p><span class="cite">Viet Nam News (2019), citing the World Bank</span></div>
-        <div class="stat reveal d2"><span class="tag" style="color:var(--coral)">Budget</span><span class="num" data-count-to="75115" data-prefix="₫" data-suffix=" bn">₫75,115 bn</span><p class="what">approved in 2026 to restore one river, the Nhuệ.</p><span class="cite">Văn Anh (2026)</span></div>
-        <div class="stat reveal d3"><span class="tag" style="color:var(--lime)">Downstream</span><span class="num">10–15</span><p class="what">waves of Hanoi wastewater reach Hà Nam each year, killing farmed fish.</p><span class="cite">Báo Pháp Luật (2021)</span></div>
+      <div class="hm-stats">
+        <div class="hm-stat s-treat reveal">
+          <div><span class="tag">Treatment</span><span class="num" data-count-to="30" data-suffix="%">30%</span><p class="what">of Hanoi’s daily domestic wastewater, about one million m³, is treated.</p><span class="cite">VnExpress (2024)</span></div>
+          <svg class="viz donut" viewBox="0 0 96 96" aria-hidden="true"><circle cx="48" cy="48" r="38"/><circle class="arc" cx="48" cy="48" r="38" pathLength="100"/></svg>
+        </div>
+        <div class="hm-stat s-econ reveal d1">
+          <div><span class="tag">Economy</span><span class="num" data-count-to="3.5" data-dec="1" data-suffix="%">3.5%</span><p class="what">of Vietnam’s GDP could be lost each year by 2035 through water pollution.</p><span class="cite">Viet Nam News (2019), citing the World Bank</span></div>
+          <span class="viz bar" aria-hidden="true"><i></i></span>
+        </div>
+        <div class="hm-stat s-budget reveal d2">
+          <div><span class="tag">Budget</span><span class="num" data-count-to="75115" data-prefix="₫" data-suffix=" bn">₫75,115 bn</span><p class="what">approved in 2026 to restore one river, the Nhuệ.</p><span class="cite">Văn Anh (2026)</span></div>
+          <svg class="viz river" viewBox="0 0 96 96" aria-hidden="true"><path d="M34 4c26 18-18 34 6 52s2 26-4 36"/><path d="M50 4c26 18-18 34 6 52s2 26-4 36"/></svg>
+        </div>
+        <div class="hm-stat s-down reveal d3">
+          <div><span class="tag">Downstream</span><span class="num">10–15</span><p class="what">waves of Hanoi wastewater reach Hà Nam each year, killing farmed fish.</p><span class="cite">Báo Pháp Luật (2021)</span></div>
+          <span class="viz waves" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="band" id="home-background">
+  <section class="band hm-back" id="home-background">
     <div class="wrap split">
       <div class="prose reveal">
         <p class="kicker">Background</p>
@@ -51,31 +88,44 @@
         <p>The Tô Lịch, Kim Ngưu and Nhuệ rivers carry the wastewater of a fast-growing city, from both homes and industry (Nguyen et al., 2018).</p>
         <p>Factory discharges are linked to high organic pollution in the Tô Lịch (Nguyen, 2019), and in 2024 wastewater from the Thanh Oai Industrial Cluster failed national standards (Dai Doan Ket, 2024).</p>
       </div>
-      <div class="factrow">
-        <div class="fact reveal d1"><span class="num" style="color:var(--coral-ink)" data-count-to="13" data-suffix=" of 15">13 of 15</span><div class="meter" aria-hidden="true"><i data-w="87" style="background:var(--coral)"></i></div><p>heavily polluted monitoring points lie in the Nhuệ–Đáy basin.</p><span class="cite">Báo Pháp Luật (2021)</span></div>
-        <div class="fact reveal d2"><span class="num" style="color:var(--amber-ink)">Zn, Cr</span><p>Metals in the sediments of four urban rivers pose a considerable ecological risk.</p><span class="cite">Phung et al. (2024)</span></div>
+      <div class="hm-evid">
+        <div class="hm-fact basin reveal d1">
+          <span class="num" data-count-to="13" data-suffix=" of 15">13 of 15</span>
+          <p>heavily polluted monitoring points lie in the Nhuệ–Đáy basin.</p>
+          <span class="hm-points" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <span class="cite">Báo Pháp Luật (2021)</span>
+        </div>
+        <div class="hm-fact metals reveal d2">
+          <span class="num"><span class="el" data-z="30">Zn</span><span class="vh" data-nocount>, </span><span class="el" data-z="24">Cr</span></span>
+          <p>Metals in the sediments of four urban rivers pose a considerable ecological risk.</p>
+          <span class="cite">Phung et al. (2024)</span>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="band" id="home-stakeholders">
+  <section class="band dark hm-people" id="home-stakeholders">
     <div class="wrap">
       <div class="head reveal"><p class="kicker">Stakeholders</p><h2>Who lives with it, and why today’s checks miss it</h2></div>
-      <div class="tablewrap reveal" role="region" tabindex="0" aria-label="Table 1. Stakeholders; scroll horizontally">
+      <div class="tablewrap" role="region" tabindex="0" aria-label="Table 1. Stakeholders">
         <table class="stk"><caption>Table 1. Stakeholders, what they face and what they need</caption>
           <thead><tr><th scope="col">Stakeholder</th><th scope="col">What they face</th><th scope="col">What they need</th></tr></thead>
           <tbody>
-            <tr><th scope="row">Riverside residents</th><td>Hundreds of household pipes drain into the Tô Lịch (<a href="#references">Sơn Bình, 2018</a>); the Nhuệ runs black and smells (<a href="#references">Ngọc Thành, 2023</a>).</td><td>To know, in Vietnamese, when nearby water is unsafe.</td></tr>
-            <tr><th scope="row">Downstream farmers</th><td>Dead fish in the Nhuệ at Siêu Quần (<a href="#references">Ngọc Thành, 2023</a>).</td><td>A warning in time to close pond gates.</td></tr>
-            <tr><th scope="row">Department of Agriculture and Environment</th><td>Finds sources only after the harm.</td><td>Evidence tied to one outfall and time.</td></tr>
-            <tr><th scope="row">Factories and clusters</th><td>Fines and blame.</td><td>Checks confirmed by a laboratory.</td></tr>
-            <tr><th scope="row">Wards and drainage company</th><td>Host the outfalls.</td><td>Clear roles and safe access.</td></tr>
+            <tr class="reveal"><th scope="row"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20V9l6 4V9l6 4V5h4v15z"/></svg>Factories and clusters</th><td data-label="What they face">Fines and blame.</td><td data-label="What they need">Checks confirmed by a laboratory.</td></tr>
+            <tr class="reveal"><th scope="row"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="11" r="7"/><path d="M8 11h8m-7-3h6m-6 6h6M4 21q2-2 4 0t4 0t4 0t4 0"/></svg>Wards and drainage company</th><td data-label="What they face">Host the outfalls.</td><td data-label="What they need">Clear roles and safe access.</td></tr>
+            <tr class="reveal"><th scope="row"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11 12 4l8 7v9h-5v-6H9v6H4z"/></svg>Riverside residents</th><td data-label="What they face">Hundreds of household pipes drain into the Tô Lịch (<a href="#references">Sơn Bình, 2018</a>); the Nhuệ runs black and smells (<a href="#references">Ngọc Thành, 2023</a>).</td><td data-label="What they need">To know, in Vietnamese, when nearby water is unsafe.</td></tr>
+            <tr class="reveal"><th scope="row"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12c3-5 7-6 11-4l6-3-2 7 2 7-6-3c-4 2-8 1-11-4z"/><path d="M8 11h.01"/></svg>Downstream farmers</th><td data-label="What they face">Dead fish in the Nhuệ at Siêu Quần (<a href="#references">Ngọc Thành, 2023</a>).</td><td data-label="What they need">A warning in time to close pond gates.</td></tr>
+            <tr class="reveal"><th scope="row"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9 12 4l9 5H3zm3 2v7m6-7v7m6-7v7M3 20h18"/></svg>Department of Agriculture and Environment</th><td data-label="What they face">Finds sources only after the harm.</td><td data-label="What they need">Evidence tied to one outfall and time.</td></tr>
           </tbody>
         </table>
       </div>
-      <div class="prose reveal" style="margin-top:clamp(24px,3vw,40px);max-width:860px">
+      <div class="hm-gap reveal">
         <h3>What exists today, and the gap</h3>
-        <p>Large factories and industrial clusters must report automatic monitoring data, but only at their own outlets (<a href="#references">Government of Vietnam, 2022</a>). River quality is judged from samples taken at least six times a year (<a href="#references">Ministry of Natural Resources and Environment, 2023</a>). Neither watches the hundreds of small outfalls where night-time discharges enter. WaterWatch aims to watch them continuously, warn people within minutes and give inspectors usable evidence.</p>
+        <div class="hm-steps">
+          <p>Large factories and industrial clusters must report automatic monitoring data, but only at their own outlets (<a href="#references">Government of Vietnam, 2022</a>).</p>
+          <p>River quality is judged from samples taken at least six times a year (<a href="#references">Ministry of Natural Resources and Environment, 2023</a>).</p>
+          <p class="is-gap">Neither watches the hundreds of small outfalls where night-time discharges enter. WaterWatch aims to watch them continuously, warn people within minutes and give inspectors usable evidence.</p>
+        </div>
       </div>
     </div>
   </section>
@@ -85,11 +135,11 @@
       <div class="head reveal"><p class="kicker">Problem</p><h2>Four causes, four matching harms</h2></div>
       <p class="problem-framing">Group One’s problem framing</p>
       <div class="problem-quotes">
-        <blockquote class="problem-quote">
+        <blockquote class="problem-quote reveal">
           <span class="quote-mark" aria-hidden="true">“</span>
           <p>Residents and farmers near Hanoi’s drain outfalls <b>need to know within minutes</b> when untreated wastewater enters the water they use, because discharges happen when nobody is watching and are confirmed only days later.</p>
         </blockquote>
-        <blockquote class="problem-quote">
+        <blockquote class="problem-quote reveal d1">
           <span class="quote-mark" aria-hidden="true">“</span>
           <p class="quote-label">Ideal situation:</p>
           <p>every high-risk outfall is watched day and night, nearby residents are warned within minutes, and each alert names one outfall and a time, so inspectors can confirm it in a laboratory and search the drains upstream for the discharger.</p>
@@ -98,19 +148,19 @@
       <div id="cc">
         <div class="cause-columns" aria-hidden="true"><span>Cause</span><span>Consequence</span></div>
         <ul class="cause-pairs" role="list">
-          <li class="cause-pair">
+          <li class="cause-pair reveal">
             <div><p class="cause-label">Cause</p><h3>Testing is periodic and slow</h3><p>Lab results take days.</p></div>
             <div><p class="cause-label">Consequence</p><h3>Pollution is found too late</h3><p>Fish, crops and people are already harmed.</p></div>
           </li>
-          <li class="cause-pair">
+          <li class="cause-pair reveal">
             <div><p class="cause-label">Cause</p><h3>Treatment is missing in clusters</h3><p>The city only set a target for every operating cluster to treat wastewater in 2025 (Nguyet, 2025).</p></div>
             <div><p class="cause-label">Consequence</p><h3>Metals build up in rivers</h3><p>Zinc and chromium accumulate in sediments (Phung et al., 2024).</p></div>
           </li>
-          <li class="cause-pair">
+          <li class="cause-pair reveal">
             <div><p class="cause-label">Cause</p><h3>Water data is rarely public</h3><p>Residents cannot see when water is unsafe.</p></div>
             <div><p class="cause-label">Consequence</p><h3>People use contaminated water</h3><p>Residents near Thanh Oai reported skin irritation (Dai Doan Ket, 2024).</p></div>
           </li>
-          <li class="cause-pair">
+          <li class="cause-pair reveal">
             <div><p class="cause-label">Cause</p><h3>Homes and factories share drains</h3><p>One outfall carries many upstream sources, so a reading there shows that the drain is polluted, not who released the waste.</p></div>
             <div><p class="cause-label">Consequence</p><h3>Polluters are hard to hold to account</h3><p>Without upstream inspection and laboratory evidence, clean-up falls on the city and farmers.</p></div>
           </li>

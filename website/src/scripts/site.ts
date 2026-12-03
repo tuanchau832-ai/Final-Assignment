@@ -25,7 +25,7 @@ initDesignRedesign();
 
 /* decision matrix */
 const total = o => o.s.reduce((a, v, i) => a + v * CRIT[i].w, 0) / 5;
-$('#legend').innerHTML = CRIT.map(c => `<span><i style="background:${c.c}"></i>${esc(c.k)} ${c.w}%</span>`).join('');
+$('#legend').innerHTML = CRIT.map((c, i) => `<span><i style="background:${c.c}" data-n="${i + 1}"></i>${esc(c.k)} ${c.w}%</span>`).join('');
 $('#matrix').innerHTML = OPTS.map((o, oi) => `
   <div class="mrow ${oi === 0 ? 'win' : ''}">
     <div class="nm">${esc(o.k)}<small>${oi === 0 ? 'Selected' : 'Not selected'}</small></div>
@@ -43,17 +43,18 @@ $$('[data-cost]').forEach(el => { el.textContent = dong(COSTS[el.dataset.cost]);
 initImplementationRedesign();
 
 /* team */
+// each contribution record has its own stable anchor, e.g. #team-contribution-nguyen-gia-ngan
+const slug = n => n.normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/gi, 'd').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 $('#teamGrid').innerHTML = TEAM.map((m, i) => `
   <article class="member reveal d${i % 3}">
     <div class="ph">${m.ph
       ? `<img src="${esc(m.ph)}" alt="Portrait of ${esc(m.n)}" width="640" height="640" loading="lazy" decoding="async">`
       : `<span>${esc(initials(m.n))}</span><small>Photo to be added</small>`}</div>
-    <p class="role">${esc(m.f)}</p>
-    <h3>${esc(m.n)}</h3>
-    <p class="rr"><a href="#team-declaration">Contribution record</a></p>
+    <div class="who"><h3>${esc(m.n)}</h3><p class="role">${esc(m.f)}</p></div>
+    <p class="rr" data-nocount><a href="#team-contribution-${slug(m.n)}">View ${esc(m.n)}’s contribution</a></p>
   </article>`).join('');
 $('#declare').innerHTML = TEAM.map(m => `
-  <div><b>${esc(m.n)}</b><span>${esc(m.contribution ?? 'Contribution statement pending.')}</span>
+  <div id="team-contribution-${slug(m.n)}"><b>${esc(m.n)}</b><span>${esc(m.contribution ?? 'Contribution statement pending.')}</span>
     ${m.evidence ? `<a href="${esc(m.evidence)}" aria-label="Evidence for ${esc(m.n)}">Evidence</a>` : ''}</div>`).join('');
 
 /* ================= NAVIGATION ================= */
@@ -260,7 +261,7 @@ const countWords = () => {
   // Include tables/captions and the team text conservatively; navigation is not report content.
   $$('[data-count], #p-team').forEach(a => {
     const c = a.cloneNode(true);
-    $$('script, style, nav, .crumbs, .subnav, .stage', c).forEach(x => x.remove());
+    $$('script, style, nav, .crumbs, .subnav, .stage, [data-nocount]', c).forEach(x => x.remove());
     $$('p,h1,h2,h3,h4,td,th,caption,li,dt,dd,figcaption,div,section,br,small,b,span', c).forEach(x => x.append(' '));
     words += count(c.textContent);
   });

@@ -46,7 +46,31 @@ function initLifeCycle() {
       tab.tabIndex = selected ? 0 : -1;
       panels[position].hidden = !selected;
     });
+    current.textContent = `Stage ${index + 1} of ${tabs.length} · ${LIFE[index].k}`;
+    // keep the chosen tab inside the single scrollable row (never scrolls the page)
+    const tab = tabs[index], row = tabList!;
+    if (tab.offsetLeft < row.scrollLeft || tab.offsetLeft + tab.offsetWidth > row.scrollLeft + row.clientWidth) {
+      row.scrollLeft = tab.offsetLeft - (row.clientWidth - tab.offsetWidth) / 2;
+    }
   }
+
+  // edge cues appear only while there are more stages in that direction
+  const scroller = document.createElement('div');
+  scroller.className = 'life-scroller';
+  tabList.replaceWith(scroller);
+  scroller.append(tabList);
+  const current = document.createElement('p');
+  current.className = 'life-current';
+  current.setAttribute('aria-live', 'polite');
+  current.dataset.nocount = '';
+  details.before(current);
+  const cues = () => {
+    const max = tabList.scrollWidth - tabList.clientWidth;
+    scroller.classList.toggle('more-left', tabList.scrollLeft > 4);
+    scroller.classList.toggle('more-right', tabList.scrollLeft < max - 4);
+  };
+  tabList.addEventListener('scroll', cues, { passive: true });
+  new ResizeObserver(cues).observe(tabList);
 
   tabList.addEventListener('keydown', (event) => {
     if (!(event.target instanceof HTMLButtonElement)) return;
@@ -67,9 +91,10 @@ function initLifeCycle() {
     tabs[next].focus();
   });
 
-  selectStage(0);
   tabList.replaceChildren(...tabs);
   details.replaceChildren(...panels);
+  selectStage(0);
+  cues();
 }
 
 function initRiskTyping() {

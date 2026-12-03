@@ -28,7 +28,7 @@ function renderCriteria(layout: HTMLElement) {
   if (!chart || !key || !leaders) return;
 
   let startAngle = -Math.PI / 2;
-  const segments = CRIT.map(criterion => {
+  const segments = CRIT.map((criterion, index) => {
     const sweep = 2 * Math.PI * criterion.w / 100;
     const endAngle = startAngle + sweep;
     const midAngle = (startAngle + endAngle) / 2;
@@ -42,7 +42,12 @@ function renderCriteria(layout: HTMLElement) {
       'text-anchor': 'middle',
       'dominant-baseline': 'central',
     });
-    label.textContent = `${criterion.w}%`;
+    const x = chartCenter + Math.cos(midAngle) * chartRadius * .7;
+    const num = svgNode('tspan', { x, dy: '-.55em', class: 'sector-num', 'data-nocount': '' });
+    num.textContent = String(index + 1);
+    const weight = svgNode('tspan', { x, dy: '1.35em', class: 'sector-weight' });
+    weight.textContent = `${criterion.w}%`;
+    label.append(num, weight);
     chart.append(sector, label);
     startAngle = endAngle;
 
@@ -51,7 +56,8 @@ function renderCriteria(layout: HTMLElement) {
     const marker = document.createElement('span');
     marker.className = 'criterion-marker';
     marker.style.backgroundColor = criterion.c;
-    marker.setAttribute('aria-hidden', 'true');
+    marker.setAttribute('aria-hidden', 'true'); // the ordered list already announces the number
+    marker.dataset.n = String(index + 1);
     heading.append(marker, textNode('span', criterion.k), textNode('span', `${criterion.w}%`, 'criterion-weight'));
     const why = document.createElement('p');
     why.append(textNode('b', 'Why:'), ` ${criterion.why}`);
