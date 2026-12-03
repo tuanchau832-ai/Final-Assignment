@@ -1,0 +1,42 @@
+[
+  {
+    "width": 320,
+    "budget": "pass",
+    "ledger": "pass",
+    "tableScroll": "pass",
+    "pageFit": "pass",
+    "references": "pass",
+    "wordDownload": "pass",
+    "errors": []
+  },
+  {
+    "width": 390,
+    "budget": "pass",
+    "ledger": "pass",
+    "tableScroll": "pass",
+    "pageFit": "pass",
+    "references": "pass",
+    "wordDownload": "pass",
+    "errors": []
+  },
+  {
+    "width": 768,
+    "budget": "pass",
+    "ledger": "pass",
+    "tableScroll": "pass",
+    "pageFit": "pass",
+    "references": "pass",
+    "wordDownload": "pass",
+    "errors": []
+  },
+  {
+    "width": 1440,
+    "budget": "pass",
+    "ledger": "pass",
+    "tableScroll": "pass",
+    "pageFit": "pass",
+    "references": "pass",
+    "wordDownload": "pass",
+    "errors": []
+  }
+]

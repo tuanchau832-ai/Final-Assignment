@@ -1,0 +1,16 @@
+WEBSITE_OVERVIEW.md                                |  12 ++++++-----
+ docs/website/summary.md                            |  10 +++++----
+ .../ba-nguyen-cost-submission-2026-11-30.docx      | Bin 0 -> 47225 bytes
+ ...a-nguyen-three-river-correction-2026-11-30.html |   1 +
+ ...erwatch-group-compilation-draft-2026-11-30.docx | Bin 0 -> 61895 bytes
+ website/public/embed/simulator/Simulation.html     |  10 ++++-----
+ website/public/embed/station/script.js             |  14 ++++++------
+ website/src/content/pages/appendices.html          |   2 +-
+ website/src/content/pages/home.html                |  12 +++++------
+ website/src/content/pages/implementation.html      |   8 +++----
+ website/src/content/pages/solution.html            |  24 ++++++++++-----------
+ website/src/content/planning-budget.ts             |   4 ++--
+ website/src/scenes/mapScene.ts                     |  12 +++++------
+ website/src/scenes/riverScene.ts                   |   2 +-
+ website/src/scripts/site.ts                        |   2 +-
+ 15 files changed, 59 insertions(+), 54 deletions(-)

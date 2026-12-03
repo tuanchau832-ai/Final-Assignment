@@ -1,0 +1,38 @@
+{
+  "revisedDate": "2026-11-30",
+  "authority": "User correction: exactly three demo station entries, one per river; registry determines simulated provenance.",
+  "stations": [
+    {
+      "code": "HWW-TLH-001",
+      "river": "Tô Lịch",
+      "dataMode": "replay_loop",
+      "location": {
+        "lat": 21.015,
+        "lng": 105.811,
+        "precision": "illustrative"
+      }
+    },
+    {
+      "code": "HWW-KNG-001",
+      "river": "Kim Ngưu",
+      "dataMode": "live_wokwi",
+      "location": {
+        "lat": 20.995,
+        "lng": 105.861,
+        "precision": "illustrative"
+      }
+    },
+    {
+      "code": "HWW-NHU-001",
+      "river": "Nhuệ",
+      "dataMode": "planned",
+      "location": {
+        "lat": 20.976,
+        "lng": 105.773,
+        "precision": "illustrative"
+      }
+    }
+  ],
+  "deploymentStatus": "Demo configuration, not three installed physical monitoring stations. Nhuệ is planned and has no measurements.",
+  "costingInterpretation": "A separate hypothetical 36-month hardware deployment on these same three rivers. Starts 0/6/6, staffing, travel and quantities are analyst assumptions, not current demo operation or actual expenditure."
+}
