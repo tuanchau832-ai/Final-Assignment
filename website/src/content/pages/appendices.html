@@ -115,27 +115,46 @@
           <p><strong>Output (summary):</strong> a colour scheme taken from the logo, larger labelled station pins and a three-page layout, which became P2 version 2.</p>
           <p><strong>Prompt (translated):</strong> “Check the rubric, the task brief and the website requirements: does the website meet every criterion?”</p>
           <p><strong>Output (summary):</strong> a gap list (prototype results, stakeholder evidence, appendices, figure numbering), which led to the P1 test, Table 1 and the captions.</p>
-          <h3>Nguyễn Tấn Đạt</h3>
-          <p>Contributed to the ESP32 simulator, its connection to the 3D station and the final website feedback fixes. <a href="https://github.com/tuanchau832-ai/Final-Assignment/commit/11c97e738c58ca7822325ea60cf90de9da3536ec">Website and simulator update</a></p>
-          <p>Đạt reported using Claude Code (Anthropic) in VS Code between 28 November and 2 December 2026. He listed Claude Sonnet 5.5 and Claude Opus 5.5. He used Claude Code for report website navigation, pre-deployment checks, figure and citation links, the embedded simulator’s alert logic and a rubric review. The team supplied the topic, criteria, weights, options, prices and sources. Đạt reviewed the output on the running site and requested changes.</p>
+          <h3 id="appendices-ai-dat">Nguyễn Tấn Đạt</h3>
+          <p>Responsible for building the report website and writing the report about it. Also contributed to the ESP32 simulator and its connection to the 3D station. <a href="https://github.com/tuanchau832-ai/Final-Assignment/commit/11c97e738c58ca7822325ea60cf90de9da3536ec">Website and simulator update</a></p>
+          <h4>Statement of use</h4>
+          <p><b>Tool:</b> Claude Code (Anthropic) in VS Code, models Claude Sonnet 5.5 and Claude Opus 5.5, 28 November to 3 December 2026.</p>
+          <p><b>Used for:</b> report website interface and page design, section naming, bug checks before deployment, figure and citation links, the demo’s alert logic, accessibility changes, a rubric review, and drafting this statement and the contribution record.</p>
+          <p><b>Not used for:</b> choosing the topic, criteria, weights, options or prices, or inventing sources or test results. The team supplied these.</p>
+          <h4>Main prompts and outputs</h4>
+          <p>Prompts are English summaries, translated from Vietnamese where needed and edited for clarity. Outputs are summarised.</p>
           <ol>
-            <li><strong>28 November — Website interface and navigation.</strong> <i>Prompt summary.</i> Improve the website interface and the way users interact with it. <i>Output summary.</i> Claude Code added a sticky section bar, a current-page marker, theme switching, reference search and figure zoom. Đạt asked for the previous/next buttons and floating demo bar to be removed.</li>
-            <li><strong>28 November — Section names.</strong> <i>Prompt summary.</i> Check that Implementation section 6 is Journey map and section 7 is Recommendations, then check the other section names. <i>Output summary.</i> Claude Code corrected the section bar labels and checked them against the page headings.</li>
-            <li><strong>29 November — Pre-deployment bug review.</strong> <i>Prompt summary.</i> Check the website for bugs before a Vercel deployment. <i>Output summary.</i> Claude Code found a false repeat alert when Single spike was pressed during an active alert and reported a fix. It also flagged tracked local configuration files.</li>
-            <li><strong>2 December — Tutor feedback and rubric.</strong> <i>Prompt summary.</i> Review the report website against the assessment rubric and tutor feedback, revise it and explain the changes. <i>Output summary.</i> Claude Code revised the mixed-flow explanation, linked figure and citation references, and updated the demo. Three threshold breaches in a row confirm an alert, and three consecutive within-limit readings clear it.</li>
+            <li><strong>28 November: interface and navigation.</strong> <i>Prompt.</i> Improve the website interface and the way users interact with it. <i>Output.</i> Claude Code added a section bar, a current-page marker, theme switching, reference search, figure zoom, previous and next buttons and a floating demo bar. <i>Decision.</i> Đạt rejected the last two, which were removed.</li>
+            <li><strong>28 November: section names.</strong> <i>Prompt.</i> Check that Implementation section 6 is the Journey map and section 7 is Recommendations, then check other section names. <i>Output.</i> Section bar labels were corrected to match the page headings.</li>
+            <li><strong>29 November: review before deployment.</strong> <i>Prompt.</i> Check the website for bugs before a Vercel deployment. <i>Output.</i> Claude Code fixed a false repeat alert from the Single spike button and warned that local configuration files were tracked in the repository.</li>
+            <li><strong>2 December: tutor feedback and rubric.</strong> <i>Prompt.</i> Revise the website against the tutor’s feedback and the assessment rubric, and explain the changes. <i>Output.</i> The claim that a station could identify a polluter was rewritten, figure and citation references became links, and the demo now confirms an alert after three bad readings and clears it after three clean ones. <i>Decision.</i> Đạt chose the replacement app mock-up.</li>
+            <li><strong>2 December: design change.</strong> <i>Prompt.</i> The team has dropped the probe wiper; remove every mention of it. <i>Output.</i> The wiper was removed from the page text and the 3D model.</li>
+            <li><strong>3 December: accessibility and evidence follow-up.</strong> <i>Prompt.</i> Read the website’s guide, task and design files and make the changes they describe. <i>Output.</i> Mobile section navigation, larger simulator fields, clearer station and carousel labels, evidence shortcuts, contribution anchors and citation entries were added. Automated browser checks passed at four screen settings.</li>
+            <li><strong>3 December: Home page design.</strong> <i>Prompt.</i> Redesign the content below the banner; remove the underline from the How Might We statement, use fewer boxes, make the Stakeholders section more distinctive and bring the summary highlights into one colour tone. <i>Output.</i> An open layout, a river diagram for Table 1 and quieter highlights in the summary. <i>Decision.</i> Đạt asked for each of these revisions after reviewing the previous version.</li>
           </ol>
-          <p>Đạt also reported selecting the replacement app mock-up and directing removal of references to the discarded probe wiper. Claude Code built the report site and ran browser checks. The 40 P1 runs are documented in the team’s test log. The three images below are cropped examples of website output from Đạt’s declaration. The prompts are English summaries. <a href="#appendices-testing">P1 test record</a></p>
+          <h4>How the output was reviewed</h4>
+          <p>Đạt reviewed the running site and asked for the revisions recorded above. Claude Code built the pages and ran automated browser checks. The 40-run P1 test of 2 December is recorded in <a href="#appendices-testing">Appendix D</a>; it was not repeated after the 3 December changes, when the 13 software simulator scenarios passed.</p>
+          <h4>Output images</h4>
+          <p>Screenshots of website output, captured by Claude Code during testing.</p>
           <figure>
             <div class="figframe"><img src="/img/ai-evidence/dat-navigation.jpg" alt="The Design page with a sticky section bar and the Selection tab highlighted." loading="lazy"></div>
-            <figcaption class="cap">Đạt’s first output image (28 November) shows the sticky section bar and the current-page marker.</figcaption>
+            <figcaption class="cap">28 November: section bar and current-page marker.</figcaption>
           </figure>
           <figure>
             <div class="figframe"><img src="/img/ai-evidence/dat-alert-held.jpg" alt="The report simulator with a red alert and a log showing readings above the thresholds." loading="lazy"></div>
-            <figcaption class="cap">Đạt’s fifth output image (2 December) shows the confirmed alert held while readings remained outside the limits.</figcaption>
+            <figcaption class="cap">2 December: confirmed alert held while readings remained outside the limits.</figcaption>
           </figure>
           <figure>
             <div class="figframe"><img src="/img/ai-evidence/dat-alert-cleared.jpg" alt="The report simulator with an all-clear notice and a log showing the third clean reading." loading="lazy"></div>
-            <figcaption class="cap">Đạt’s sixth output image (2 December) shows the simulator clearing the alert after three consecutive within-limit readings.</figcaption>
+            <figcaption class="cap">2 December: all clear after three consecutive within-limit readings.</figcaption>
+          </figure>
+          <figure>
+            <div class="figframe"><img src="/img/ai-evidence/dat-home-summary.jpg" width="1280" height="1458" alt="The redesigned Home summary: the How Might We question in large type above a flowing river line, the executive summary and a ruled fact list." loading="lazy"></div>
+            <figcaption class="cap">3 December: redesigned Home summary.</figcaption>
+          </figure>
+          <figure>
+            <div class="figframe"><img src="/img/ai-evidence/dat-home-stakeholders.jpg" width="1152" height="1203" alt="The stakeholders drawn along a vertical river, each with an icon, what they face and what they need." loading="lazy"></div>
+            <figcaption class="cap">3 December: stakeholders table drawn as a river.</figcaption>
           </figure>
           <h3>Huỳnh Lâm Nguyên (Akai)</h3>
           <p>Akai supplied this summary of his project work and described how he organised AI-assisted development.</p>
