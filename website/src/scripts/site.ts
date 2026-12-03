@@ -94,6 +94,9 @@ const route = () => {
   const live = h === 'solution-live', wasLive = document.body.classList.contains('livedemo');
   document.body.classList.toggle('livedemo', live);
   $('#p-solution').classList.toggle('livedemo', live);
+  // the full-screen demo waits for the user: hold the station on entry, run it again on exit
+  if (live && !wasLive) holdLiveDemo();
+  else if (!live && wasLive) { liveHold = false; toSim({ cmd: 'resume' }); }
   if (changed) {
     $$('.page').forEach(p => p.classList.toggle('on', p.dataset.page === page));
     current = page;
@@ -155,6 +158,9 @@ const stationTour = initStationTour(stF);
 function loadFrames() { $$('iframe[data-src]').forEach(f => { if (!f.src || f.src === 'about:blank' || !f.getAttribute('src')) f.src = f.dataset.src; }); }
 const toSim = m => simF && simF.contentWindow && simF.contentWindow.postMessage({ type: 'sim-cmd', ...m }, '*');
 const toStation = m => stF && stF.contentWindow && stF.contentWindow.postMessage(m, '*');
+// true until the simulator confirms it has stopped and is waiting for Clean or Polluted water
+let liveHold = false;
+function holdLiveDemo() { liveHold = true; toSim({ cmd: 'hold' }); }
 const p2 = n => String(n).padStart(2, '0');
 const clockOf = sec => { const t = 2 * 3600 + 14 * 60 + Math.floor(sec); return [Math.floor(t / 3600) % 24, Math.floor(t / 60) % 60, t % 60].map(p2); };
 let S = null, prev = null;
@@ -168,6 +174,11 @@ const PHASE = { normal: 'Normal', checking: 'Checking', alert: 'Alert confirmed'
 const hm = sec => clockOf(sec).slice(0, 2).join(':');
 const onState = s => {
   S = s; const v = s.values;
+  // full-screen demo: keep asking the station to hold until it reports it has stopped
+  const inLive = document.body.classList.contains('livedemo');
+  if (inLive && liveHold) { if (s.running) toSim({ cmd: 'hold' }); else liveHold = false; }
+  $('#phoneIdle').hidden = !(inLive && s.running === false);
+  $$('[data-sim="clean"],[data-sim="polluted"]').forEach(b => b.setAttribute('aria-pressed', String(!!s.running && s.mode === b.dataset.sim)));
   const phase = PHASE[s.phase] ? s.phase : s.alert ? 'alert' : s.cnt > 0 ? 'checking' : 'normal';
   const streak = s.streak ?? s.cnt, ok = s.okRun || 0, held = phase === 'alert' || phase === 'clearing';
   $$('.thr .rule-metric[data-k]').forEach(metric => {
@@ -236,6 +247,18 @@ $('#btnStop').addEventListener('click', () => { toSim({ cmd: 'stop' }); say('Dis
 $('#btnSpike').addEventListener('click', () => { toSim({ cmd: 'spike' }); say('Debris hits the probe: one odd reading'); });
 $('#btnReset').addEventListener('click', () => toSim({ cmd: 'reset' }));
 $$('[data-proxy]').forEach(b => b.addEventListener('click', () => $('#' + b.dataset.proxy).click()));
+// full-screen demo buttons: Clean water / Polluted water start the station; Reset returns to the waiting state
+const SIM_SAY = {
+  clean: 'Clean water: every reading is random but within the limits.',
+  polluted: 'Polluted water: every reading is random but outside the limits. Watch for 3 in a row.',
+};
+$$('[data-sim]').forEach(b => b.addEventListener('click', () => {
+  const cmd = b.dataset.sim;
+  if (cmd === 'hold') { holdLiveDemo(); return; }
+  liveHold = false;
+  toSim({ cmd });
+  say(SIM_SAY[cmd], cmd === 'polluted' ? 'bad' : 'ok');
+}));
 if (log) { log.textContent = 'Waiting for the simulated station… (open the Solution page)'; }
 
 /* ================= RIVER SCENES ================= */

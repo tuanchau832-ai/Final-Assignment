@@ -18,7 +18,7 @@ These refinements build on the original report redesign. Keep the report's claim
 
 ### Implementation
 
-- Below 720 px, lead Cost analysis with 54,727,247 VND at 32 px / 1.1, “One station · four months · includes the fixed reserve”, and an “Open Appendix E ledger” link before supporting prose and component costs. Keep the desktop row, Table 4, and its calculation columns. Put a visible horizontal-scroll hint before the table at narrow widths.
+- Below 720 px, lead Cost analysis with 64,727,247 VND at 32 px / 1.1, “One station · four months · includes the fixed reserve”, and an “Open Appendix E ledger” link before supporting prose and component costs. Keep the desktop row, Table 4, and its calculation columns. Put a visible horizontal-scroll hint before the table at narrow widths.
 - Keep the single-row life-cycle selector and active underline. On narrow screens, show edge cues only while more options are available in that direction. Above the detail rows, print “Stage n of 6 · Name”. Preserve keyboard navigation with arrows, Home and End.
 
 ### Team, References, and Appendices

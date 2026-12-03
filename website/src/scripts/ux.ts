@@ -357,20 +357,28 @@ function initCitationLinks() {
     const keys = [fold(name), fold(name.split(/\s+(?:et al\.?|&|and)\b/)[0].replace(/[,\s]+$/, ''))];
     return refs.find(r => r.year === year && keys.includes(r.key));
   };
-  const cite = (label: string, r: Ref) => {
-    const a = el('a', 'cite-link');
-    a.textContent = label;
-    a.href = '#' + r.id;
+  // A citation opens the original publication in a new tab (its full reference shows on hover);
+  // a source without a URL jumps to its entry in the reference list instead.
+  const point = (a: HTMLAnchorElement, r: Ref) => {
+    a.classList.add('cite-link');
     a.title = r.text;
+    if (r.url) {
+      a.href = r.url;
+      a.target = '_blank';
+      a.rel = 'noopener noreferrer';
+    } else a.href = '#' + r.id;
+  };
+  const cite = (label: string, r: Ref) => {
+    const a = el('a');
+    a.textContent = label;
+    point(a, r);
     return a;
   };
-  // citations written as links to the reference list point at their own entry
+  // citations written as links to the reference list point at the source as well
   $$<HTMLAnchorElement>('.page a[href="#references"]').forEach(a => {
     const m = new RegExp(String.raw`^(.+?),\s*(${YEAR})$`).exec(a.textContent?.trim() || '');
     const r = m && lookup(m[1], m[2]);
-    if (!r) return;
-    a.classList.add('cite-link'); a.title = r.text;
-    a.href = '#' + r.id;
+    if (r) point(a, r);
   });
   const paren = new RegExp(String.raw`\(([^()]*?${YEAR}[^()]*)\)`, 'g');
   const narrative = new RegExp(String.raw`((?:[\p{Lu}][\p{L}\p{M}.’'&-]*|et al\.)(?: (?:[\p{Lu}][\p{L}\p{M}.’'&-]*|et al\.|of|and|&))*) \((${YEAR})\)`, 'gu');

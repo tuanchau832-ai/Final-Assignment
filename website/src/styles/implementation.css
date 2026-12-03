@@ -177,6 +177,7 @@
 .budget-tag.capex { color: var(--blue-ink); }
 .budget-tag.opex { color: var(--teal-ink); }
 .budget-tag.reserve { color: var(--amber-ink); }
+.budget-tag.other { color: var(--coral-ink); }
 
 .cost-followup { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 .cost-followup h3 { margin-bottom: 12px; }
