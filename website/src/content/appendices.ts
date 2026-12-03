@@ -150,7 +150,7 @@ export default {
       title: "Appendix E — cost ledger and assumptions",
       paragraphs: [
         {
-          text: "The proposed hardware pilot is one Tô Lịch station for four months; the three-river software demo is separate. The ledger retains starter pH buffers and KCl in setup; the additional supplies allowance excludes these. Two visits are budgeted in months 2 and 4; manufacturer guidance for more frequent care remains a limitation. Prices are listings or planning amounts, not supplier quotations.",
+          text: "The proposed hardware pilot is one Tô Lịch station for four months; the three-river software demo is separate. The ledger retains starter pH buffers and KCl in setup; the additional supplies allowance excludes these. Two visits are budgeted in months 2 and 4; manufacturer guidance for more frequent care remains a limitation. A 5,000,000 VND enclosure allowance includes five nominal glass sheets and provisional fittings; advertising is a separate 5,000,000 VND one-off allowance. The main station structure is assumed to last up to seven years if undamaged; sensors and batteries may need earlier replacement. Prices are listings or planning amounts, not supplier quotations.",
           citations: references.filter((r) =>
             [
               "fdi-labour-benchmark",
@@ -161,6 +161,7 @@ export default {
               "render-storage-benchmark",
               "lalamove-freight-benchmark",
               "recycling-scope-benchmark",
+              "glass-hanoi",
             ].includes(r.id),
           ),
         },
@@ -185,10 +186,6 @@ export default {
         {
           title: "Four-month budget and assumptions",
           url: "/documents/four-month-pilot-2026-12-01.html",
-        },
-        {
-          title: "Cost section and appendices (Word)",
-          url: "/documents/ba-nguyen-cost-submission-2026-12-01.docx",
         },
       ],
     },

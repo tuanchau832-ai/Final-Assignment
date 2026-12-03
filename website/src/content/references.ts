@@ -1,6 +1,7 @@
 import type { Reference, ReportSection } from './types';
 
 export const references: readonly Reference[] = [
+  { id: "glass-hanoi", author: "Tho Thi Cong Dien Nuoc Ha Noi", year: "n.d.", title: "Kinh cuong luc", retrievedDate: "December 3, 2026", url: "https://thicongdiennuochanoi.com/kinh-cuong-luc.html" },
   {"id":"fdi-labour-benchmark","author":"FDI Care","year":"n.d.","title":"Đơn giá thi công điện nhà xưởng","retrievedDate":"November 28, 2026","url":"https://fdicare.vn/san-pham/don-gia-thi-cong-dien-nha-xuong-fdi-care.html"},
   {"id":"tiasang-labour-benchmark","author":"Viễn Thông Tia Sáng","year":"n.d.","title":"Báo giá thi công điện nhẹ 2025","retrievedDate":"November 28, 2026","url":"https://vienthongtiasang.vn/bao-gia-thi-cong-dien-nhe-2025/"},
   {"id":"render-storage-benchmark","author":"Render","year":"n.d.-a","title":"How much does cloud application hosting cost for small businesses","retrievedDate":"November 28, 2026","url":"https://render.com/articles/how-much-does-cloud-application-hosting-cost-for-small-businesses"},

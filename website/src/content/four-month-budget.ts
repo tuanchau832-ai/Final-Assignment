@@ -205,6 +205,17 @@ export const pilotBudget = {
       "evidence": "analyst_planning_allowance_not_quote",
       "basis": "Allocated provisional reserve for uncertain taxes/freight; not a legal tax rate.",
       "sources": []
+    },
+    {
+      "item": "Protective tempered-glass enclosure",
+      "quantity": 1,
+      "unit": 5000000,
+      "amount": 5000000,
+      "evidence": "analyst_planning_allowance_not_quote",
+      "basis": "Five nominal 1 x 1.5 m sheets (7.5 m2) at 550,000 VND/m2 = 4,125,000 VND; 875,000 VND provisional frame and fittings allowance. One sheet may be cut for the roof. VAT, delivery and fit subject to quotation; impact resistance and safe outdoor installation unverified.",
+      "sources": [
+        "glass-hanoi"
+      ]
     }
   ],
   "visits": [
@@ -273,15 +284,17 @@ export const pilotBudget = {
       "amount": 700000
     }
   ],
+  "advertising": 5000000,
   "contingency": 10000000,
-  "setupTotal": 37023247,
+  "setupTotal": 42023247,
   "visitsTotal": 3000000,
   "servicesTotal": 4004000,
   "suppliesTotal": 700000,
-  "subtotal": 44727247,
-  "total": 54727247,
-  "contingencyPercentageOfSubtotal": 22.35773643747848,
+  "subtotal": 54727247,
+  "total": 64727247,
+  "contingencyPercentageOfSubtotal": 18.272433839034512,
   "notes": [
+    "Main station structure: up to 7 years is a conditional planning assumption if undamaged; sensors and batteries may need earlier replacement; no lifetime guarantee.",
     "The 150,000 VND activation allowance for three SIMs in the previous model is reduced to 50,000 VND for one SIM.",
     "Five cycles cover a possible 121–150-day calendar period; actual billing depends on dates.",
     "The four-month consumables allowance excludes the 1,048,000 VND starter buffers and KCl in setup.",
@@ -293,9 +306,15 @@ export const pilotBudget = {
 export const pilotSummaryRows = [
   [
     "One-off setup",
-    "37,023,247",
+    "42,023,247",
     "Equipment, installation and starter stock",
     "CAPEX"
+  ],
+  [
+    "Advertising (one-off)",
+    "5,000,000",
+    "Project communication allowance",
+    "Other"
   ],
   [
     "Two service visits",
@@ -323,7 +342,7 @@ export const pilotSummaryRows = [
   ],
   [
     "Total",
-    "54,727,247",
+    "64,727,247",
     "One Tô Lịch station, four months",
     "Total"
   ]
@@ -480,6 +499,22 @@ export const pilotDetailRows = [
     "1696595",
     "Planning amount",
     "Allocated provisional reserve for uncertain taxes/freight; not a legal tax rate."
+  ],
+  [
+    "Protective tempered-glass enclosure",
+    "1",
+    "5000000",
+    "5000000",
+    "Planning amount",
+    "Five nominal 1 x 1.5 m sheets (7.5 m2) at 550,000 VND/m2 = 4,125,000 VND; 875,000 VND provisional frame and fittings allowance. One sheet may be cut for the roof. VAT, delivery and fit subject to quotation; impact resistance and safe outdoor installation unverified."
+  ],
+  [
+    "Advertising",
+    "1",
+    "5000000",
+    "5000000",
+    "Planning amount",
+    "One-off project communication; scope and supplier not confirmed"
   ],
   [
     "Two visits: two technicians at 600,000 VND/person-day",
