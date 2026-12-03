@@ -1,0 +1,94 @@
+
+<!-- ================= IMPLEMENTATION ================= -->
+<article class="page" id="p-implementation" data-page="implementation" data-count>
+  <header class="phead"><canvas class="stream" aria-hidden="true"></canvas><div class="wrap">
+    <p class="crumbs"><a href="#home">Home</a> / Implementation</p>
+    <h1>Implementation</h1>
+    <p class="lede">A four-month pilot of one station, followed by a decision on what comes next.</p>
+    <nav class="subnav" aria-label="On this page"><a href="#implementation-plan">1 · Rollout plan</a><a href="#implementation-owners">2 · Operation</a><a href="#implementation-cost">3 · Cost analysis</a><a href="#implementation-risks">4 · Risks and community reaction</a><a href="#implementation-lifecycle">5 · Life cycle</a><a href="#implementation-journey">6 · Journey map</a><a href="#implementation-recommendations">7 · Recommendations</a></nav>
+  </div></header>
+
+  <section class="band" id="implementation-plan">
+    <div class="wrap">
+      <div class="head reveal"><p class="kicker">1 · Rollout plan</p><h2>One Tô Lịch hardware pilot</h2><p>The software demo has three station entries: Tô Lịch replay, Kim Ngưu Wokwi and Nhuệ planned without measurements. The proposed physical pilot is one Tô Lịch station for four months; exact site and start date are unconfirmed.</p></div>
+      <div class="road"><div class="phase reveal"><span class="when">Before launch</span><h3>Survey and prepare</h3><ul><li>Select one Tô Lịch site; agree access.</li><li>Plan ₫37.0 million for setup; train two technicians.</li></ul></div><div class="phase reveal"><span class="when">Weeks 1–2</span><h3>Baseline and test</h3><ul><li>Check reference readings, power and 4G recovery.</li></ul></div><div class="phase reveal"><span class="when">Months 1–4</span><h3>Operate</h3><ul><li>Two visits in months 2 and 4; record alerts, false alarms and downtime.</li></ul></div><div class="phase reveal"><span class="when">Month 4</span><h3>Decide</h3><ul><li>Evaluate accuracy, connectivity, power and whether to keep, move or expand.</li></ul></div></div></div></section>
+
+  <section class="band" id="implementation-owners" style="background:var(--surface-2)">
+    <div class="wrap">
+      <div class="head reveal"><p class="kicker">2 · Operation</p><h2>Who runs it and keeps it working</h2><p class="lede">Proposed roles; each needs a written agreement.</p></div>
+      <div class="owners four">
+        <div class="card lift reveal"><b>Department of Agriculture and Environment</b><p>Owns the stations and data, receives alerts, sends inspectors.</p></div>
+        <div class="card lift reveal d1"><b>System operator</b><p>Runs the platform and repairs stations; a backup operator is needed before expanding.</p></div>
+        <div class="card lift reveal d2"><b>Accredited laboratory</b><p>Tests the sample that supports any fine.</p></div>
+        <div class="card lift reveal d3"><b>Wards and residents</b><p>Share alerts, report pollution with photos, watch the sites.</p></div>
+      </div>
+      <div class="sched reveal">
+        <h3>Maintenance and repair</h3>
+        <div class="facts3">
+          <div><span class="num">2</span><p>service visits in months 2 and 4, including a test alert.</p></div>
+          <div><span class="num">2 weeks</span><p>baseline at the start of the pilot.</p></div>
+          <div><span class="num">48 h</span><p>repair target, to be agreed with the operator.</p></div>
+        </div>
+        <p class="cap">Two visits in months 2 and 4 cover cleaning and calibration. Manufacturer recommendations may require more frequent pH calibration and oxygen-probe cleaning; the reserve can support an extra visit, but adequacy must be verified (<a href="#references">DFRobot, n.d.-c, n.d.-d, 2026</a>).</p>
+      </div>
+    </div>
+  </section>
+
+<section class="band" id="implementation-cost"><div class="wrap"><div class="head reveal"><p class="kicker">3 · Cost analysis</p><h2>One-station pilot budget</h2></div><p>The software demo has three station entries: Tô Lịch replay, Kim Ngưu Wokwi and Nhuệ planned without measurements. The proposed physical pilot is one Tô Lịch station for four months; exact site and start date are unconfirmed.</p><p>Core equipment: ₫13,933,146. Setup includes a shared spare pH kit and starter calibration fluids. Prices use the historical 25,940 VND/USD assumption (<a href="#references">DFRobot, n.d.-a, n.d.-c</a>; <a href="#references">Hshop, n.d.-c</a>; <a href="#references">LILYGO, n.d.</a>; <a href="#references">NDH, n.d.</a>).</p><div class="costsum"><div><small>Core equipment</small><b data-cost="first">₫13,933,146</b></div><div><small>One spare pH kit</small><b data-cost="spare">₫1,683,506</b><p>Already included in setup.</p></div></div><h3>Four-month pilot budget</h3><p>Four months cost about ₫54.7 million (Table 4); setup is about 68% and operation is about ₫1.93 million/month before the fixed reserve. Listed prices and planning amounts use market references (<a href="#references">FDI Care, n.d.</a>; <a href="#references">Viễn Thông Tia Sáng, n.d.</a>; <a href="#references">Render, n.d.-b</a>; <a href="#references">Viettel, n.d.</a>).</p><p><b>Table 4.</b> Pilot budget for one station over four months (VND); planning amounts, not supplier quotations.</p><div id="planning-summary" tabindex="0" role="region" aria-label="Cost table, scroll horizontally" style="overflow-x:auto;max-width:100%"><table style="width:100%;min-width:700px"><thead><tr><th scope="col">Item</th><th scope="col">VND</th><th scope="col">How calculated</th><th scope="col">Type</th></tr></thead><tbody><tr><td>One-off setup</td><td>37,023,247</td><td>Equipment, integration, installation, starter stock</td><td>CAPEX</td></tr><tr><td>Two service visits</td><td>3,000,000</td><td>Months 2 and 4, staff and transport</td><td>OPEX</td></tr><tr><td>Cloud, SIM, software and messages</td><td>4,004,000</td><td>Four months; five SIM cycles</td><td>OPEX</td></tr><tr><td>Additional supplies</td><td>700,000</td><td>Excludes starter stock</td><td>OPEX</td></tr><tr><td>Fixed contingency</td><td>10,000,000</td><td>Lab tests, repairs and other needs</td><td>Reserve</td></tr><tr><td>Total</td><td>54,727,247</td><td>One station, four months</td><td>Total</td></tr></tbody></table></div><h3>Who pays?</h3><p>A city or institutional pilot fund is proposed for setup and operation; households pay nothing. No funding commitment is claimed. At month four the project can decide whether to keep funding the station. A grant or loan may be investigated (<a href="#references">Prime Minister of Vietnam, 2014</a>; <a href="#references">Văn Anh, 2026</a>).</p><h3>After the pilot</h3><p>The station may remain or be reused. Continued operation and replacement of worn parts require a revised budget. Arrange suitable collection of batteries and electronics at end of life. Four months may not capture both wet and dry seasons.</p><p><a href="#appendices-cost">Appendix E: detailed budget</a> · <a href="/documents/ba-nguyen-cost-submission-2026-12-01.docx" download>Cost section and appendix (Word)</a></p></div></section>
+
+  <section class="band" id="implementation-risks" style="background:var(--surface-2)">
+    <div class="wrap">
+      <div class="head reveal"><p class="kicker">4 · Risks and community reaction</p><h2>What could go wrong, and the response</h2><p class="lede">Social: trust in alerts and fair enforcement. Cultural: Vietnamese text and familiar ward loudspeakers. Environmental: the life cycle in Figure 10. Budget: Table 4.</p></div>
+      <div class="risks">
+        <div class="card risk reveal"><div class="lv"><span class="m">Possible</span><span class="h">High impact</span></div><b>Readings near the limit are wrong</b><p>Listed error: about ±50 NTU turbidity, ±0.6 mg/L oxygen (DFRobot, n.d.-b, n.d.-c). Test against reference instruments first.</p></div>
+        <div class="card risk reveal d1"><div class="lv"><span class="h">Likely</span><span class="m">Medium impact</span></div><b>Probe fouling and drift</b><p>Wiper, scheduled cleaning and an extra visit on drift.</p></div>
+        <div class="card risk reveal d2"><div class="lv"><span class="m">Possible</span><span class="h">High impact</span></div><b>Alert fatigue</b><p>Tune the three-reading rule to each site’s baseline.</p></div>
+        <div class="card risk reveal"><div class="lv"><span class="m">Possible</span><span class="m">Medium impact</span></div><b>Theft or flooding</b><p>Locked cage above the flood line; ward staff watch the site.</p></div>
+        <div class="card risk reveal d1"><div class="lv"><span class="m">Possible</span><span class="h">High impact</span></div><b>Factory pushback</b><p>Lab confirmation before any fine; clusters can use alerts to fix their treatment.</p></div>
+        <div class="card risk reveal d2"><div class="lv"><span class="m">Possible</span><span class="m">Medium impact</span></div><b>Digital divide</b><p>SMS and loudspeaker alerts; large Vietnamese text.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="implementation-lifecycle">
+    <div class="wrap cycle">
+      <div class="reveal">
+        <div class="wheel"><svg id="wheel" viewBox="-230 -230 460 460" role="img" aria-label="Life cycle of a station in six stages"></svg></div>
+      </div>
+      <div>
+        <div class="head reveal" style="margin-bottom:18px"><p class="kicker">5 · Life cycle</p><h2>A water sensor should not become water pollution</h2></div>
+        <div class="stage-btns" id="stageBtns" role="group" aria-label="Life-cycle stages" style="margin-bottom:16px"></div>
+        <div class="stage reveal" id="stage" aria-live="polite"></div>
+        <p class="cap" style="margin-top:12px"><b>Figure 10.</b> Six life-cycle stages of a station, from materials to recycling. After the pilot, the station may remain in place or be reused.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="band" id="implementation-journey" style="background:var(--surface-2)">
+    <div class="wrap">
+      <div class="head reveal"><p class="kicker">6 · Journey map</p><h2>What a working station changes</h2><p class="lede">Illustrative scenario (Figure 11): Mrs Lan, 58, farms fish downstream on the Nhuệ in Thanh Trì. After a possible expansion, this scenario assumes HWW-NHU-001 is commissioned; the current Nhuệ demo entry is planned with no measurements.</p></div>
+      <div class="journey">
+        <div class="j reveal"><span class="t">02:00</span><b>Discharge</b><p>Untreated water enters the river upstream of her ponds.</p><span class="mood" style="background:var(--surface-2)"></span></div>
+        <div class="j reveal d1"><span class="t">02:01</span><b>Detected</b><p>A station sees oxygen fall for three readings in a row.</p><span class="mood" style="background:var(--amber)"></span></div>
+        <div class="j reveal d2"><span class="t">02:02</span><b>Warned</b><p>She receives an SMS: do not pump river water tonight.</p><span class="mood" style="background:var(--coral)"></span></div>
+        <div class="j reveal d3"><span class="t">06:00</span><b>Protected</b><p>She keeps the pond gates shut and her fish survive.</p><span class="mood" style="background:var(--teal)"></span></div>
+        <div class="j reveal d4"><span class="t">Day 2</span><b>Followed up</b><p>An inspector’s sample goes to the laboratory to confirm the source.</p><span class="mood" style="background:var(--lime)"></span></div>
+      </div>
+      <p class="cap" style="margin-top:14px"><b>Figure 11.</b> Journey map of one discharge night, with WaterWatch in place.</p>
+    </div>
+  </section>
+
+  <section class="band" id="implementation-recommendations">
+    <div class="wrap">
+      <div class="head reveal"><p class="kicker">7 · Recommendations</p><h2>What should happen next</h2></div>
+      <div class="recs">
+        <div class="card reveal"><div><b>Confirm quotes, operator and payer</b><p>Settle them before ordering.</p></div></div>
+        <div class="card reveal d1"><div><b>Prove one station in the field</b><p>Test accuracy, fouling and battery life first.</p></div></div>
+        <div class="card reveal d2"><div><b>Agree the legal role of the data</b><p>Decide with the city how alerts and lab results count as evidence.</p></div></div>
+        <div class="card reveal"><div><b>Test with older residents</b><p>Check SMS and loudspeaker alerts with people who do not use the app.</p></div></div>
+        <div class="card reveal d1"><div><b>Add ammonium sensing</b><p>Ammonium points directly to sewage.</p></div></div>
+        <div class="card reveal d2"><div><b>Share and link the data</b><p>Publish quality-labelled data alongside the city’s river stations.</p></div></div>
+      </div>
+    </div>
+  </section>
+</article>

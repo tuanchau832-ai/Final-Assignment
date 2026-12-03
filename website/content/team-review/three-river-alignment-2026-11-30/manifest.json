@@ -1,0 +1,84 @@
+{
+  "base": "11c97e738c58ca7822325ea60cf90de9da3536ec",
+  "files": [
+    {
+      "path": "website/src/content/planning-budget.ts",
+      "before_sha256": "c2287abe85b8373ab3f32fd304131a66e52f901592ee7ba0b0261abfd349f6cd",
+      "after_sha256": "835b503a5e8195759e2542c7e0d9ef6c81225cfa35c2b32a8fee4dd515e1ec8c"
+    },
+    {
+      "path": "website/src/scenes/mapScene.ts",
+      "before_sha256": "0d5ef44144802d9a717fd08e7beb69ff19963cea39f7f07410477fed013ca22a",
+      "after_sha256": "ecb53f6acfcf60ce68256f71f62bd8d34dbf9adc00b7d0f82f36b1bb52119e85"
+    },
+    {
+      "path": "website/src/scenes/riverScene.ts",
+      "before_sha256": "2a0c5028d92c34bdb35557bc0cb5f819fcb98d8b30121b283beff301d6d511e5",
+      "after_sha256": "c5a566f9bfe968c8672f4e5a1a47bb80955d518e2fd1be58d7f8780d67020d8b"
+    },
+    {
+      "path": "website/src/scripts/site.ts",
+      "before_sha256": "cb9995bb278a6fa45716a6dbb4afbcee080f12971004d946bdafadac98def217",
+      "after_sha256": "cffabef206add6dcc2b0920408060b8e132a85d442c9bcdec5915610d487d8f4"
+    },
+    {
+      "path": "website/src/content/pages/appendices.html",
+      "before_sha256": "9b5649d42e153c319a10b31d7583533d5fe9cd38e667794a69746bca5ee84bf1",
+      "after_sha256": "5fef6db114e9678e4330d39e78cc6b8a98236facbee372381aaa79d94c41b184"
+    },
+    {
+      "path": "website/src/content/pages/home.html",
+      "before_sha256": "c8753e43dbd16ec13ed2930e8d65a54b337282b80e6989ffee99db87fce2676a",
+      "after_sha256": "a1e15a793c29a8d11982924626c657572a2181facc396d899b5f5a2e09e7139d"
+    },
+    {
+      "path": "website/src/content/pages/implementation.html",
+      "before_sha256": "1c46ef6b0259960ef9dff045a7c1abc3420df3cf0adf50cb0cfbfa4271a0e6b2",
+      "after_sha256": "ce80509b59d74ed94ea418dd18c7490f3cfd5802405f4f27e508886a530be20e"
+    },
+    {
+      "path": "website/src/content/pages/solution.html",
+      "before_sha256": "78cad6d24edb7abd5682b291f073d5867d6be83981f0376879052f8e731ffa4a",
+      "after_sha256": "62ac0bf142f09db82e377ab6b84deee6185cc9295c46b4f1b2bf20eefb0a3a83"
+    },
+    {
+      "path": "website/public/embed/simulator/Simulation.html",
+      "before_sha256": "6f31b9022becaaa1e7cb429d21ed7e57f419da26a90bc519c6af7eaf1b88c7dd",
+      "after_sha256": "06d0a7440f394b178935b436e2333dfef8475bef76b19e2b8f7e8fcccb2df661"
+    },
+    {
+      "path": "website/public/embed/station/script.js",
+      "before_sha256": "0f1737b1267dec9dff4cc5c513ebacd7b87656e04c5f5b51745a48fbe6ff16c7",
+      "after_sha256": "52a642d2d5416cbb75b3416aaf5ba0a90b28ae9fc2f3f670ca6adeecd0bf0b7d"
+    },
+    {
+      "path": "WEBSITE_OVERVIEW.md",
+      "before_sha256": "1c9e31815efc8d4d3f08921232d5bf3d9021a0bcd53dfe20370f19c020422bbd",
+      "after_sha256": "e37f7e91bd70eac211d5c234322a963d75988363475b0774ee5924988f044fb3"
+    },
+    {
+      "path": "docs/website/summary.md",
+      "before_sha256": "495abb9f76e67a152b58fec704852770336ffd6bc562efbc39552e48854abb68",
+      "after_sha256": "31f51a2f1cd27c5deed6e0bb2ca72d57f3af79ad671ac892f4f6069d8af30bcf"
+    }
+  ],
+  "assets": [
+    {
+      "path": "website/public/documents/ba-nguyen-cost-submission-2026-11-30.docx",
+      "sha256": "749f797ae33bdfe8fa500c83ac26f849cb24ea76cdd8981a201cefa940897d41"
+    },
+    {
+      "path": "website/public/documents/ba-nguyen-three-river-correction-2026-11-30.html",
+      "sha256": "7757e7d874096322a6a970cdf076817f2e260369673a7532d0b293da736cf3ac"
+    },
+    {
+      "path": "website/public/documents/hanoi-waterwatch-group-compilation-draft-2026-11-30.docx",
+      "sha256": "f98defa9d37c0c73b464a41bc1c0e9577d974037a3f5c85d3c3fea2376cdfa8b"
+    }
+  ],
+  "dryApplyAndHashes": "PASS",
+  "publication": "published_and_remote_hashes_verified",
+  "budgetUnchangedVnd": 339314885,
+  "authorization": "User explicitly approved commit/push and tagged Tuan handoff on 30 November 2026.",
+  "publishedCommit": "f77c8edfb9883f127565d8f796aa8b3f9de8cd61"
+}

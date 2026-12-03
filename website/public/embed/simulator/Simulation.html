@@ -219,15 +219,23 @@
     });
 
     // Controls
-    const M = { normal: 'Normal', spill: 'Spill', random: 'Random', manual: 'Manual' };
+    const M = { normal: 'Normal', spill: 'Spill', random: 'Random', manual: 'Manual', clean: 'Clean water', polluted: 'Polluted water' };
     let mode = 'normal', speed = 1, run = true, rnd = 0;
+    function setRun(on) { run = on; $('run').textContent = run ? '⏸ Pause' : '▶ Run'; $('run').className = run ? 'run' : ''; }
+    // Demo presets: every reading is random, but always inside (clean) or outside (polluted) the limits,
+    // under both the Report rule and the Team rule.
+    const pick = (lo, hi) => lo + Math.random() * (hi - lo);
+    const PRESET = {
+      clean: () => ({ ph: pick(6.6, 7.8), do: pick(5.0, 7.0), turb: pick(28, 48), tds: pick(250, 420), temp: pick(25.5, 29.5) }),
+      polluted: () => ({ ph: Math.random() < .5 ? pick(4.6, 5.7) : pick(8.8, 10.2), do: pick(1.2, 3.4), turb: pick(85, 190), tds: pick(700, 1500), temp: pick(29, 33) }),
+    };
     $('modes').innerHTML = Object.keys(M).map(k => `<button data-m="${k}">${M[k]}</button>`).join(' ');
     $('spd').innerHTML = [1, 3, 10].map(x => `<button data-s="${x}">x${x}</button>`).join(' ');
     function setMode(m) { mode = m; [...$('modes').children].forEach(b => b.classList.toggle('on', b.dataset.m === m)); rnd = 0; }
     $('modes').onclick = e => e.target.dataset.m && setMode(e.target.dataset.m);
     $('spd').onclick = e => { if (e.target.dataset.s) { speed = +e.target.dataset.s; [...$('spd').children].forEach(b => b.classList.toggle('on', +b.dataset.s === speed)); } };
     $('spd').children[0].classList.add('on'); setMode('normal');
-    $('run').onclick = () => { run = !run; $('run').textContent = run ? '⏸ Pause' : '▶ Run'; $('run').className = run ? 'run' : ''; };
+    $('run').onclick = () => setRun(!run);
     document.querySelector('.tabs').onclick = e => {
       const t = e.target.dataset.t; if (!t) return;
       [...e.currentTarget.children].forEach(b => b.classList.toggle('on', b === e.target));
@@ -267,6 +275,7 @@
 
     function drive() {
       if (mode === 'manual') return;
+      if (PRESET[mode]) { const v = PRESET[mode](); P.forEach(p => { V[p.k] = Math.round(v[p.k] / p.st) * p.st; }); return; }
       let t = null;
       if (mode === 'spill') t = spill;
       if (mode === 'random') {
@@ -356,7 +365,7 @@
       P.forEach(p => { bad[p.k] = p.bad(V[p.k]); });
       window.parent.postMessage({ type: 'station-state', id: 'HWW-KNG-001', values: { ...V }, bad, breached: a.breached, reasons: a.reasons,
         cnt: alert ? 3 : cnt, streak: cnt, okRun, alert, phase: phaseOf(), reads, alertAt, clearedAt, hist,
-        limit: a.limit, baseline: BASE_TURB, rule: RULE, mode, sim, uploads: n }, '*');
+        limit: a.limit, baseline: BASE_TURB, rule: RULE, mode, sim, uploads: n, running: run }, '*');
     }
     setInterval(publishState, 1000);
     const RB = { report: 'Report rule', team: 'Team rule' };
@@ -370,7 +379,11 @@
       if (d.cmd === 'reset') { setMode('normal'); boot(); }
       else if (d.cmd === 'discharge') setMode('spill'); // keeps any alert already held; it never restarts the station
       else if (d.cmd === 'stop') setMode('normal'); // the outflow clears gradually; the alert stays until three clean cycles
-      else if (d.cmd === 'spike') { if (mode !== 'normal') setMode('normal'); spk = 1; } // one odd reading in the normal stream
+      else if (d.cmd === 'spike') { if (mode !== 'normal') setMode('normal'); setRun(true); spk = 1; } // one odd reading in the normal stream
+      // full-screen demo: wait for the user, then run clean or polluted water
+      else if (d.cmd === 'hold') { setMode('normal'); boot(); setRun(false); }
+      else if (d.cmd === 'resume') { setMode('normal'); setRun(true); }
+      else if (d.cmd === 'clean' || d.cmd === 'polluted') { setMode(d.cmd); setRun(true); }
       else if (d.cmd === 'rule' && RB[d.rule]) setRule(d.rule);
       publishState();
     });

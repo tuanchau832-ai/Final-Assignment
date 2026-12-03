@@ -1,0 +1,44 @@
+{
+  "base": "8ffa2f13ef5c04b65471e90a5e57ade5472c29d0",
+  "files": [
+    {
+      "path": "website/src/content/pages/home.html",
+      "beforeSha256": "a1e15a793c29a8d11982924626c657572a2181facc396d899b5f5a2e09e7139d",
+      "afterSha256": "a9765a80e41ee01b364f02396992c0ce81272f3226f2fe4382eea9fd9fc9c1ca"
+    },
+    {
+      "path": "website/src/content/pages/implementation.html",
+      "beforeSha256": "ce80509b59d74ed94ea418dd18c7490f3cfd5802405f4f27e508886a530be20e",
+      "afterSha256": "9fa61389490569bf6ebf818e8010fef3511492d4232eef34ac77083ef6b0d323"
+    },
+    {
+      "path": "website/src/content/pages/appendices.html",
+      "beforeSha256": "5fef6db114e9678e4330d39e78cc6b8a98236facbee372381aaa79d94c41b184",
+      "afterSha256": "3e06f57d08286e4d4bab40421291867afd366d7043e3baa21347b69990125d55"
+    },
+    {
+      "path": "website/src/content/pages/references.html",
+      "beforeSha256": "6c49b865b9cba073ae1b6594567037d48d161467a63e23d1f3bad7c11dcbb991",
+      "afterSha256": "dd4d0ca043f13e2e7de6fd78d1e63f91aca580a23adb22c59e060469236bdb58"
+    },
+    {
+      "path": "website/src/scripts/site.ts",
+      "beforeSha256": "cffabef206add6dcc2b0920408060b8e132a85d442c9bcdec5915610d487d8f4",
+      "afterSha256": "d2b0c85a42a48fd4ea48b37d82f453152728545c2ea24fdfc2c400539d00c3f6"
+    }
+  ],
+  "candidate": "C:\\Users\\admin\\AppData\\Local\\Temp\\hww-fourmonth-review-20261201\\website",
+  "assets": [
+    "website/public/documents/four-month-pilot-2026-12-01.html",
+    "website/public/documents/ba-nguyen-cost-submission-2026-12-01.docx",
+    "website/public/documents/hanoi-waterwatch-group-compilation-draft-2026-12-01.docx"
+  ],
+  "total": 54727247,
+  "publication": "handoff on feature/ba-nguyen-cost-analysis; shared website patch not applied",
+  "assetsSha256": {
+    "website/public/documents/four-month-pilot-2026-12-01.html": "8959c55ea669f1746bc6a51886d93eb75c618c07e70379008e4c1c13967e2f8b",
+    "website/public/documents/ba-nguyen-cost-submission-2026-12-01.docx": "438319c88a7a50c84165db6aa3553d03c091d9550fcea056560aa38c6a12cd41",
+    "website/public/documents/hanoi-waterwatch-group-compilation-draft-2026-12-01.docx": "145c01d998c1837fb50a488a499f28229238df5c139327c8ce7415041d5dfae8"
+  },
+  "dryApplyAndOutputHashes": "PASS"
+}

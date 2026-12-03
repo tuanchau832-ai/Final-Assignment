@@ -40,4 +40,19 @@ Reveal messages as they enter view using a short fade and slight lift, then keep
 Life cycle
 Place a circular chart of six equal-length ring segments to the left. Keep the centre empty. The segments represent stages in sequence, with no quantitative scale implied. Arrange them clockwise from Materials through Assembly, Transport, Installation, Use and End of life. Emphasize the active segment with a stronger fill or outline while keeping the other segments readable.
 
-Keep the stage tabs and the three labelled detail rows to the right. Selecting a segment updates the active tab and details. Selecting a tab updates the chart without moving keyboard focus away from the tab. Give segments accessible names and a shape or outline cue for the current state. On mobile, stack the chart above the controls and details. Keep Figure 10 with the complete component.
+### Implementation
+
+- Below 720 px, lead Cost analysis with 64,727,247 VND at 32 px / 1.1, “One station · four months · includes the fixed reserve”, and an “Open Appendix E ledger” link before supporting prose and component costs. Keep the desktop row, Table 4, and its calculation columns. Put a visible horizontal-scroll hint before the table at narrow widths.
+- Keep the single-row life-cycle selector and active underline. On narrow screens, show edge cues only while more options are available in that direction. Above the detail rows, print “Stage n of 6 · Name”. Preserve keyboard navigation with arrows, Home and End.
+
+### Team, References, and Appendices
+
+- On mobile, use 112 px portraits or initials tiles beside each member's name and role. Link each member to a unique declaration entry as “View [name]’s contribution”. Display the draft status above those records.
+- References has a persistent “Search sources” label. Set bibliography type to 17 px / 1.6 and a 70ch measure on desktop, and 16 px / 1.6 with a 16 px hanging indent on mobile. A report citation jumps to the matching internal reference. Preserve the full APA text and URL, and provide a clearly named “Open source” action where an external URL exists.
+- Add “Evidence quick links” above the Appendix accordions for decision notes (B), prototype results and CSV (D), cost ledger and Word file (E), and AI evidence (F). Put key downloads near the start of D and E. Keep Appendix E’s Item column pinned in its own scroll region. Keep existing appendix hashes working, and give the ledger a direct route-prefixed hash.
+
+### Shared navigation
+
+- Below 720 px, show the active section next to a “Sections” disclosure in the sticky section bar. Keyboard users can open it, enter its links, close it with Escape, and return focus to its control. Choose a section without trapping focus. Wide layouts retain the existing labelled links.
+- Use #17606f for focus on light reading backgrounds, and bright teal for dark ones. Retain visible press, selected, and disabled states without changing the demo’s logic.
+- Use compact evidence headers for References and Appendices, with headings sized 44 px / 1.1 on desktop and 36 px / 1.1 on mobile. Preserve the report's typefaces and visual identity.

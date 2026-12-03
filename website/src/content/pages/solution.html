@@ -4,11 +4,11 @@
   <!-- bar of the hidden demo view (#solution-live): shows the phone and the 3D station side by side -->
   <div class="demo-bar" id="solution-live">
     <a class="btn ghost" href="#solution-demo">← Back to Solution</a>
-    <div class="row">
-      <button class="btn lime" type="button" data-proxy="btnDischarge">Simulate a discharge</button>
-      <button class="btn ghost" type="button" data-proxy="btnStop">Stop discharge</button>
+    <div class="row" role="group" aria-label="Run the demo">
+      <button class="btn water clean" type="button" data-sim="clean" aria-pressed="false"><span aria-hidden="true">💧</span> Clean water</button>
+      <button class="btn water polluted" type="button" data-sim="polluted" aria-pressed="false"><span aria-hidden="true">☣</span> Polluted water</button>
       <button class="btn ghost" type="button" data-proxy="btnSpike">Single spike</button>
-      <button class="btn ghost" type="button" data-proxy="btnReset">Reset</button>
+      <button class="btn ghost" type="button" data-sim="hold">Reset</button>
     </div>
   </div>
   <header class="phead"><canvas class="stream" aria-hidden="true"></canvas><div class="wrap">
@@ -87,7 +87,7 @@
       <div class="simblock reveal">
         <div class="head" style="margin:clamp(36px,5vw,64px) 0 20px"><p class="kicker">Try the rules</p><h2>Sensor simulator</h2><p class="lede">Drag a probe or run a discharge; the readings, 3D station and phone follow.</p></div>
         <div class="simframe"><iframe id="simFrame" data-src="embed/simulator/Simulation.html" title="ESP32 sensor simulator for station HWW-KNG-001 at Kim Ngưu demo. Change pH, dissolved oxygen, turbidity, TDS and temperature."></iframe></div>
-        <p class="figcap"><b>Figure 6.</b> Standalone browser ESP32 simulator illustrating HWW-KNG-001 on Kim Ngưu (P1), one simulated reading every 2 s; this embed is not a live Wokwi feed. “Team rule” is the version 1 rule.</p>
+        <p class="figcap"><b>Figure 6.</b> Browser ESP32 simulator of HWW-KNG-001 on Kim Ngưu (P1), one reading every 2 s; not a live Wokwi feed. “Team rule” is the version 1 rule.</p>
       </div>
     </div>
   </section>
@@ -120,6 +120,7 @@
               <text x="187" y="180" style="font:700 10px Public Sans,Arial;fill:#2f6df6">You</text>
             </svg>
             <div class="alert" id="appAlert" role="status"><b id="alertHd">Red alert · Kim Ngưu River, simulated demo</b><span id="alertMsg">Untreated wastewater confirmed at <span id="alertTime">02:15</span> after 3 readings in a row. Do not use river water for crops or fish. 400 m from you.</span><small id="alertSub"></small></div>
+            <div class="phone-idle" id="phoneIdle" data-nocount hidden><b>Demo ready</b><span>Choose <em>Clean water</em> or <em>Polluted water</em> above to start the station. It reads every 2 seconds; three bad readings in a row send the alert here.</span></div>
           </div>
           <div class="sheet">
             <div class="ttl"><span>HWW-KNG-001 · Kim Ngưu, simulated demo</span><span class="badge" id="ptBadge">Normal</span></div>
@@ -129,7 +130,7 @@
         </div>
       </div>
       <div class="ctrl">
-        <div class="head reveal" style="margin:0"><p class="kicker">Live demo</p><h2>Make the river dirty</h2><p class="lede">Every 2 seconds the station checks one reading. Three bad readings in a row confirm an alert, a single spike is ignored, and a confirmed alert stays on until three readings in a row are back within limits.</p><p class="cap" style="margin-top:10px"><b>Figure 7.</b> Resident phone view, driven by the simulator.</p></div>
+        <div class="head reveal" style="margin:0"><p class="kicker">Live demo</p><h2>Make the river dirty</h2><p class="lede">Every 2 s the station checks a reading: three bad in a row confirm an alert, a single spike is ignored, and the alert holds until three readings are back within limits.</p><p class="cap" style="margin-top:10px"><b>Figure 7.</b> Resident phone view, driven by the simulator.</p></div>
         <div class="row">
           <button class="btn lime" id="btnDischarge" type="button">Simulate a discharge</button>
           <button class="btn ghost" id="btnStop" type="button">Stop discharge</button>
@@ -161,18 +162,18 @@
           <div><b>How it was made</b><p>A browser ESP32 model with sliders as probes (Figure 6), plus Wokwi firmware that feeds the app.</p></div>
           <div><b>Form and function</b><p>Reads every 2 s, applies Table 2 and the three-reading rule, and turns the map and phone red.</p></div>
           <div><b>How it was tested</b><p>Four scenarios, ten automated runs each (Table 3).</p></div>
-          <div><b>Results</b><p>40 of 40 runs passed; phones warned a median 5.5 s after a discharge, the alert stayed on until 3 clean readings, and there were no false alarms.</p></div>
+          <div><b>Results</b><p>40 of 40 runs passed; phones warned a median 5.5 s after a discharge, the alert held until 3 clean readings, with no false alarms.</p></div>
           </div><div class="prototype-links"><a href="#solution-rules">Open the simulator</a><a href="#appendices-testing">Test log (Appendix D)</a></div></div>
         </div>
         <div class="prototype-slide" id="pt2" role="group" aria-roledescription="slide" aria-labelledby="tb2" hidden>
-          <figure class="prototype-figure"><div class="figframe"><img src="img/app-v2.jpg" width="784" height="620" alt="Version 2 of the WaterWatch app: a phone map with the Tô Lịch station selected and its four readings, the Alerts page listing pollution events with their handling status, and the administrator Notifications page with station controls." loading="lazy"></div><figcaption class="cap" id="solution-figure-9"><b>Figure 9.</b> Historical prototype screenshots; any earlier station labels are not the current three-river mapping. P2 version 2: station map, Alerts page and administrator page (simulated data).</figcaption></figure>
+          <figure class="prototype-figure"><div class="figframe"><img src="img/app-v3.jpg" width="1560" height="1017" alt="Three phone screens of the deployed WaterWatch app: the sign-in page with an Explore the map option, the station map with Tô Lịch, Kim Ngưu and Nhuệ pins, and the network overview with three monitoring stations." loading="lazy"></div><figcaption class="cap" id="solution-figure-9"><b>Figure 9.</b> P2 version 2 as deployed on 3 December 2026: sign-in, station map and network overview. No simulated readings were being sent when captured.</figcaption></figure>
           <div class="prototype-text"><h3 id="tb2">P2 · Map app</h3><div class="prototype-facts">
             <div><b>What and why</b><p>Shows residents and authorities what readings mean for them.</p></div>
             <div><b>How it was made</b><p>Version 1 was a mock-up (Figure 8); version 2 is a working bilingual web app fed by the simulated stations (Figure 9).</p></div>
             <div><b>Form and function</b><p>Map, Overview and Alerts for residents; an administrator page to pause stations, notify users and track follow-up.</p></div>
             <div><b>How it was tested</b><p>Team review; resident sessions follow Appendix D.</p></div>
             <div><b>Results</b><p>Version 1 had too much single-colour text, and stations were hard to find.</p></div>
-          </div><div class="prototype-links"><a href="#appendices-testing">Usability session protocol (Appendix D)</a></div></div>
+          </div><div class="prototype-links"><a href="https://hanoi-waterwatch.vercel.app/map" target="_blank" rel="noopener noreferrer">Open the app ↗</a><a href="#appendices-testing">Usability session protocol (Appendix D)</a></div></div>
         </div>
         <div class="prototype-slide" id="pt3" role="group" aria-roledescription="slide" aria-labelledby="tb3" hidden>
           <figure class="prototype-figure">
@@ -225,9 +226,9 @@
           </div>
         </div>
       </div>
-      <div class="testing-notes">
-        <section><h3>Feedback and changes</h3><ul><li><b>Fixed turbidity limit alarms on a polluted river</b><br>Baseline rule (P1)</li><li><b>App: too much text, one colour</b><br>Three pages, logo colours (P2)</li><li><b>Labels hid the 3D station</b><br>Numbered markers (P3)</li></ul></section>
-        <section><h3>Limitation</h3><p>The simulator tests detection and alert logic, not sensor accuracy in real water. Oxygen probes need frequent calibration, and real outfalls bring fouling and floods, so a field pilot comes first. A station shows when and at which outfall polluted water leaves the drain; it cannot name the household or factory responsible, which needs upstream inspection and laboratory samples.</p></section>
+      <div class="grid2" style="margin-top:20px;align-items:stretch">
+        <div class="card reveal"><h3>Feedback and changes</h3><ul class="fbl"><li><b>Fixed turbidity limit alarms on a polluted river</b>Baseline rule (P1)</li><li><b>App: too much text, one colour</b>Three pages, logo colours (P2)</li><li><b>Labels hid the 3D station</b>Numbered markers (P3)</li></ul></div>
+        <div class="note reveal d1"><b>Limitation</b><p>The simulator tests alert logic, not sensor accuracy in real water; fouling, floods and probe calibration need a field pilot. A station shows when and where polluted water leaves a drain, not who released it; that needs upstream inspection and laboratory samples.</p></div>
       </div>
     </div>
   </section>

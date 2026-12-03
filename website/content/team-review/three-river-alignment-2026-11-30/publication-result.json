@@ -1,0 +1,26 @@
+{
+  "date": "2026-11-30",
+  "finalBefore": "11c97e738c58ca7822325ea60cf90de9da3536ec",
+  "finalAfter": "f77c8edfb9883f127565d8f796aa8b3f9de8cd61",
+  "files": [
+    "WEBSITE_OVERVIEW.md",
+    "docs/website/summary.md",
+    "website/public/documents/ba-nguyen-cost-submission-2026-11-30.docx",
+    "website/public/documents/ba-nguyen-three-river-correction-2026-11-30.html",
+    "website/public/documents/hanoi-waterwatch-group-compilation-draft-2026-11-30.docx",
+    "website/public/embed/simulator/Simulation.html",
+    "website/public/embed/station/script.js",
+    "website/src/content/pages/appendices.html",
+    "website/src/content/pages/home.html",
+    "website/src/content/pages/implementation.html",
+    "website/src/content/pages/solution.html",
+    "website/src/content/planning-budget.ts",
+    "website/src/scenes/mapScene.ts",
+    "website/src/scenes/riverScene.ts",
+    "website/src/scripts/site.ts"
+  ],
+  "mainUnchanged": "0306ad523e10b99e9ef4c42ebe5a29f94c9be2f0",
+  "tuanBranchUnchanged": "ea4cce0ab3e1c520e074b48ae703d3dfe69570fb",
+  "sourceAndAssetHashes": "PASS",
+  "selectedBranch": "feature/ba-nguyen-cost-analysis"
+}

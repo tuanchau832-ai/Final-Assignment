@@ -8,6 +8,11 @@
 
 .scroll-hint{display:none;margin:0 0 8px;font:600 13.5px/1.4 var(--sans);color:var(--ink-2)}
 
+/* ---------- link to the WaterWatch app in the navigation ---------- */
+.menu .top.app-link{margin-left:6px;border:1.5px solid rgba(200,241,105,.6);border-radius:999px;color:#c8f169}
+.menu .top.app-link:hover{background:rgba(200,241,105,.14);color:#fff}
+@media (max-width:980px){.menu .top.app-link{margin:8px 0 0;justify-content:center}}
+
 /* ---------- section bar: current section + "Sections" disclosure on narrow screens ---------- */
 .secbar-compact{display:none}
 @media (max-width:719.98px){
@@ -123,3 +128,14 @@
 #p-references .phead h1,#p-appendices .phead h1{font-size:44px;line-height:1.1}
 @media (max-width:719.98px){#p-references .phead h1,#p-appendices .phead h1{font-size:36px}}
 #cost-budget-ledger thead th:first-child{background:var(--surface-2)}
+
+/* ---------- criteria: clockwise reveal, sector n with key entry n ---------- */
+.criteria-layout.seq .sector{opacity:0;transform:scale(.86);transform-origin:120px 120px;transform-box:view-box;transition:opacity .45s ease-out,transform .55s cubic-bezier(.2,.8,.3,1.2);transition-delay:calc(var(--i) * .38s)}
+.criteria-layout.seq .criteria-key li{opacity:.18;transition:opacity .45s ease-out;transition-delay:calc(var(--i) * .38s + .1s)}
+.criteria-layout.seq .criteria-leaders path{opacity:0;transition:opacity .4s ease-out}
+.criteria-layout.seq-on .sector{opacity:1;transform:none}
+.criteria-layout.seq-on .criteria-key li{opacity:1}
+.criteria-layout.seq-on .criteria-leaders path{opacity:1;transition-delay:2.4s}
+@media (prefers-reduced-motion:reduce){
+  .criteria-layout.seq .sector,.criteria-layout.seq .criteria-key li,.criteria-layout.seq .criteria-leaders path{opacity:1;transform:none;transition:none}
+}

@@ -60,12 +60,23 @@ function renderCriteria(layout: HTMLElement) {
     const target = document.createElement('p');
     target.append(textNode('b', 'Target:'), ` ${criterion.t}`);
     item.append(heading, textNode('p', criterion.d), why, target);
+    item.style.setProperty('--i', String(index));
     key.append(item);
 
     const leader = svgNode('path', {});
     leaders.append(leader);
     return { midAngle, marker, leader };
   });
+
+  // start the clockwise sequence once the chart is on screen; play it once
+  layout.classList.add('seq');
+  const start = () => layout.classList.add('seq-on');
+  if (!('IntersectionObserver' in window)) start();
+  else new IntersectionObserver((entries, observer) => {
+    if (!entries.some(entry => entry.isIntersecting)) return;
+    observer.disconnect();
+    start();
+  }, { threshold: .35 }).observe(chart);
 
   const updateLeaders = () => {
     if (getComputedStyle(leaders).display === 'none') return;
