@@ -14,13 +14,15 @@ Final assignment of Group One for *Communication for IT Professionals*: real-tim
 
 ## Run the website
 
-Node.js 22.12 or later:
+Node.js 22.12 or newer within the 22.x line, or Node.js 24.x.
 
 ```sh
 cd website
 npm ci
 npm run dev
 ```
+
+For Vercel setup, see [Deploy to Vercel](website/README.md#deploy-to-vercel).
 
 ## Local settings
 

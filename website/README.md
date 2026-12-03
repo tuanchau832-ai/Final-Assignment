@@ -1,6 +1,6 @@
 # Hanoi WaterWatch report website (React + TypeScript + Vite)
 
-Run (Node 22.12+):
+Run with Node.js 22.12 or newer within the 22.x line, or Node.js 24.x.
 
     cd website
     npm ci
@@ -34,4 +34,10 @@ Needs internet for fonts and three.js (CDN).
 The live demo links simulator -> 3D station -> phone demo -> rule cards.
 Files ported from the design prototype start with `// @ts-nocheck`; `App.tsx` and `main.tsx` are strictly typed.
 
-Vercel: Root Directory `website`, Vite preset (see `vercel.json`).
+## Deploy to Vercel
+
+1. Import the Git repository into Vercel and set **Root Directory** to `website`.
+2. Select the **Vite** framework preset and **Node.js 24.x**. [`vercel.json`](vercel.json) sets the install command to `npm ci`, the build command to `npm run build`, and the output directory to `dist`.
+3. Deploy the project. The report requires no environment variables or backend service.
+
+On the preview URL, open `/#solution-live` directly and check the two embedded demos. Their pages are also available at `/embed/simulator/Simulation.html` and `/embed/station/index.html`. Preserve the capitalization in the simulator URL.
