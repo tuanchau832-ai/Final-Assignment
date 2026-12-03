@@ -1,6 +1,6 @@
 # Deploy HanoiWaterWatch with Vercel and Supabase
 
-Use the `main` branch of `tuanchau832-ai/Final-Assignment` for both deployments. **Vercel** serves the website and forwards `/api` requests to **FastAPI**. FastAPI runs on an always-on Docker host and stores app data in **Supabase Postgres**.
+Use the `main` branch of `tuanchau832-ai/Final-Assignment` for both deployments. **Vercel** serves the website and forwards `/api` requests to **FastAPI**. FastAPI runs on a Docker host and stores app data in **Supabase Postgres**. The team’s Render Free service can sleep when idle.
 
 **Already have a running FastAPI service?** Check that `https://YOUR-API-HOST/api/v1/health` returns HTTP 200 and `"db": "ok"`, then skip to [step 3](#3-connect-vercel-to-fastapi).
 
@@ -63,9 +63,9 @@ Connect with `psql` as the database owner and use `\password hww_runtime` to set
 
 ## 2. Deploy FastAPI
 
-Create a Docker web service from `main`. Set the build context to `HanoiWaterWatch` and select the `Dockerfile` inside it. Use **one always-on instance**, public HTTPS and the health check path `/api/v1/health`. The container uses the host’s `PORT` or defaults to `8000`. [Dockerfile on `main`](https://github.com/tuanchau832-ai/Final-Assignment/blob/main/HanoiWaterWatch/Dockerfile)
+Create a Docker web service from `main`. Set the build context to `HanoiWaterWatch` and select the `Dockerfile` inside it. Use **one instance**, public HTTPS and the health check path `/api/v1/health`. The container uses the host’s `PORT` or defaults to `8000`. [Dockerfile on `main`](https://github.com/tuanchau832-ai/Final-Assignment/blob/main/HanoiWaterWatch/Dockerfile)
 
-Set these variables on the **Docker host** and mount the Supabase CA file inside the container.
+Set these variables on the **Docker host**. The image includes the [Supabase Root 2021 CA](https://supabase-downloads.s3-ap-southeast-1.amazonaws.com/prod/ssl/prod-ca-2021.crt) at `/app/.local/supabase-root.crt`. If your project uses a different CA, mount that certificate and set `sslrootcert` to its path.
 
 | Variable | Value |
 | --- | --- |
@@ -92,10 +92,10 @@ In Vercel, select **Add New → Project** and import `tuanchau832-ai/Final-Assig
 | Include source files outside the Root Directory | Enabled so the frontend can import `HanoiWaterWatch/shared` |
 | Framework Preset | Vite |
 | Node.js Version | `22.x` |
-| Install / Build / Output | `npm ci` / `npm run build` / `dist`, already set in `vercel.mjs` |
-| `HWW_API_ORIGIN` | The API’s public HTTPS origin, such as `https://waterwatch-api.example.com`. Omit the `/api` path. |
+| Install / Build / Output | `npm ci` / `npm run build` / `dist`, already set in `vercel.json` |
+| API origin | The `/api/:path*` rewrite in `frontend/vercel.json` points to the team's Render service. Update its destination if you change API hosts. |
 
-Set `HWW_API_ORIGIN` for **Production**. For **Preview** deployments, use the staging API’s origin. Leave `VITE_DEMO_MODE` unset. Click **Deploy**, then set `PUBLIC_BASE_URL` on the Docker host to the final Vercel site URL. Redeploy Vercel after changing `HWW_API_ORIGIN`. [Shared monorepo files](https://vercel.com/docs/monorepos/monorepo-faq) · [Vercel environment variables](https://vercel.com/docs/environment-variables)
+The production project builds `main`. For staging, use a separate Vercel project and branch with a rewrite to the staging API. Leave `VITE_DEMO_MODE` unset. Click **Deploy**, then set `PUBLIC_BASE_URL` on the Docker host to the final Vercel site URL. [Shared monorepo files](https://vercel.com/docs/monorepos/monorepo-faq)
 
 ## 4. Verify and hand over
 
@@ -114,6 +114,6 @@ Run the same read-only checks on the production domain after release. If a relea
 | Supabase connection times out | Confirm your host can reach the database. Use the Session pooler on port `5432` for IPv4-only networking. |
 | Database TLS verification fails | Confirm `sslrootcert` points to the downloaded CA file in the environment making the connection. |
 | FastAPI fails at startup | Check the container logs and production variables. Use the migration account to confirm `alembic current` shows `(head)` on the same database. |
-| Direct API works and the Vercel API URL fails | Check `HWW_API_ORIGIN` in the deployed environment and redeploy. |
+| Direct API works and the Vercel API URL fails | Check the API rewrite destination in `frontend/vercel.json` and redeploy. |
 | Vercel can’t resolve files under `shared` | Check the Root Directory and enable **Include source files outside the Root Directory**. |
 | Station history is empty | A fresh database collects history as it receives frames. Check ingestion and the simulated device connection. |
