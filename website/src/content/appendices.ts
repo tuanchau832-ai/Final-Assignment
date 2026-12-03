@@ -35,7 +35,7 @@ export default {
       ],
       documents: [
         {
-          title: "View all 69 supplied AI screenshots (full gallery)",
+          title: "View all 73 supplied AI screenshots (full gallery)",
           url: "/documents/ba-nguyen-ai-screenshots.html",
         },
       ],
@@ -122,6 +122,27 @@ export default {
       },
     },
     {
+      id: "ai-glass-cost-request",
+      title: "AI exchange: enclosure, advertising and equipment life",
+      paragraphs: [{ text: "The following four screenshots form one exchange. The request and clarification questions are followed by the user's confirmation, then two consecutive parts of the response. The revised four-month planning budget is 64,727,247 VND; the enclosure and advertising allowances are planning amounts." }],
+      figure: { id: "ai-glass-request", caption: "Figure F6. Request for the glass enclosure, advertising and equipment-life assumptions, followed by clarification questions.", image: { src: "/images/ba-nguyen-ai-evidence/complete/screenshot-70.png", alt: "Request about enclosure, advertising and equipment life, and three clarification questions." } },
+    },
+    {
+      id: "ai-glass-cost-confirmation",
+      title: "Confirmation of assumptions",
+      figure: { id: "ai-glass-confirmation", caption: "Figure F7. User confirmation responding to the clarification questions in Figure F6.", image: { src: "/images/ba-nguyen-ai-evidence/complete/screenshot-71.png", alt: "User confirms enclosure and advertising assumptions and describes the conditional equipment life." } },
+    },
+    {
+      id: "ai-glass-cost-output-1",
+      title: "Budget update: response, part 1",
+      figure: { id: "ai-glass-output-1", caption: "Figure F8. First part of the response: budget table and enclosure-cost explanation.", image: { src: "/images/ba-nguyen-ai-evidence/complete/screenshot-72.png", alt: "Budget response showing the revised 64,727,247 VND total and enclosure allowance." } },
+    },
+    {
+      id: "ai-glass-cost-output-2",
+      title: "Budget update: response, part 2",
+      figure: { id: "ai-glass-output-2", caption: "Figure F9. Continuation of Figure F8: equipment-life assumption and recorded project update.", image: { src: "/images/ba-nguyen-ai-evidence/complete/screenshot-73.png", alt: "Continuation of the budget response explaining equipment life, checks and commit status." } },
+    },
+    {
       id: "group-declaration",
       title: "Group contribution declaration",
       table: {
@@ -136,8 +157,8 @@ export default {
         rows: [
           [
             "Lê Nguyễn Bá Nguyên",
-            "AI-assisted cost research, explicit allowances, budget arithmetic, affordability proposal, APA checks, concise cost copy, integration and QA records",
-            "Own branch history; cost model, price captures, selected AI screenshots and dated handoff",
+            "Researched equipment and service prices; recorded supplier links, screenshots and planning allowances; developed and checked the one-station, four-month budget, including operating costs, the protective enclosure, advertising and contingency; drafted the cost and affordability discussion; checked cost citations and consistency with Implementation; prepared appendix evidence, integration handovers and website QA records, with AI assistance.",
+            "Cost model and price evidence; Implementation and Cost Analysis content; appendix and AI screenshots; branch commits and review handovers",
             "Recorded for Bá Nguyên; team-wide approval not claimed",
           ],
         ],
@@ -188,6 +209,18 @@ export default {
           url: "/documents/four-month-pilot-2026-12-01.html",
         },
       ],
+    },
+    {
+      id: "glass-price-evidence",
+      title: "Tempered-glass price evidence",
+      paragraphs: [{ text: "The supplier's price table shows 8 mm tempered glass at 550,000 VND per square metre. The five-sheet glass calculation uses 7.5 square metres. The separate 875,000 VND frame and fittings allowance is not confirmed by this image or a supplier quotation.", citations: references.filter((r) => r.id === "glass-hanoi") }],
+      figure: { id: "glass-price-screenshot", caption: "Figure E1. Supplier price table showing the reference price for 8 mm tempered glass. Screenshot supplied by Bá Nguyên on 3 December 2026.", image: { src: "/images/cost-evidence/tempered-glass-price-2026-12-03.png", alt: "Supplier table listing 8 mm tempered glass at 550,000 VND per square metre." } },
+    },
+    {
+      id: "glass-supplier-evidence",
+      title: "Supplier identification",
+      paragraphs: [{ text: "The supplier banner identifies Hoang Gia and its website. The image does not establish a quotation for the completed enclosure, shipping, taxes or installation." }],
+      figure: { id: "glass-supplier-screenshot", caption: "Figure E2. Supplier identification screenshot supplied by Bá Nguyên on 3 December 2026.", image: { src: "/images/cost-evidence/hoang-gia-supplier-2026-12-03.png", alt: "Hoang Gia supplier banner displaying its name, address and website." } },
     },
     {
       id: "cost-configuration-comparison",

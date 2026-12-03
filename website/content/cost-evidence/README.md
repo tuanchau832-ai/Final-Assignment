@@ -46,3 +46,10 @@ The four user-supplied images are now archived as exact copies. Source files rem
 ## Giá phụ kiện ứng viên và tỷ giá — 27/11/2026
 
 Bằng chứng mới ở [thư mục phụ kiện](accessories-2026-11-27/README.md). Giá/phạm vi nằm trong [CSV ứng viên](../accessory-candidates-2026-11-27.csv); chưa thay các dòng price-001…014 hay subtotal hiện tại. Ảnh tỷ giá chứng minh hàng lịch sử 19/11, không biến giá niêm yết thành quote.
+
+## Tempered glass evidence ? 3 December 2026
+
+Ba Nguyen supplied two original screenshots: [8 mm glass price table](../../public/images/cost-evidence/tempered-glass-price-2026-12-03.png) and [supplier identification](../../public/images/cost-evidence/hoang-gia-supplier-2026-12-03.png). The supplier page is https://thicongdiennuochanoi.com/kinh-cuong-luc.html. The image shows 550,000 VND per square metre for 8 mm tempered glass. Five nominal 1 m x 1.5 m sheets are priced at 4,125,000 VND. The 875,000 VND frame and fittings allowance is an estimate, not established by the screenshots. The images do not establish VAT, delivery, installation, or a complete enclosure quotation. The date is the date supplied; it is not an independently visible page timestamp.
+
+- `tempered-glass-price-2026-12-03.png` SHA-256: `635f2fa3723f00ac7b94865ca54b26e3ede9e9790590192785fff72e59e83ccf`
+- `hoang-gia-supplier-2026-12-03.png` SHA-256: `93af258104e4c9ad20f4501dbf99c2d14153abda598effdf000230fb326aa80a`
