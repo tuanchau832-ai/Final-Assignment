@@ -4,7 +4,7 @@ import { MapScene } from '../scenes/mapScene';
 import { RiverScene } from '../scenes/riverScene';
 import { initDesignRedesign } from './design-redesign';
 import { initImplementationRedesign } from './implementation-redesign';
-import { initPrototypeCarousel, initStationTour, revealPrototypeContaining } from './solution-redesign';
+import { initDetailedDesignGlow, initPrototypeCarousel, initStationTour, revealPrototypeContaining } from './solution-redesign';
 
 let started = false;
 /** Wires up navigation, reveals, demos, charts and canvases once the page markup is in the DOM. */
@@ -151,6 +151,7 @@ $$('.cta .reveal, footer .reveal').forEach(el => revealObs.observe(el));
    Page <- simulator state -> 3D station, phone demo, rule metrics and log. Buttons send commands back. */
 const simF = $('#simFrame'), stF = $('#stationFrame'), log = $('#log');
 initPrototypeCarousel();
+initDetailedDesignGlow();
 const stationTour = initStationTour(stF);
 function loadFrames() { $$('iframe[data-src]').forEach(f => { if (!f.src || f.src === 'about:blank' || !f.getAttribute('src')) f.src = f.dataset.src; }); }
 const toSim = m => simF && simF.contentWindow && simF.contentWindow.postMessage({ type: 'sim-cmd', ...m }, '*');

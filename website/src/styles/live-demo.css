@@ -9,7 +9,7 @@
 #p-solution.livedemo>#solution-demo{grid-column:1}
 #p-solution.livedemo>#solution-station{grid-column:2}
 #p-solution.livedemo .demo,#p-solution.livedemo .station{display:block;width:100%;max-width:none;margin:0;padding:0}
-#p-solution.livedemo .ctrl,#p-solution.livedemo .station>div:not(.fig){display:none}
+#p-solution.livedemo .ctrl,#p-solution.livedemo .station-description{display:none}
 #p-solution.livedemo .phone{width:var(--phone-w);margin:0;zoom:var(--z)}
 #p-solution.livedemo .station .fig{aspect-ratio:auto;height:calc(var(--phone-w) * var(--z) * 18.5 / 9);max-height:none}
 #p-solution.livedemo .reveal{opacity:1;transform:none}

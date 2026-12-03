@@ -41,13 +41,10 @@ function renderCriteria(layout: HTMLElement) {
       y: chartCenter + Math.sin(midAngle) * chartRadius * .7,
       'text-anchor': 'middle',
       'dominant-baseline': 'central',
+      class: 'sector-num',
+      'data-nocount': '',
     });
-    const x = chartCenter + Math.cos(midAngle) * chartRadius * .7;
-    const num = svgNode('tspan', { x, dy: '-.55em', class: 'sector-num', 'data-nocount': '' });
-    num.textContent = String(index + 1);
-    const weight = svgNode('tspan', { x, dy: '1.35em', class: 'sector-weight' });
-    weight.textContent = `${criterion.w}%`;
-    label.append(num, weight);
+    label.textContent = String(index + 1);
     chart.append(sector, label);
     startAngle = endAngle;
 
@@ -56,9 +53,8 @@ function renderCriteria(layout: HTMLElement) {
     const marker = document.createElement('span');
     marker.className = 'criterion-marker';
     marker.style.backgroundColor = criterion.c;
-    marker.setAttribute('aria-hidden', 'true'); // the ordered list already announces the number
-    marker.dataset.n = String(index + 1);
-    heading.append(marker, textNode('span', criterion.k), textNode('span', `${criterion.w}%`, 'criterion-weight'));
+    marker.setAttribute('aria-hidden', 'true');
+    heading.append(marker, textNode('span', criterion.k));
     const why = document.createElement('p');
     why.append(textNode('b', 'Why:'), ` ${criterion.why}`);
     const target = document.createElement('p');
@@ -92,7 +88,7 @@ function renderCriteria(layout: HTMLElement) {
       // Reliable's sector exits down-left. Continue below the circle before going right.
       const elbowRadius = index === 2 ? (pie.height / 2 + 9) / rayY : radius + 11;
       const elbowY = centerY + rayY * elbowRadius;
-      const railX = (left ? pie.left - 8 : pie.right + 8) - frame.left;
+      const railX = (index < 3 ? pie.right - 10 : pie.left - 8) - frame.left;
       const endX = x + (left ? 10 : -10);
       leader.setAttribute('d', `M ${centerX + rayX * radius} ${centerY + rayY * radius} L ${centerX + rayX * elbowRadius} ${elbowY} H ${railX} L ${endX} ${y} H ${x}`);
     });
@@ -125,13 +121,14 @@ function renderScores(table: HTMLTableElement) {
       const cell = row.insertCell();
       const stars = document.createElement('span');
       stars.className = 'score-stars';
-      stars.setAttribute('aria-hidden', 'true');
+      stars.setAttribute('role', 'img');
+      stars.setAttribute('aria-label', `${score} out of 5`);
       for (let i = 0; i < 5; i++) {
         const star = svgNode('svg', { viewBox: '0 0 24 24', class: i < score ? 'earned' : 'unearned' });
         star.append(svgNode('path', { d: 'm12 2.5 2.93 5.94 6.55.95-4.74 4.62 1.12 6.52L12 17.45l-5.86 3.08 1.12-6.52-4.74-4.62 6.55-.95Z' }));
         stars.append(star);
       }
-      cell.append(stars, textNode('b', `${score} out of 5`, 'score-value'), textNode('p', option.r[index]));
+      cell.append(stars, textNode('p', option.r[index]));
     });
   }
 }

@@ -37,14 +37,16 @@
     <div class="wrap station">
       <div class="fig reveal fig3d">
         <iframe id="stationFrame" data-src="embed/station/index.html?embed=1" title="Interactive 3D model of a WaterWatch station on a Hanoi embankment. Drag to rotate, scroll to zoom." allow="fullscreen"></iframe>
+        <button class="station-tour" id="stationTour" type="button" aria-label="Play tour" aria-controls="hotList stationFrame" data-nocount>
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <path class="station-tour-play" d="M7 4v16l13-8z"/>
+            <path class="station-tour-pause" d="M6 5h4v14H6zm8 0h4v14h-4z"/>
+          </svg>
+        </button>
       </div>
       <div class="station-description">
         <div class="head reveal" style="margin-bottom:20px"><p class="kicker">Inside a station</p><h2>Built for a dirty, flooding outfall</h2></div>
         <p class="figcap" style="margin:0 0 12px"><b>Figure 5.</b> Interactive 3D station model (P3). Pick a numbered part; the model follows the simulator in Figure 6.</p>
-        <div class="station-tourbar" data-nocount>
-          <button class="btn ghost station-tour" id="stationTour" type="button" aria-controls="hotList stationFrame">Play tour</button>
-          <p class="station-tour-status none" id="stationTourStatus" role="status">No part selected</p>
-        </div>
         <div class="hot-list" id="hotList">
           <button type="button" data-h="0" aria-pressed="false"><i>1</i><span><b>Solar panel and battery</b>20 W solar power; no mains needed.</span></button>
           <button type="button" data-h="1" aria-pressed="false"><i>2</i><span><b>Control box</b>ESP32 with 4G; stores readings offline if the network drops.</span></button>
@@ -193,15 +195,39 @@
     <div class="wrap">
       <div class="head reveal"><p class="kicker">Testing</p><h2>Does it catch a discharge, and only a real one?</h2><p class="lede">Ten automated runs per scenario on the simulated station and phone (Figures 6–7), 2 December 2026, with the verified, latched alert rule.</p></div>
       <p class="cap" style="margin:0 0 12px"><b>Table 3.</b> P1 simulator test results, 2 December 2026 (Appendix D1).</p>
-      <div class="scen">
-        <div class="card reveal"><b>Normal water, 5 minutes</b><p>Expected: no alert, map stays green.</p><span class="res">10/10 · no alert in 5 minutes</span></div>
-        <div class="card reveal d1"><b>Sudden discharge</b><p>Expected: alert after 3 bad readings, kept on the phone.</p><span class="res">10/10 · phone warned in 5.3–5.5 s; still on 6 s later</span></div>
-        <div class="card reveal d2"><b>Single false spike</b><p>Expected: no alert.</p><span class="res">10/10 · count reached 1/3, then reset</span></div>
-        <div class="card reveal d3"><b>Return to normal</b><p>Expected: alert held until 3 clean readings, then all clear.</p><span class="res">10/10 · all clear 13.9–16 s after the discharge stopped</span></div>
+      <div class="testing-scenarios">
+        <div class="testing-scenario">
+          <div><h3>Normal water, 5 minutes</h3><p>Expected: no alert, map stays green.</p></div>
+          <div class="testing-result">
+            <div class="testing-result-summary"><p>no alert in 5 minutes</p><strong>10/10 passed</strong></div>
+            <meter value="10" max="10" aria-hidden="true"></meter>
+          </div>
+        </div>
+        <div class="testing-scenario">
+          <div><h3>Sudden discharge</h3><p>Expected: alert after 3 bad readings, kept on the phone.</p></div>
+          <div class="testing-result">
+            <div class="testing-result-summary"><p>phone warned in 5.3–5.5 s; still on 6 s later</p><strong>10/10 passed</strong></div>
+            <meter value="10" max="10" aria-hidden="true"></meter>
+          </div>
+        </div>
+        <div class="testing-scenario">
+          <div><h3>Single false spike</h3><p>Expected: no alert.</p></div>
+          <div class="testing-result">
+            <div class="testing-result-summary"><p>count reached 1/3, then reset</p><strong>10/10 passed</strong></div>
+            <meter value="10" max="10" aria-hidden="true"></meter>
+          </div>
+        </div>
+        <div class="testing-scenario">
+          <div><h3>Return to normal</h3><p>Expected: alert held until 3 clean readings, then all clear.</p></div>
+          <div class="testing-result">
+            <div class="testing-result-summary"><p>all clear 13.9–16 s after the discharge stopped</p><strong>10/10 passed</strong></div>
+            <meter value="10" max="10" aria-hidden="true"></meter>
+          </div>
+        </div>
       </div>
-      <div class="grid2" style="margin-top:20px;align-items:stretch">
-        <div class="card reveal"><h3>Feedback and changes</h3><ul class="fbl"><li><b>Fixed turbidity limit alarms on a polluted river</b>Baseline rule (P1)</li><li><b>App: too much text, one colour</b>Three pages, logo colours (P2)</li><li><b>Labels hid the 3D station</b>Numbered markers (P3)</li></ul></div>
-        <div class="note reveal d1"><b>Limitation</b><p>The simulator tests detection and alert logic, not sensor accuracy in real water. Oxygen probes need frequent calibration, and real outfalls bring fouling and floods, so a field pilot comes first. A station shows when and at which outfall polluted water leaves the drain; it cannot name the household or factory responsible, which needs upstream inspection and laboratory samples.</p></div>
+      <div class="testing-notes">
+        <section><h3>Feedback and changes</h3><ul><li><b>Fixed turbidity limit alarms on a polluted river</b><br>Baseline rule (P1)</li><li><b>App: too much text, one colour</b><br>Three pages, logo colours (P2)</li><li><b>Labels hid the 3D station</b><br>Numbered markers (P3)</li></ul></section>
+        <section><h3>Limitation</h3><p>The simulator tests detection and alert logic, not sensor accuracy in real water. Oxygen probes need frequent calibration, and real outfalls bring fouling and floods, so a field pilot comes first. A station shows when and at which outfall polluted water leaves the drain; it cannot name the household or factory responsible, which needs upstream inspection and laboratory samples.</p></section>
       </div>
     </div>
   </section>

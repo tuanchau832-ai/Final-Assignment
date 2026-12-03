@@ -34,9 +34,6 @@
 
 /* ---------- criteria: numbered sectors and matching key ---------- */
 .criteria-chart .sector-num{font:800 17px/1 var(--sans)}
-.criteria-chart .sector-weight{font:700 10.5px/1 var(--sans)}
-.criterion-marker{display:inline-grid;place-items:center;width:28px;height:28px;font:800 14px/1 var(--sans);color:#08131f}
-.criterion-marker::before{content:attr(data-n)}
 
 @media (max-width:959.98px){.score-hint{display:block}}
 @media (max-width:479.98px){
@@ -46,18 +43,13 @@
   .raw-scores td p{font-size:15px;line-height:1.45}
 }
 
-/* ---------- station tour ---------- */
-.station-tourbar{display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;margin:0 0 16px}
-.station-tourbar .station-tour{margin:0}
-#p-solution .station-tour-status{position:static;width:auto;height:auto;clip-path:none;overflow:visible;margin:0;font:700 14.5px/1.4 var(--sans);color:var(--ink)}
-#p-solution .station-tour-status.none{font-weight:500;color:var(--ink-2)}
+/* ---------- mobile station layout ---------- */
 @media (max-width:719.98px){
   #p-solution:not(.livedemo) .station{display:grid;grid-template-columns:minmax(0,1fr);gap:0}
   #p-solution:not(.livedemo) .station-description{display:contents}
   #p-solution:not(.livedemo) .station-description>.head{order:1}
   #p-solution:not(.livedemo) .station-description>.figcap{order:2}
   #p-solution:not(.livedemo) .station>.fig{order:3}
-  #p-solution:not(.livedemo) .station-tourbar{order:4;margin:12px 0}
   #p-solution:not(.livedemo) #hotList{order:5}
   .prototype-position{white-space:normal}
 }

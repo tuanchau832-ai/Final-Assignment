@@ -58,11 +58,14 @@
   gap: clamp(20px, 3vw, 40px);
 }
 
+.operation-role,
+.maintenance-schedule { text-align: center; }
+
 .operation-role svg {
   display: block;
   width: 48px;
   height: 48px;
-  margin-bottom: 14px;
+  margin: 0 auto 14px;
   color: var(--blue-ink);
   fill: none;
   stroke: currentColor;
@@ -97,11 +100,18 @@
 }
 
 .maintenance-facts .num {
-  color: var(--blue-ink);
-  font-size: clamp(28px, 3vw, 40px);
+  color: var(--lime-ink);
+  font-size: clamp(36px, 4.8vw, 60px);
 }
 
-.maintenance-schedule .cap { max-width: 100ch; }
+.maintenance-schedule .cap {
+  max-width: 100ch;
+  margin-inline: auto;
+}
+
+#implementation-cost .prose,
+#implementation-journey .head,
+#implementation-journey .lede { max-width: none; }
 
 .cost-headlines,
 .cost-followup {
@@ -223,27 +233,24 @@
 
 .risk-exchange {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.13fr);
-  align-items: start;
-  gap: 14px clamp(18px, 5vw, 64px);
+  gap: 8px;
 }
 
 .risk-bubble {
-  padding: 14px clamp(14px, 2vw, 22px);
-  border: 1px solid var(--line);
-  background: var(--surface);
+  max-width: min(78%, 580px);
+  padding: 10px clamp(12px, 1.5vw, 18px);
 }
 
 .risk-concern {
-  border-radius: 16px 16px 16px 3px;
-  border-color: color-mix(in srgb, var(--blue-ink) 38%, var(--line));
+  justify-self: start;
+  border-radius: 12px 12px 12px 3px;
+  background: color-mix(in srgb, var(--blue) 9%, var(--surface));
 }
 
 .risk-reply {
-  margin-top: 18px;
-  border-radius: 16px 16px 3px 16px;
-  border-color: color-mix(in srgb, var(--teal-ink) 38%, var(--line));
-  background: color-mix(in srgb, var(--teal) 9%, var(--surface));
+  justify-self: end;
+  border-radius: 12px 12px 3px 12px;
+  background: color-mix(in srgb, var(--teal-ink) 9%, var(--surface));
 }
 
 .risk-speaker {
@@ -262,47 +269,68 @@
 }
 
 .risk-assessment strong { color: var(--coral-ink); }
-.risk-reply-body { position: relative; }
 
-@media (prefers-reduced-motion: no-preference) {
-  .risk-reply.has-typed .risk-reply-body > p {
-    animation: risk-reply-appear .58s ease both;
+@media screen and (prefers-reduced-motion: no-preference) {
+  .risk-bubble:not(.risk-pending) { transition: opacity .28s ease-out, transform .28s ease-out; }
+
+  .risk-bubble.risk-pending:not(:focus-within) {
+    opacity: 0;
+    transform: translateY(8px);
   }
 
-  .risk-reply.has-typed .risk-reply-body::before {
-    content: "";
-    position: absolute;
-    top: .7em;
-    left: 0;
-    width: .34em;
-    height: .34em;
-    border-radius: 50%;
-    color: var(--teal-ink);
-    background: currentColor;
-    box-shadow: .62em 0 currentColor, 1.24em 0 currentColor;
-    pointer-events: none;
-    animation: risk-typing-cue .58s ease both;
-  }
-
-  /* Show focused citations at once without restarting the scroll animation on blur. */
-  .risk-reply:focus-within .risk-reply-body > p { opacity: 1 !important; }
-  .risk-reply:focus-within .risk-reply-body::before { visibility: hidden; }
-
-  @keyframes risk-reply-appear {
-    0%, 68% { opacity: 0; }
-    100% { opacity: 1; }
-  }
-
-  @keyframes risk-typing-cue {
-    0%, 55% { opacity: 1; }
-    32% { opacity: .4; }
-    68%, 100% { opacity: 0; }
-  }
+  .risk-bubble:focus-within { transition: none; }
 }
 
 .life-cycle {
-  max-width: 1020px;
   margin: 0;
+}
+
+.life-cycle-body {
+  display: grid;
+  grid-template-columns: clamp(160px, 20vw, 240px) minmax(0, 1fr);
+  align-items: start;
+  gap: clamp(20px, 4vw, 52px);
+}
+
+.life-chart {
+  display: grid;
+  width: min(100%, 240px);
+  aspect-ratio: 1;
+  justify-self: center;
+}
+
+.life-segment {
+  grid-area: 1 / 1;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+  pointer-events: none;
+}
+
+.life-segment svg { display: block; width: 100%; height: 100%; }
+.life-segment path { fill: none; }
+
+.life-segment-arc {
+  stroke: color-mix(in srgb, var(--blue-ink) 80%, var(--surface));
+  stroke-width: 19;
+  pointer-events: stroke;
+}
+
+.life-segment-outline { stroke-width: 25; }
+.life-segment:hover .life-segment-arc { stroke: var(--blue-ink); }
+.life-segment[aria-pressed="true"] .life-segment-arc { stroke: var(--lime-ink); }
+.life-segment[aria-pressed="true"] .life-segment-outline { stroke: var(--ink); }
+.life-segment:focus-visible { outline: none; }
+.life-segment:focus-visible .life-segment-outline {
+  stroke: var(--focus);
+  stroke-dasharray: 2.5 1.5;
+}
+
+@media (forced-colors: active) {
+  .life-segment-arc { stroke: ButtonText; }
+  .life-segment[aria-pressed="true"] .life-segment-arc { stroke: Highlight; }
+  .life-segment:is([aria-pressed="true"], :focus-visible) .life-segment-outline { stroke: ButtonText; }
 }
 
 .life-tabs {
@@ -389,17 +417,17 @@
   }
 
   .cost-headlines,
-  .cost-followup { grid-template-columns: minmax(0, 1fr); }
+  .cost-followup,
+  .life-cycle-body { grid-template-columns: minmax(0, 1fr); }
+
+  .life-chart { width: min(100%, 190px); }
 }
 
 @media (max-width: 560px) {
   .operation-roles,
   .maintenance-facts,
   .recommendations,
-  .risk-exchange,
   .life-details dl > div { grid-template-columns: minmax(0, 1fr); }
 
   .risk-bubble { max-width: 94%; }
-  .risk-concern { justify-self: start; }
-  .risk-reply { justify-self: end; margin-top: 0; }
 }

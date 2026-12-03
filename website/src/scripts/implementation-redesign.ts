@@ -1,10 +1,42 @@
 import { LIFE } from '../content/data';
 
+function createLifeSegment(index: number, label: string, panelId: string) {
+  const button = document.createElement('button');
+  button.type = 'button';
+  button.className = 'life-segment';
+  button.setAttribute('aria-label', label);
+  button.setAttribute('aria-controls', panelId);
+
+  const svgNS = 'http://www.w3.org/2000/svg';
+  const svg = document.createElementNS(svgNS, 'svg');
+  svg.setAttribute('viewBox', '0 0 100 100');
+  svg.setAttribute('aria-hidden', 'true');
+  svg.setAttribute('focusable', 'false');
+
+  const radius = 37;
+  const fullTurn = 2 * Math.PI;
+  const span = fullTurn / LIFE.length;
+  const centerAngle = -Math.PI / 2 + index * span;
+  const halfArc = (span - fullTurn / 45) / 2;
+  const point = (angle: number) => `${50 + radius * Math.cos(angle)} ${50 + radius * Math.sin(angle)}`;
+  const arc = document.createElementNS(svgNS, 'path');
+  arc.setAttribute('d', `M ${point(centerAngle - halfArc)} A ${radius} ${radius} 0 0 1 ${point(centerAngle + halfArc)}`);
+
+  const outline = arc.cloneNode() as SVGPathElement;
+  outline.setAttribute('class', 'life-segment-outline');
+  arc.setAttribute('class', 'life-segment-arc');
+  svg.append(outline, arc);
+  button.append(svg);
+  return button;
+}
+
 function initLifeCycle() {
+  const chart = document.querySelector('.life-chart');
   const tabList = document.getElementById('stageBtns');
   const details = document.getElementById('stage');
-  if (!tabList || !details) return;
+  if (!chart || !tabList || !details) return;
 
+  const segments: HTMLButtonElement[] = [];
   const tabs: HTMLButtonElement[] = [];
   const panels: HTMLElement[] = [];
 
@@ -34,7 +66,10 @@ function initLifeCycle() {
     }
     panel.append(list);
 
+    const segment = createLifeSegment(index, k, panel.id);
+    segment.addEventListener('click', () => selectStage(index));
     tab.addEventListener('click', () => selectStage(index));
+    segments.push(segment);
     tabs.push(tab);
     panels.push(panel);
   });
@@ -44,6 +79,7 @@ function initLifeCycle() {
       const selected = position === index;
       tab.setAttribute('aria-selected', String(selected));
       tab.tabIndex = selected ? 0 : -1;
+      segments[position].setAttribute('aria-pressed', String(selected));
       panels[position].hidden = !selected;
     });
     current.textContent = `Stage ${index + 1} of ${tabs.length} · ${LIFE[index].k}`;
@@ -91,27 +127,34 @@ function initLifeCycle() {
     tabs[next].focus();
   });
 
+  chart.replaceChildren(...segments);
   tabList.replaceChildren(...tabs);
   details.replaceChildren(...panels);
   selectStage(0);
   cues();
 }
 
-function initRiskTyping() {
+function initRiskReveal() {
   if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
 
+  const reveal = (bubble: Element) => {
+    bubble.classList.remove('risk-pending');
+    observer.unobserve(bubble);
+  };
   const observer = new IntersectionObserver((entries) => {
     for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      entry.target.classList.add('has-typed');
-      observer.unobserve(entry.target);
+      if (entry.isIntersecting) reveal(entry.target);
     }
-  }, { threshold: 0.35 });
+  }, { threshold: 0.12 });
 
-  document.querySelectorAll('#implementation-risks .risk-reply').forEach((reply) => observer.observe(reply));
+  document.querySelectorAll('#implementation-risks .risk-bubble').forEach((bubble) => {
+    bubble.addEventListener('focusin', () => reveal(bubble), { once: true });
+    bubble.classList.add('risk-pending');
+    observer.observe(bubble);
+  });
 }
 
 export function initImplementationRedesign(): void {
   initLifeCycle();
-  initRiskTyping();
+  initRiskReveal();
 }

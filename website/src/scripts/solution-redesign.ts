@@ -7,6 +7,16 @@ function showSlide(carousel: HTMLElement, slides: HTMLElement[], index: number) 
   if (position) position.textContent = `P${current + 1} of ${slides.length}${name ? ` · ${name}` : ''}`;
 }
 
+export function initDetailedDesignGlow() {
+  const flow = document.querySelector('#solution-how .flow');
+  if (!flow) return;
+
+  const observer = new IntersectionObserver(([entry]) => {
+    flow.classList.toggle('is-in-view', entry.intersectionRatio >= .01);
+  }, { threshold: .01 });
+  observer.observe(flow);
+}
+
 export function revealPrototypeContaining(target: Element | null) {
   const slide = target?.closest<HTMLElement>('.prototype-slide[hidden]');
   const carousel = slide?.closest<HTMLElement>('.prototype-carousel');
@@ -49,7 +59,6 @@ const PART_DURATION = 3200;
 export function initStationTour(frame: HTMLIFrameElement | null) {
   const toggle = document.querySelector<HTMLButtonElement>('#stationTour');
   const parts = [...document.querySelectorAll<HTMLButtonElement>('#hotList button')];
-  const status = document.getElementById('stationTourStatus');
   let selected: number | null = null;
   let nextPart = 0;
   let timer: number | undefined;
@@ -57,7 +66,8 @@ export function initStationTour(frame: HTMLIFrameElement | null) {
 
   function updateControl() {
     if (!toggle) return;
-    toggle.textContent = playing ? 'Pause tour' : nextPart === parts.length ? 'Replay tour' : 'Play tour';
+    toggle.classList.toggle('is-playing', playing);
+    toggle.setAttribute('aria-label', playing ? 'Pause tour' : nextPart === parts.length ? 'Replay tour' : 'Play tour');
   }
 
   function sendSelection() {
@@ -70,10 +80,6 @@ export function initStationTour(frame: HTMLIFrameElement | null) {
       part.classList.toggle('on', i === index);
       part.setAttribute('aria-pressed', String(i === index));
     });
-    if (status) {
-      status.textContent = selected === null ? 'No part selected' : `Part ${index + 1} of ${parts.length} · ${parts[index].querySelector('b')?.textContent ?? ''}`;
-      status.classList.toggle('none', selected === null);
-    }
     if (focusModel) sendSelection();
   }
 
@@ -117,7 +123,7 @@ export function initStationTour(frame: HTMLIFrameElement | null) {
     stopForNavigation() {
       if (!playing && nextPart === 0) return;
       nextPart = 0;
-      stop(); // the current part stays selected and named
+      stop(); // the current part stays selected
     },
     selectInModel(index: number) {
       selectManually(index, false);
