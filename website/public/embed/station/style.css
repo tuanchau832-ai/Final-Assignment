@@ -1,3 +1,4 @@
+@charset "utf-8";
 /* Layout: one screen, no page scroll. 3D stage on the left with a compact control dock along its bottom; detail panel docked on the right that pops new content in when a part is tapped. Phones: full-screen stage, panel becomes a bottom sheet. */
 :root{
   --bg:#E9EEEA; --paper:#FBFCFA; --ink:#17282D; --mute:#5A6A6C; --line:#C9D4CF;

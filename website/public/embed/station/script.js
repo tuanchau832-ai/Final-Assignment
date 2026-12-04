@@ -66,9 +66,9 @@ scene.background=new THREE.Color(0xBFD6E4);
 scene.fog=new THREE.Fog(0xBFD6E4,30,75);
 const camera=new THREE.PerspectiveCamera(40,1,0.05,200);
 const controls=new THREE.OrbitControls(camera,renderer.domElement);
-controls.enableDamping=true;controls.dampingFactor=.08;controls.minDistance=1.5;controls.maxDistance=30;
+controls.enableDamping=true;controls.dampingFactor=.08;controls.minDistance=1.1;controls.maxDistance=30;
 controls.minPolarAngle=0;controls.maxPolarAngle=Math.PI;controls.autoRotateSpeed=1.2;
-const HOME={pos:new THREE.Vector3(7.6,5.2,-12.4),tgt:new THREE.Vector3(0.3,0.5,-1.6)};
+const HOME={pos:new THREE.Vector3(-0.3,5.1,7.2),tgt:new THREE.Vector3(0.1,1.1,0.1)};
 camera.position.copy(HOME.pos);controls.target.copy(HOME.tgt);
 scene.add(new THREE.HemisphereLight(0xffffff,0x8a8f80,0.95));
 const sun=new THREE.DirectionalLight(0xfff4e0,.8);sun.position.set(-8,16,-10);sun.castShadow=true;
@@ -145,15 +145,85 @@ const leafA=M(0x4F7D42,{flatShading:true}),leafB=M(0x6E9E5A,{flatShading:true}),
 function tree(x,z){cyl(0.12,2.6,trunk,x,1.3,z);[[0,3.2,0,1.1,leafA],[0.6,3.0,0.3,0.8,leafB],[-0.5,3.4,-0.2,0.85,leafB],[0.1,3.9,0.1,0.75,leafA]].forEach(([dx,y,dz,r,m])=>{const s=new THREE.Mesh(new THREE.IcosahedronGeometry(r,0),m);s.position.set(x+dx,y,z+dz);s.castShadow=true;scene.add(s)})}
 [-12,-6.5,6,12,18].forEach(x=>tree(x,1.9));[-15,-8,-1,7,14].forEach(x=>tree(x,FAR-1.9));
 const poleMat2=M(0x8C8A82);
-const poles=[-9,3.5,16];poles.forEach(x=>{cyl(0.13,8,poleMat2,x,4,2.7);box(1.2,0.12,0.12,M(0x6E6C64),x,7.6,2.7)});
+const poles=[-5,3.5,16];poles.forEach(x=>{cyl(0.13,8,poleMat2,x,4,2.7);box(1.2,0.12,0.12,M(0x6E6C64),x,7.6,2.7)});
 const wireMat=new THREE.MeshBasicMaterial({color:0x222222});
 for(let i=0;i<poles.length-1;i++)for(let k=0;k<6;k++){const a=V(poles[i],7.5-k*0.07,2.7+(k-3)*0.1),b=V(poles[i+1],7.5-k*0.05,2.7+(k-3)*0.1),m=a.clone().lerp(b,.5);m.y-=0.6+k*0.12;
   scene.add(new THREE.Mesh(new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(a,m,b),24,0.012,4,false),wireMat))}
-const bikes=[];const wheelG=new THREE.TorusGeometry(0.2,0.06,8,16);
-function bike(x,z,col,dirn){const g=new THREE.Group();[-0.45,0.45].forEach(dx=>{const w=new THREE.Mesh(wheelG,M(0x1b1b1b));w.position.set(dx,0.26,0);g.add(w)});
-  box(1.1,0.3,0.32,M(col),0,0.55,0,g);box(0.3,0.6,0.34,M(0x3C4A6B),-0.05,1.05,0,g);const hd=new THREE.Mesh(new THREE.SphereGeometry(0.17,12,10),M(col===0xC0392B?0xF2C14E:0xE74C3C));hd.position.set(-0.02,1.5,0);g.add(hd);
-  g.position.set(x,0,z);g.rotation.y=dirn>0?0:Math.PI;g.userData.v=dirn*(1.2+rnd());scene.add(g);bikes.push(g)}
-bike(-6,4,0xC0392B,1);bike(4,3.9,0x2563A8,1);bike(10,6,0xE9E4D4,-1);bike(-14,6.1,0x1F7A4D,-1);bike(-2,FAR-4,0xD35400,-1);bike(8,FAR-6,0x2563A8,1);
+const bikes=[];const wheelG=new THREE.TorusGeometry(0.22,0.055,10,24),spokeMat=M(0xADB5B8,{metalness:.72,roughness:.32});
+function rodBetween(a,b,r,mat,parent,segments=8){const start=new THREE.Vector3(...a),end=new THREE.Vector3(...b),delta=end.clone().sub(start);const mesh=new THREE.Mesh(new THREE.CylinderGeometry(r,r,delta.length(),segments),mat);mesh.position.copy(start.add(end).multiplyScalar(.5));mesh.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),delta.normalize());mesh.castShadow=true;parent.add(mesh);return mesh}
+function ball(r,mat,x,y,z,parent,sx=1,sy=1,sz=1){const m=new THREE.Mesh(new THREE.SphereGeometry(r,16,12),mat);m.position.set(x,y,z);m.scale.set(sx,sy,sz);m.castShadow=true;parent.add(m);return m}
+// Capsule-like limb: a rod with rounded joints at both ends.
+function limb(a,b,r,mat,parent){rodBetween(a,b,r,mat,parent,10);ball(r,mat,...a,parent);ball(r,mat,...b,parent)}
+// Vehicles face +x; every wheel lies in the x-y plane and spins about z.
+function drive(g,x,z,speed,dirn,wheels,radius){g.position.set(x,0,z);g.rotation.y=dirn>0?0:Math.PI;Object.assign(g.userData,{v:dirn*speed,wheels,radius});scene.add(g);bikes.push(g)}
+function bike(x,z,col,dirn,speed,jacketCol,helmetCol){
+  const g=new THREE.Group(),rubber=M(0x202326,{roughness:.82}),chrome=M(0xADB5B8,{metalness:.72,roughness:.3}),frame=M(0x303A40,{metalness:.55,roughness:.38}),paint=M(col,{metalness:.28,roughness:.3}),seat=M(0x252A2D,{roughness:.7}),engine=M(0x687278,{metalness:.68,roughness:.38}),lamp=M(0xFFF0B5,{emissive:0x6B5528,roughness:.22}),tail=M(0xC83432,{emissive:0x4A0B0B,roughness:.25});
+  const wheels=[-.52,.52].map(axleX=>{
+    const w=new THREE.Group();w.position.set(axleX,.28,0);g.add(w);
+    const tire=new THREE.Mesh(wheelG,rubber);tire.castShadow=true;w.add(tire);
+    const hub=cyl(.07,.13,chrome,0,0,0,w,16);hub.rotation.x=Math.PI/2;
+    for(let i=0;i<8;i++){const a=i*Math.PI/4;rodBetween([0,0,0],[Math.cos(a)*.2,Math.sin(a)*.2,0],.01,spokeMat,w,5)}
+    const fender=new THREE.Mesh(new THREE.TorusGeometry(.3,.028,6,20,Math.PI*.7),paint);fender.rotation.z=Math.PI*.15;fender.position.set(axleX,.28,0);g.add(fender);
+    return w});
+  // frame, engine, body panels
+  [-.08,.08].forEach(s=>{rodBetween([-.52,.28,s],[-.12,.5,s],.025,frame,g);rodBetween([.52,.28,s],[.4,.82,s],.024,chrome,g)});
+  box(.3,.22,.2,engine,0,.4,0,g);
+  const exhaust=cyl(.045,.55,chrome,-.34,.3,.15,g,12);exhaust.rotation.z=Math.PI/2;
+  box(.66,.2,.24,paint,-.27,.62,0,g);box(.56,.08,.2,seat,-.22,.76,0,g);
+  box(.38,.07,.3,frame,.16,.36,0,g);
+  limb([.2,.5,0],[.38,.86,0],.09,paint,g);
+  ball(.12,paint,.41,.9,0,g,.95,.9,1.15);ball(.065,lamp,.51,.9,0,g,.55,1,1.1);
+  ball(.05,tail,-.62,.65,0,g,.6,.8,1.3);box(.02,.1,.18,M(0xF4F5F2),-.63,.52,0,g,false);
+  rodBetween([.4,.9,0],[.31,1.02,0],.03,frame,g);rodBetween([.31,1.02,-.27],[.31,1.02,.27],.018,chrome,g);
+  [-1,1].forEach(s=>{rodBetween([.31,1.02,s*.2],[.34,1.16,s*.29],.008,chrome,g);ball(.04,chrome,.34,1.17,s*.29,g,.5,.8,1.2);rodBetween([.31,1.02,s*.2],[.31,1.02,s*.28],.027,seat,g)});
+  // rider: seated hips, leaning torso, bent knees and elbows
+  const jacket=M(jacketCol,{roughness:.82}),pants=M(0x2B3442,{roughness:.85}),skin=M(0xD9A57C,{roughness:.75}),shoe=M(0x1B1C1E,{roughness:.6}),helmet=M(helmetCol,{metalness:.15,roughness:.28});
+  limb([-.24,.87,0],[-.1,1.2,0],.12,jacket,g);ball(.115,pants,-.24,.86,0,g,1.1,.85,1.1);
+  limb([-.1,1.22,-.09],[-.08,1.22,.09],.085,jacket,g);
+  rodBetween([-.07,1.3,0],[-.04,1.39,0],.045,skin,g);
+  ball(.11,skin,-.02,1.45,0,g);
+  const shell=new THREE.Mesh(new THREE.SphereGeometry(.135,18,12,0,Math.PI*2,0,Math.PI*.56),helmet);shell.position.set(-.03,1.475,0);shell.rotation.z=.12;shell.castShadow=true;g.add(shell);
+  box(.07,.045,.17,M(0x26373C,{metalness:.35,roughness:.2}),.08,1.475,0,g,false);
+  [-1,1].forEach(s=>{
+    limb([-.08,1.22,s*.15],[.07,1.02,s*.22],.045,jacket,g);limb([.07,1.02,s*.22],[.29,1.03,s*.23],.038,jacket,g);ball(.038,skin,.31,1.03,s*.23,g);
+    limb([-.22,.84,s*.1],[.12,.77,s*.15],.065,pants,g);limb([.12,.77,s*.15],[.17,.43,s*.17],.05,pants,g);
+    box(.17,.065,.085,shoe,.21,.39,s*.17,g);
+  });
+  drive(g,x,z,speed,dirn,wheels,.275);
+}
+const carGlass=M(0x2C4450,{metalness:.55,roughness:.18});
+function carShell(points,width,mat,parent){const s=new THREE.Shape();points.forEach(([x,y],i)=>i?s.lineTo(x,y):s.moveTo(x,y));s.closePath();
+  const geo=new THREE.ExtrudeGeometry(s,{depth:width-.1,bevelEnabled:true,bevelThickness:.05,bevelSize:.045,bevelSegments:3});geo.translate(0,0,-(width-.1)/2);
+  const m=new THREE.Mesh(geo,mat);m.castShadow=true;m.receiveShadow=true;parent.add(m);return m}
+function car(x,z,col,dirn,speed){
+  const g=new THREE.Group(),paint=M(col,{metalness:.42,roughness:.28}),trim=M(0x23282C,{roughness:.65}),rim=M(0xC7CDD1,{metalness:.75,roughness:.28}),tyre=M(0x1D1F21,{roughness:.85}),lamp=M(0xFFF4C8,{emissive:0x7A6530,roughness:.2}),tail=M(0xC83432,{emissive:0x560D0D,roughness:.25});
+  carShell([[-1.55,.28],[1.55,.28],[1.6,.55],[1.45,.7],[.7,.8],[-1.15,.82],[-1.56,.74],[-1.6,.45]],1.4,paint,g);
+  carShell([[-1.05,.82],[.72,.8],[.28,1.27],[-.68,1.29]],1.24,carGlass,g);
+  carShell([[-.7,1.28],[.28,1.26],[.17,1.36],[-.58,1.37]],1.26,paint,g);
+  [-1,1].forEach(s=>{
+    rodBetween([-.2,.82,s*.64],[-.2,1.3,s*.64],.032,paint,g);
+    box(.12,.1,.16,paint,.62,.9,s*.77,g);
+    box(.14,.025,.02,rim,-.42,.69,s*.705,g,false);box(.14,.025,.02,rim,.24,.69,s*.705,g,false);
+    box(.06,.11,.28,lamp,1.61,.55,s*.44,g,false);box(.06,.11,.28,tail,-1.62,.6,s*.44,g,false);
+  });
+  box(.08,.12,.5,trim,1.62,.43,0,g,false);
+  [1.63,-1.65].forEach(px=>box(.02,.1,.34,M(0xF4F5F2),px,px>0?.32:.45,0,g,false));
+  [1.58,-1.6].forEach(px=>box(.1,.1,1.34,trim,px,.3,0,g));
+  const wheels=[];
+  [-1.02,1.02].forEach(wx=>[-1,1].forEach(s=>{
+    const arch=new THREE.Mesh(new THREE.CircleGeometry(.36,24,0,Math.PI),trim);arch.position.set(wx,.29,s*.708);if(s<0)arch.rotation.y=Math.PI;g.add(arch);
+    const w=new THREE.Group();w.position.set(wx,.3,s*.69);g.add(w);
+    const t=cyl(.3,.2,tyre,0,0,0,w,24);t.rotation.x=Math.PI/2;
+    const r=cyl(.17,.215,rim,0,0,0,w,20);r.rotation.x=Math.PI/2;
+    for(let i=0;i<3;i++){const sp=box(.3,.035,.225,trim,0,0,0,w,false);sp.rotation.z=i*Math.PI/3}
+    const cap=cyl(.05,.235,rim,0,0,0,w,12);cap.rotation.x=Math.PI/2;
+    wheels.push(w)}));
+  drive(g,x,z,speed,dirn,wheels,.3);
+}
+// Right-hand traffic: +x uses the lane at higher z. One speed per lane keeps vehicles from overlapping.
+car(-9,4.05,0xC9CED2,-1,1.5);bike(1.2,3.75,0x2563A8,-1,1.5,0x52624B,0xE9ECEB);bike(5,4.3,0xE9E4D4,-1,1.5,0x8E3B46,0x2F80C9);car(16,4.05,0x2F5D8A,-1,1.5);
+bike(-3,5.55,0xC0392B,1,1.9,0x314B66,0xD6B34D);car(6,5.98,0xB63A32,1,1.9);bike(-16,6.35,0x1F7A4D,1,1.9,0x6B5B45,0xC0392B);car(-26,5.98,0xE8E6DF,1,1.9);
+car(-2,FAR-4,0xD9A32E,1,1.7);bike(11,FAR-4.2,0xD35400,1,1.7,0x314B66,0xE9ECEB);bike(8,FAR-6,0x2563A8,-1,1.4,0x52624B,0xD6B34D);car(-12,FAR-6,0x3F4A52,-1,1.4);
 
 // ----- drain outlet -----
 const targets={};function tag(obj,id){obj.traverse(o=>{if(o.isMesh)o.userData.target=id});(targets[id]=targets[id]||[]).push(obj)}
@@ -182,38 +252,58 @@ tag(outletG,"outlet");
 // ----- the station (box hangs on the river side of the railing post) -----
 const st=new THREE.Group();scene.add(st);
 const metal=M(0x8C969F,{metalness:.5,roughness:.4});
-cyl(0.07,3.5,metal,0,1.75,0.05,st);
 const BZ=-0.33;
+// Two short posts on the embankment cap carry the cabinet and its cage.
+[-0.3,0.3].forEach(x=>{cyl(0.05,1.36,metal,x,0.8,BZ,st);box(0.2,0.05,0.22,M(0x55606a,{metalness:.55,roughness:.42}),x,0.145,BZ,st);[-0.07,0.07].forEach(dx=>[-0.08,0.08].forEach(dz=>cyl(0.014,0.025,M(0x30383d),x+dx,0.18,BZ+dz,st,10)))});
 const boxG=new THREE.Group();st.add(boxG);
-const whiteMat=M(0xF6F8FA,{roughness:.45});
+const whiteMat=M(0xF6F8FA,{roughness:.45,transparent:false,opacity:1,depthWrite:true});
 box(0.9,1.04,0.38,whiteMat,0,2.0,BZ,boxG);
 box(1.04,0.05,0.56,M(0xC3CCD3),0,2.55,BZ-0.05,boxG);
 const scr=document.createElement("canvas");scr.width=512;scr.height=316;const sctx=scr.getContext("2d");
 const scrTex=new THREE.CanvasTexture(scr);
-const screen=new THREE.Mesh(new THREE.PlaneGeometry(0.8,0.5),new THREE.MeshBasicMaterial({map:scrTex}));screen.position.set(0,2.24,BZ-0.191);screen.rotation.y=Math.PI;boxG.add(screen);
-const screenGlow=new THREE.Mesh(new THREE.PlaneGeometry(0.88,0.58),new THREE.MeshBasicMaterial({color:0xFFD447,transparent:true,opacity:0,depthWrite:false}));screenGlow.position.set(0,2.24,BZ-0.1905);screenGlow.rotation.y=Math.PI;boxG.add(screenGlow);
+const cabinetFaceZ=BZ+0.19;
+box(0.82,0.54,0.018,M(0x26343B,{roughness:.42}),0,2.24,cabinetFaceZ+0.006,boxG,false);
+const screen=new THREE.Mesh(new THREE.PlaneGeometry(0.76,0.46),new THREE.MeshBasicMaterial({map:scrTex,side:THREE.DoubleSide,depthTest:true,depthWrite:true}));screen.position.set(0,2.24,cabinetFaceZ+0.016);boxG.add(screen);
+const screenGlow=new THREE.Mesh(new THREE.PlaneGeometry(0.76,0.46),new THREE.MeshBasicMaterial({color:0xFFD447,transparent:true,opacity:0,depthWrite:false,side:THREE.DoubleSide,depthTest:true}));screenGlow.position.set(0,2.24,cabinetFaceZ+0.018);boxG.add(screenGlow);
 const led=c=>new THREE.Mesh(new THREE.CircleGeometry(0.035,16),new THREE.MeshBasicMaterial({color:c}));
 const ledG=led(0x2f9e5a),ledY=led(0x6b5a1a),ledR=led(0x5a1a1a);
-[[ledG,0.14],[ledY,0],[ledR,-0.14]].forEach(([l,x])=>{l.position.set(x,1.92,BZ-0.192);l.rotation.y=Math.PI;boxG.add(l)});
-[-0.18,0,0.18].forEach(x=>box(0.13,0.07,0.02,M(0x3A434F),x,1.72,BZ-0.195,boxG));
-box(0.2,0.08,0.24,M(0x55606a),0,1.68,-0.12,st);box(0.2,0.08,0.24,M(0x55606a),0,2.3,-0.12,st);
-cyl(0.05,0.08,M(0x222222),0.12,1.47,BZ,boxG);
+[[ledG,0.14],[ledY,0],[ledR,-0.14]].forEach(([l,x])=>{l.position.set(x,1.92,cabinetFaceZ+0.012);boxG.add(l)});
+[-0.18,0,0.18].forEach(x=>box(0.13,0.07,0.02,M(0x3A434F),x,1.72,cabinetFaceZ+0.018,boxG));
+cyl(0.068,0.1,M(0x222222),0.12,1.45,BZ,boxG);
 tag(boxG,"screen");
 // beacon
 const beaconMat=new THREE.MeshStandardMaterial({color:0xd63b3b,emissive:0x000000,roughness:.3});
 cyl(0.08,0.07,M(0x55606a),-0.26,2.59,BZ,st);
 const beacon=new THREE.Mesh(new THREE.SphereGeometry(0.085,16,10,0,Math.PI*2,0,Math.PI/2),beaconMat);beacon.position.set(-0.26,2.62,BZ);st.add(beacon);
 // antenna
-cyl(0.018,0.62,M(0x1b1f24),0.28,2.86,BZ,st,10);
-const tip=new THREE.Mesh(new THREE.SphereGeometry(0.045,12,10),M(0x1b1f24));tip.position.set(0.28,3.18,BZ);st.add(tip);
+cyl(0.018,0.76,M(0x1b1f24),0.28,2.93,BZ,st,10);
+const tip=new THREE.Mesh(new THREE.SphereGeometry(0.045,12,10),M(0x1b1f24));tip.position.set(0.28,3.32,BZ);st.add(tip);
 const rings=[0,1,2].map(i=>{const r=new THREE.Mesh(new THREE.TorusGeometry(0.15,0.012,8,40),new THREE.MeshBasicMaterial({color:0x0E8FB0,transparent:true,opacity:0,depthWrite:false}));r.rotation.x=Math.PI/2;r.position.copy(tip.position);r.userData.t=i/3;scene.add(r);return r});
-// solar panel facing the river
-box(0.12,0.1,0.12,M(0x55606a),0,3.52,0.05,st);
-const panelGrp=new THREE.Group();panelGrp.position.set(0,3.64,0.05);panelGrp.rotation.x=-0.5;st.add(panelGrp);
-box(1.1,0.04,0.72,M(0xd9dee3),0,0,0,panelGrp);
-box(1.06,0.012,0.68,M(0x2F5FB3,{roughness:.25,metalness:.3}),0,0.026,0,panelGrp);
-for(let i=1;i<4;i++)box(0.008,0.006,0.68,M(0xdfe9f1),-0.53+i*0.265,0.036,0,panelGrp,false);
-box(1.06,0.006,0.008,M(0xdfe9f1),0,0.036,0,panelGrp,false);
+// Two separated roadside bullet cameras cover the station and nearby walkway.
+const cctvHousing=M(0xDCE2E3,{metalness:.32,roughness:.42});
+const cctvDark=M(0x20292D,{metalness:.22,roughness:.3});
+const cctvGlass=M(0x257E8A,{metalness:.5,roughness:.16,emissive:0x071B20});
+const cctvRubber=M(0x30383B,{roughness:.7});
+function addCctvCamera(position,target,poleX){
+  const mount=new THREE.Group();mount.position.copy(position);scene.add(mount);
+  const head=new THREE.Group();head.position.y=.1;mount.add(head);head.lookAt(target);
+  const barrel=new THREE.Mesh(new THREE.CylinderGeometry(.105,.12,.52,24),cctvHousing);barrel.rotation.x=Math.PI/2;barrel.position.z=.055;barrel.castShadow=true;head.add(barrel);
+  const rear=new THREE.Mesh(new THREE.SphereGeometry(.11,16,10),cctvDark);rear.scale.set(1,1,.42);rear.position.z=-.19;head.add(rear);
+  const bezel=new THREE.Mesh(new THREE.CylinderGeometry(.125,.125,.05,24),cctvDark);bezel.rotation.x=Math.PI/2;bezel.position.z=.31;head.add(bezel);
+  const lens=new THREE.Mesh(new THREE.CylinderGeometry(.084,.084,.022,24),cctvGlass);lens.rotation.x=Math.PI/2;lens.position.z=.347;head.add(lens);
+  const lensRing=new THREE.Mesh(new THREE.TorusGeometry(.087,.012,8,24),cctvRubber);lensRing.position.z=.361;head.add(lensRing);
+  const irMat=M(0x9E3833,{emissive:0x300706,roughness:.35});
+  for(let i=0;i<8;i++){const a=i*Math.PI/4;const ir=new THREE.Mesh(new THREE.SphereGeometry(.011,8,6),irMat);ir.position.set(Math.cos(a)*.104,Math.sin(a)*.104,.356);head.add(ir)}
+  box(.28,.045,.36,cctvHousing,0,.13,.025,head,false);
+  box(.31,.03,.39,cctvDark,0,.105,.025,head,false);
+  box(.1,.11,.08,cctvHousing,0,-.12,-.04,mount,false);
+  box(.06,.12,.06,cctvDark,0,-.21,-.04,mount,false);
+  const armMid=(poleX+position.x)/2;
+  box(Math.abs(position.x-poleX)+.12,.06,.065,metal,armMid,position.y-.06,position.z,scene,false);
+  return mount;
+}
+addCctvCamera(V(-4.55,4.3,2.7),V(-0.45,1.55,0.25),-5);
+addCctvCamera(V(3.95,4.3,2.7),V(0.25,1.55,0.25),3.5);
 // cable: box -> down outside the railing -> down the wall -> probe
 const cablePts=[V(0.12,1.43,BZ),V(0.12,0.4,BZ),V(0.15,0.14,NEAR-0.03),V(0.3,-0.2,NEAR-0.06),V(0.32,-1.1,NEAR-0.06),V(0.42,-1.4,NEAR-0.55),V(0.42,-1.67,NEAR-0.72)];
 const cableCurve=new THREE.CatmullRomCurve3(cablePts,false,"catmullrom",0.2);
@@ -233,6 +323,7 @@ const plateC=document.createElement("canvas");plateC.width=256;plateC.height=200
 const plateTex=new THREE.CanvasTexture(plateC);
 const plate=new THREE.Mesh(new THREE.PlaneGeometry(0.34,0.27),new THREE.MeshBasicMaterial({map:plateTex}));plate.position.set(0.78,1.75,BZ+0.032);st.add(plate);
 box(0.37,0.3,0.03,M(0x55606a),0.78,1.75,BZ+0.012,st);
+box(0.16,0.05,0.025,metal,0.52,1.75,BZ+0.012,st);
 // Separate protective cage around the cabinet; the antenna passes through a roof slot.
 const guard=new THREE.Group();st.add(guard);
 const guardSize={width:1.5,height:1.5,depth:1.0,centerX:0.23,centerY:2.0,centerZ:BZ};
@@ -262,8 +353,24 @@ box(rail,guardDoorHeight,rail,guardDoorTrim,guardDoorWidth-rail/2,0,0.008,guardD
 box(guardDoorWidth,rail,rail,guardDoorTrim,guardDoorWidth/2,guardDoorHeight/2-rail/2,0.008,guardDoorPivot,false);
 box(guardDoorWidth,rail,rail,guardDoorTrim,guardDoorWidth/2,-guardDoorHeight/2+rail/2,0.008,guardDoorPivot,false);
 [-0.52,0.52].forEach(y=>cyl(0.028,0.12,guardDoorTrim,rail/2,y,0.01,guardDoorPivot,12));
-box(0.035,0.2,0.035,guardDoorTrim,guardDoorWidth-0.09,0,0.045,guardDoorPivot,false);
-box(0.13,0.035,0.045,guardDoorTrim,guardDoorWidth-0.09,0.04,0.045,guardDoorPivot,false);
+const lockBodyMat=M(0xB7C0C2,{metalness:.78,roughness:.27});
+const lockEdgeMat=M(0x303A3E,{metalness:.56,roughness:.32});
+const stileX=guardDoorWidth-rail/2;
+box(0.028,0.2,0.022,lockEdgeMat,stileX,0.24,0.065,guardDoorPivot,false);
+[0.16,0.32].forEach(y=>box(0.022,0.022,0.035,lockEdgeMat,stileX,y,0.042,guardDoorPivot,false));
+const lockY=-0.06,postX=gx1-rail/2,haspZ=gz1+0.013;
+// hasp strap: screwed to the door stile, folded across the gap onto the post
+box(0.125,0.065,0.012,lockBodyMat,guardDoorWidth+0.001,lockY,0.0375,guardDoorPivot,false);
+[-0.018,0.018].forEach(dy=>{const s=cyl(0.008,0.008,lockEdgeMat,stileX-0.008,lockY+dy,0.047,guardDoorPivot,10);s.rotation.x=Math.PI/2});
+// staple on the fixed post passes through the strap; the padlock hangs from it
+const staplY=gy+lockY;
+box(0.042,0.095,0.012,lockEdgeMat,postX,staplY,gz1+0.001,guard,false);
+box(0.012,0.032,0.044,lockBodyMat,postX,staplY,haspZ+0.025,guard,false);
+const lockZ=haspZ+0.031;
+const shackle=new THREE.Mesh(new THREE.TorusGeometry(0.027,0.007,8,20,Math.PI),lockBodyMat);shackle.position.set(postX,staplY-0.027,lockZ);guard.add(shackle);
+[-0.027,0.027].forEach(dx=>rodBetween([postX+dx,staplY-0.027,lockZ],[postX+dx,staplY-0.062,lockZ],0.007,lockBodyMat,guard,8));
+box(0.088,0.078,0.034,M(0xC9A24B,{metalness:.7,roughness:.32}),postX,staplY-0.097,lockZ,guard,false);
+const keyhole=cyl(0.009,0.006,lockEdgeMat,postX,staplY-0.097,lockZ+0.019,guard,12);keyhole.rotation.x=Math.PI/2;
 const guardDoorHit=new THREE.Mesh(new THREE.PlaneGeometry(guardDoorWidth,guardDoorHeight),new THREE.MeshBasicMaterial({transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));
 guardDoorHit.position.set(guardDoorWidth/2,0,0.065);guardDoorHit.userData.target="guard-door";guardDoorPivot.add(guardDoorHit);
 let guardDoorTarget=0;
@@ -307,6 +414,17 @@ addAntennaSlotGasket(guardSize.depth-rail*2,roofY+0.004);
 addAntennaSlotGasket(canopyDepth,canopyY+0.018);
 const antennaSeal=new THREE.Mesh(new THREE.TorusGeometry(0.026,0.008,10,32),antennaGasketMat);
 antennaSeal.rotation.x=Math.PI/2;antennaSeal.position.set(antennaX,canopyY+0.03,gz);guard.add(antennaSeal);
+box(guardSize.width,rail,0.09,guardFrame,gx,gy0+rail/2,gz,guard,false);
+// Two solar modules sit directly on the canopy, one each side of the antenna slot.
+const solarY=canopyY+0.15,solarDepth=1.0,solarTilt=0.16;
+const solarCell=M(0x2F5FB3,{roughness:.25,metalness:.3}),solarLine=M(0xdfe9f1);
+[[-0.21,0.8],[0.72,0.7]].forEach(([x,w])=>{
+  const g=new THREE.Group();g.position.set(x,solarY,gz);g.rotation.x=solarTilt;guard.add(g);
+  box(w,0.035,solarDepth,M(0xd9dee3),0,0,0,g);box(w-0.04,0.012,solarDepth-0.04,solarCell,0,0.022,0,g);
+  for(let i=1;i<3;i++)box(0.008,0.006,solarDepth-0.04,solarLine,-w/2+i*w/3,0.031,0,g,false);
+  for(let i=1;i<4;i++)box(w-0.04,0.006,0.008,solarLine,0,0.031,-solarDepth/2+i*solarDepth/4,g,false);
+  [-w/2+0.07,w/2-0.07].forEach(dx=>[-0.4,0.4].forEach(dz=>{const top=solarY-dz*Math.sin(solarTilt),base=canopyY-dz*Math.sin(-0.045);box(0.035,top-base,0.035,guardFrame,x+dx,(top+base)/2,gz+dz,guard,false)}));
+});
 // flood line: dashed teal band on the wall face, well below the box
 const FLOOD_Y=-0.8;for(let i=-9;i<=9;i++)box(0.3,0.05,0.02,new THREE.MeshBasicMaterial({color:0x2aa8c4}),i*0.4,FLOOD_Y,NEAR-0.012,null,false);
 /* ================= readings ================= */
@@ -368,14 +486,23 @@ function showPanel(animate){
 function setStep(n){step=n;pbody.querySelectorAll("[data-step]").forEach(b=>b.setAttribute("aria-expanded",+b.dataset.step===n));
   if(n===1&&level<45){animateLevel(45)}
   if(n===4&&level<80&&playing){animateLevel(85)}
-  const foc={1:[V(0.1,-1.6,-1.0),V(3.2,0.2,-5.6)],2:[V(0.4,-1.8,-1.1),V(2.4,-0.6,-4.2)],3:[V(0.25,0.2,-0.4),V(4.2,1.6,-5.4)],4:[V(0,2.15,-0.4),V(1.6,2.6,-3.2)],5:[V(0.1,2.2,-0.3),V(5.5,4.2,-7.2)]}[n];
+  const foc={1:[V(0.1,-1.6,-1.0),V(3.2,0.2,-5.6)],2:[V(0.4,-1.8,-1.1),V(2.4,-0.6,-4.2)],3:[V(0.25,0.2,-0.4),V(4.2,1.6,-5.4)],4:[V(0.2,2.15,-0.2),V(1.45,2.42,2.1)],5:[V(0.2,2.5,-0.33),V(2.4,2.55,3.8)]}[n];
   if(foc)flyTo(foc[1],foc[0])}
 function select(v){
   const part=v==="screen"?1:v==="outlet"?2:-1;
   if(EMBED&&part>=0){focusPart(part);say(part);return}
   say(part);stopPlay();view=v;step=v==="outlet"?1:0;showPanel(true);openSheet();
-  if(v==="screen")flyTo(V(1.5,2.5,-3.4),V(0,2.1,-0.4));else if(v==="outlet")setStep(1);else flyTo(HOME.pos,HOME.tgt)}
-const FOCI=[[V(3.2,5.2,-3.8),V(0,3.5,0.05)],[V(1.5,2.5,-3.4),V(0,2.1,-0.4)],[V(2.4,-0.6,-4.2),V(0.4,-1.8,-1.1)],[V(5.0,1.0,-6.4),V(0.3,-0.3,-0.4)],[V(1.9,2.0,-2.7),V(0.78,1.75,BZ)]];
+  if(v==="screen")flyTo(...screenShot());else if(v==="outlet")setStep(1);else flyTo(HOME.pos,HOME.tgt)}
+/* Close, near head-on view of the screen; backs off on narrow stages so the full width still fits. */
+function screenShot(){const h=stage.clientHeight||1,part=(q,max)=>{const e=document.querySelector(q);return Math.min(max,(e?e.offsetHeight:0)/h)},f=part(".dock",.5),top=part(".titlebar",.2),k=2*Math.tan(camera.fov*Math.PI/360);
+  const d=Math.max(1.25,0.95/(k*camera.aspect),0.56/(k*(1-f-top))),tgt=V(0,2.21-(f-top)/2*k*d,BZ+0.2);return [V(0.08,0.15,1).normalize().multiplyScalar(d).add(tgt),tgt]}
+const FOCI=[
+  [V(-0.6,4.5,2.3),V(0.23,3.0,BZ)],
+  [V(0.35,2.75,4.2),V(0,2.15,BZ+0.19)],
+  [V(1.4,-0.35,1.9),V(0.4,-1.8,NEAR-0.7)],
+  [V(1.8,1.2,2.7),V(1.6,FLOOD_Y,NEAR-0.012)],
+  [V(0.95,2.1,2.7),V(0.78,1.75,gz1+0.03)]
+];
 function say(part){try{if(window.parent!==window)window.parent.postMessage({type:"station-part",part},"*")}catch(e){}}
 function openSheet(){panel.classList.add("open")}
 $("closeBtn").onclick=()=>panel.classList.remove("open");
@@ -403,19 +530,34 @@ $("discharge").addEventListener("input",e=>{level=+e.target.value;render()});
 function mk(id,n,key){const b=document.createElement("button");b.className="hot";b.id=id;b.innerHTML=`${n}<span class="lbl"></span>`;b.dataset.key=key;stage.appendChild(b);return b}
 const hot1=mk("hot1","1","m1"),hot2=mk("hot2","2","m2");
 hot1.onclick=()=>select("screen");hot2.onclick=()=>select("outlet");
-const anchors=[{el:hot1,p:V(-0.5,2.3,BZ-0.2)},{el:hot2,p:V(-0.55,-1.55,NEAR-0.6)}];
-const tags=[["flood",V(1.6,FLOOD_Y,NEAR-0.012)],["plate",V(0.78,1.95,BZ)],["solar",V(0,3.95,0.05)],["ant",V(0.28,3.3,BZ)],["beacon",V(-0.26,2.76,BZ)],["cable",V(0.32,-0.6,NEAR-0.06)],["river",V(-5,WATER_Y,-7)],["homes",V(-6,8.5,FAR-8)]].map(([k,p])=>{const e=document.createElement("div");e.className="tag";e.dataset.k=k;stage.appendChild(e);return {el:e,p,k}});
+const anchors=[{el:hot1,p:V(0,2.24,BZ+0.34)},{el:hot2,p:V(-0.55,-1.55,NEAR-0.6)}];
+const SOLAR_P=V(-0.21,3.12,BZ);
+const tags=[["flood",V(1.6,FLOOD_Y,NEAR-0.012)],["plate",V(0.78,1.95,gz1+0.045)],["solar",SOLAR_P],["ant",V(0.28,3.46,BZ)],["beacon",V(-0.26,2.76,BZ)],["cable",V(0.32,-0.6,NEAR-0.06)],["river",V(-5,WATER_Y,-7)],["homes",V(-6,8.5,FAR-8)]].map(([k,p])=>{const e=document.createElement("div");e.className="tag";e.dataset.k=k;e.hidden=true;stage.appendChild(e);return {el:e,p,k}});
 /* In the report page the model shows numbered dots that match the numbered list beside it.
    A part's name appears only when it is picked (here or in the list), so the model stays visible. */
-const PARTS=[["solar",V(0,3.95,0.05)],["box",V(-0.5,2.3,BZ-0.2)],["cage",V(0.4,-1.8,-1.1)],["flood",V(1.6,FLOOD_Y,NEAR-0.012)],["plate",V(0.78,1.95,BZ)]];
+const PARTS=[["solar",SOLAR_P],["box",V(0,2.24,BZ+0.34)],["cage",V(0.4,-1.8,-1.1)],["flood",V(1.6,FLOOD_Y,NEAR-0.012)],["plate",V(0.78,1.95,gz1+0.045)]];
 const nums=PARTS.map(([k,p],i)=>{const b=document.createElement("button");b.type="button";b.className="pmk";b.innerHTML=`<i>${i+1}</i><span class="nl"></span>`;
   b.setAttribute("aria-pressed","false");
   b.onclick=()=>{focusPart(i);say(i)};stage.appendChild(b);return {el:b,p,k}});
-function focusPart(i){nums.forEach((n,j)=>{n.el.classList.toggle("sel",j===i);n.el.setAttribute("aria-pressed",j===i)});const f=FOCI[i];if(f){stopPlay();flyTo(f[0],f[1])}}
+function focusPart(i){nums.forEach((n,j)=>{n.el.classList.toggle("sel",j===i);n.el.setAttribute("aria-pressed",j===i)});const f=i===1?screenShot():FOCI[i];if(f){stopPlay();flyTo(f[0],f[1])}}
 function clearReportPart(){if(EMBED&&nums.some(n=>n.el.classList.contains("sel"))){focusPart(-1);say(-1)}}
 const tmp=new THREE.Vector3();
+const overlayRay=new THREE.Raycaster(),overlayOccluders=[];
+scene.traverse(object=>{
+  if(!object.isMesh||!object.visible)return;
+  const materials=Array.isArray(object.material)?object.material:[object.material];
+  if(materials.some(material=>material&&material.visible!==false&&!material.transparent&&material.opacity>=0.98))overlayOccluders.push(object);
+});
+let overlayVisibility=new Map(),lastOverlayOcclusionCheck=0;
+function overlayIsOccluded(point){
+  const direction=point.clone().sub(camera.position),distance=direction.length();
+  if(distance<0.1)return false;
+  direction.normalize();overlayRay.set(camera.position,direction);overlayRay.near=0.05;overlayRay.far=distance-0.09;
+  return overlayRay.intersectObjects(overlayOccluders,false).length>0;
+}
 function place(el,p,dx=0){tmp.copy(p).project(camera);const w=stage.clientWidth,h=stage.clientHeight;
-  if(tmp.z>1||Math.abs(tmp.x)>1.05||Math.abs(tmp.y)>1.05){el.style.display="none";return}
+  const now=performance.now();if(now-lastOverlayOcclusionCheck>120){overlayVisibility=new Map();lastOverlayOcclusionCheck=now}
+  if(tmp.z>1||Math.abs(tmp.x)>1.05||Math.abs(tmp.y)>1.05||(!overlayVisibility.has(el)&&overlayVisibility.set(el,overlayIsOccluded(p)),overlayVisibility.get(el))){el.style.display="none";return}
   if(el.classList.contains("pmk"))el.classList.toggle("label-left",tmp.x>0);
   el.style.display="";el.style.transform=(el.classList.contains("tag")?"translate(-50%,-140%) ":"")+`translate(${(tmp.x*.5+.5)*w}px,${(-tmp.y*.5+.5)*h}px)`;
   if(!el.classList.contains("tag"))el.style.transform=`translate(${(tmp.x*.5+.5)*w}px,${(-tmp.y*.5+.5)*h}px)`;
@@ -447,7 +589,7 @@ function saveL(){try{localStorage.setItem("ww-lang",L)}catch(e){}}
 $("lang-en").onclick=()=>{L="en";saveL();applyLang()};$("lang-vi").onclick=()=>{L="vi";saveL();applyLang()};
 
 /* ================= loop ================= */
-function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.fov=w<640?52:40;camera.updateProjectionMatrix()}
+function resize(){const w=stage.clientWidth,h=stage.clientHeight;renderer.setSize(w,h);camera.aspect=w/h;camera.fov=w<640?60:58;camera.updateProjectionMatrix()}
 new ResizeObserver(resize).observe(stage);resize();
 const clock=new THREE.Clock();const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 function loop(){const dt=Math.min(clock.getDelta(),.05),T0=clock.elapsedTime;
@@ -459,7 +601,7 @@ function loop(){const dt=Math.min(clock.getDelta(),.05),T0=clock.elapsedTime;
   if(!reduce){
     for(let i=0;i<wPos.count;i++){const x=wBase[i*3],y=wBase[i*3+1];wPos.array[i*3+2]=Math.sin(x*.6+T0*1.1)*.03+Math.cos(y*.8+T0*.8)*.025}wPos.needsUpdate=true;
     floaters.forEach(f=>{f.position.x+=dt*0.12;if(f.position.x>18)f.position.x=-18;if(f.userData.ph!==undefined)f.position.y=WATER_Y+0.03+Math.sin(T0*1.5+f.userData.ph)*0.02});
-    bikes.forEach(b=>{b.position.x+=b.userData.v*dt;if(b.position.x>30)b.position.x=-30;if(b.position.x<-30)b.position.x=30});
+    bikes.forEach(b=>{b.position.x+=b.userData.v*dt;b.userData.wheels.forEach(w=>{w.rotation.z-=Math.abs(b.userData.v)*dt/b.userData.radius});if(b.position.x>30)b.position.x=-30;if(b.position.x<-30)b.position.x=30});
     const n=Math.round(10+level/100*50);
     fall.forEach((s,i)=>{s.visible=i<n;s.userData.t+=dt*s.userData.v;if(s.userData.t>1)s.userData.t-=1;const u=s.userData.t;s.position.set(s.userData.dx*u,PIPE_Y-0.2-u*u*0.3,NEAR-0.55-u*0.9)});
   }
@@ -471,7 +613,7 @@ function loop(){const dt=Math.min(clock.getDelta(),.05),T0=clock.elapsedTime;
   rings.forEach(r=>{r.userData.t=(r.userData.t+dt*.7)%1;const s=1+r.userData.t*4;r.scale.set(s,s,s);r.material.opacity=on5?(1-r.userData.t)*.85:0});
   beaconMat.emissive.setHex(alertOn&&Math.sin(T0*9)>0?0xff2a2a:0x000000);
   $("phone").classList.toggle("flash",view==="outlet"&&step===5);
-  anchors.forEach(a=>place(a.el,a.p));tags.forEach(g=>place(g.el,g.p));if(EMBED)nums.forEach(n=>place(n.el,n.p));
+  anchors.forEach(a=>place(a.el,a.p));{const hide=(view==="outlet"&&step>=4)||camera.position.distanceTo(anchors[0].p)<2.5?"hidden":"";hot1.style.visibility=hide;if(EMBED)nums[1].el.style.visibility=hide}tags.forEach(g=>place(g.el,g.p));if(EMBED)nums.forEach(n=>place(n.el,n.p));
   renderer.render(scene,camera);requestAnimationFrame(loop)}
 /* Link to the simulator. The report page forwards "station-state" messages from the simulator.
    Opened on its own, window.parent === window and none of this runs, so the page works as before.
