@@ -34,15 +34,15 @@ Operation, costs and journey
 - Cost analysis. Remove the narrow prose-width cap from the paragraphs at the start of Cost analysis and under Four-month pilot budget. Align them to the same inner edges as the surrounding section content. Keep the cost summary and table hierarchy.
 - Journey map. Remove the narrow lede cap from the scenario description so it shares the journey map’s inner width. Keep the existing caption and illustrative framing.
 Risks and community reaction
-Present the six sample exchanges as one chat transcript. User messages sit left and Admin messages sit right, repeating left → right → left down the page. Use compact bubbles with soft theme-aware fills, modest corner rounding and text speaker labels. Keep gaps within an exchange smaller than gaps between exchanges. Preserve likelihood and impact with the concern and citations with the response.
-
-Reveal messages as they enter view using a short fade and slight lift, then keep them visible. Remove the typing-only cue so both speakers get the same scroll treatment. Keep reading order, show focusable content immediately on keyboard focus, and present the complete transcript with reduced motion. Maintain enough side inset on mobile to distinguish speakers while allowing wide message text.
+Open with three short lenses (social, cultural, environmental and budget). Below, group the six concerns into High impact and Medium impact lists. Each row reads left to right: concern, likelihood, impact, response with citations. Nothing needs clicking.
+Rollout plan, cost, journey map and prototyping
+Rollout: four steps on one line, then a one-line summary. Cost: total with a share bar beside three key figures, Table 4 with share column (stacked on phones, no sideways scroll), then three source notes. Journey map: one dark night-to-morning band with five timed steps and a feeling curve. Prototyping: all three visible, picture left and short text right, no carousel. In-text citations take the surrounding text colour and are underlined.
 Life cycle
 Place a circular chart of six equal-length ring segments to the left. Keep the centre empty. The segments represent stages in sequence, with no quantitative scale implied. Arrange them clockwise from Materials through Assembly, Transport, Installation, Use and End of life. Emphasize the active segment with a stronger fill or outline while keeping the other segments readable.
 
 ### Implementation
 
-- Below 720 px, lead Cost analysis with 64,727,247 VND at 32 px / 1.1, “One station · four months · includes the fixed reserve”, and an “Open Appendix E ledger” link before supporting prose and component costs. Keep the desktop row, Table 4, and its calculation columns. Put a visible horizontal-scroll hint before the table at narrow widths.
+- Below 720 px, lead Cost analysis with the 64,727,247 VND total and its Appendix E ledger link; Table 4 stacks each row so it never scrolls sideways.
 - Keep the single-row life-cycle selector and active underline. On narrow screens, show edge cues only while more options are available in that direction. Above the detail rows, print “Stage n of 6 · Name”. Preserve keyboard navigation with arrows, Home and End.
 
 ### Team, References, and Appendices

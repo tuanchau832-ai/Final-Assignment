@@ -11,28 +11,33 @@
   <section class="band" id="implementation-plan">
     <div class="wrap">
       <div class="head reveal"><p class="kicker">1 · Rollout plan</p><h2>One Tô Lịch hardware pilot</h2><p>The demo has three station entries (Tô Lịch replay, Kim Ngưu Wokwi, Nhuệ planned). The physical pilot is one Tô Lịch station for four months; site and start date are unconfirmed.</p></div>
-      <ol class="rollout-timeline" role="list">
-        <li>
-          <p class="rollout-date">Before launch</p>
+      <ol class="ro-stages" role="list">
+        <li class="reveal" style="--i:0">
+          <span class="ro-num" data-nocount aria-hidden="true">1</span>
+          <p class="ro-date">Before launch</p>
           <h3>Survey and prepare</h3>
           <ul><li>Select one Tô Lịch site; agree access.</li><li>Plan ₫42.0 million for setup; train two technicians.</li></ul>
         </li>
-        <li>
-          <p class="rollout-date">Weeks 1–2</p>
+        <li class="reveal d1" style="--i:1">
+          <span class="ro-num" data-nocount aria-hidden="true">2</span>
+          <p class="ro-date">Weeks 1–2</p>
           <h3>Baseline and test</h3>
           <ul><li>Check reference readings, power and 4G recovery.</li></ul>
         </li>
-        <li>
-          <p class="rollout-date">Months 1–4</p>
+        <li class="reveal d2" style="--i:2">
+          <span class="ro-num" data-nocount aria-hidden="true">3</span>
+          <p class="ro-date">Months 1–4</p>
           <h3>Operate</h3>
           <ul><li>Two visits in months 2 and 4; record alerts, false alarms and downtime.</li></ul>
         </li>
-        <li>
-          <p class="rollout-date">Month 4</p>
+        <li class="reveal d3" style="--i:3">
+          <span class="ro-num" data-nocount aria-hidden="true">4</span>
+          <p class="ro-date">Month 4</p>
           <h3>Decide</h3>
           <ul><li>Evaluate accuracy, connectivity, power and whether to keep, move or expand.</li></ul>
         </li>
       </ol>
+      <p class="ro-sum reveal" data-nocount><span><b>1</b> station on the Tô Lịch</span><span><b>4</b> months</span><span><b>2</b> service visits</span><span><b>₫42.0M</b> setup</span><span><b>₫64.7M</b> total, <a href="#implementation-cost">see budget</a></span></p>
     </div>
   </section>
 
@@ -68,7 +73,7 @@
           <div><span class="num">2 weeks</span><p>baseline at the start of the pilot.</p></div>
           <div><span class="num">48 h</span><p>repair target, to be agreed with the operator.</p></div>
         </div>
-        <p class="cap">Visits in months 2 and 4 cover cleaning and calibration; the reserve funds an extra visit if probes need more (<a href="#references">DFRobot, n.d.-c, n.d.-d, 2026</a>).</p>
+        <p class="cap">Visits in months 2 and 4 cover cleaning and calibration; the reserve funds any extra visit (<a href="#references">DFRobot, n.d.-c, n.d.-d, 2026</a>).</p>
       </section>
     </div>
   </section>
@@ -76,50 +81,40 @@
   <section class="band" id="implementation-cost">
     <div class="wrap">
       <div class="head reveal"><p class="kicker">3 · Cost analysis</p><h2>One-station pilot budget</h2></div>
-      <div class="cost-lead" data-nocount>
-        <p class="num">64,727,247 VND</p>
-        <p>One station · four months · includes the fixed reserve</p>
-        <a class="btn ghost" href="#appendices-ledger">Open Appendix E ledger</a>
-      </div>
-      <div class="prose">
-        <p>Core equipment: ₫13,933,146. Setup adds an enclosure, a spare pH kit and calibration fluids. Prices use the historical 25,940 VND/USD assumption (<a href="#references">DFRobot, n.d.-a, n.d.-c</a>; <a href="#references">Hshop, n.d.-c</a>; <a href="#references">LILYGO, n.d.</a>; <a href="#references">NDH, n.d.</a>).</p>
-      </div>
-      <div class="cost-headlines">
-        <section>
-          <h3>Core equipment</h3>
-          <p class="num" data-cost="first">₫13,933,146</p>
-          <p>Listed core components for one station.</p>
-        </section>
-        <section>
-          <h3>Spare pH kit</h3>
-          <p class="num" data-cost="spare">₫1,683,506</p>
-          <p>One shared spare included in setup.</p>
-        </section>
-        <section>
-          <h3>Four-month total</h3>
-          <p class="num">₫64,727,247</p>
+      <div class="cb-top">
+        <div class="cb-total reveal">
+          <p class="cb-lab">Four-month total</p>
+          <p class="cb-sum">₫64,727,247</p>
           <p>Planning budget for one station, including a fixed 10,000,000 VND reserve.</p>
-        </section>
+          <div class="cb-bar" data-nocount aria-hidden="true"><i class="c1" style="flex-basis:64.9%"></i><i class="c2" style="flex-basis:7.7%"></i><i class="c3" style="flex-basis:4.6%"></i><i class="c4" style="flex-basis:6.2%"></i><i class="c5" style="flex-basis:1.1%"></i><i class="c6" style="flex-basis:15.4%"></i></div>
+          <ul class="cb-legend" data-nocount role="list"><li class="c1"><span>Setup</span><b>42.0M</b></li><li class="c2"><span>Advertising</span><b>5.0M</b></li><li class="c3"><span>Visits</span><b>3.0M</b></li><li class="c4"><span>Cloud and SIM</span><b>4.0M</b></li><li class="c5"><span>Supplies</span><b>0.7M</b></li><li class="c6"><span>Reserve</span><b>10.0M</b></li></ul>
+          <a class="cb-link" href="#appendices-ledger" data-nocount>Open the Appendix E ledger →</a>
+        </div>
+        <dl class="cb-keys reveal d1">
+          <div><dt>Core equipment</dt><dd data-cost="first">₫13,933,146</dd><dd>Listed core components for one station.</dd></div>
+          <div><dt>Spare pH kit</dt><dd>₫1,683,506</dd><dd>One shared spare included in setup.</dd></div>
+          <div><dt>Monthly operation</dt><dd>₫1.93M</dd><dd>Average before the reserve.</dd></div>
+        </dl>
       </div>
-      <div class="prose">
-        <h3>Four-month pilot budget</h3>
-        <p>Four months cost about ₫64.7 million (Table 4): setup is about 65%, and operation about ₫1.93 million/month before the reserve. Setup includes a ₫5 million glass enclosure (five 1 × 1.5 m sheets at ₫550,000/m², <a href="#references">Tho Thi Cong Dien Nuoc Ha Noi, n.d.</a>, plus ₫875,000 frame); advertising is a one-off ₫5 million. Neither is a supplier quote; other prices use market references (<a href="#references">FDI Care, n.d.</a>; <a href="#references">Viễn Thông Tia Sáng, n.d.</a>; <a href="#references">Render, n.d.-b</a>; <a href="#references">Viettel, n.d.</a>).</p>
-      </div>
-      <p class="scroll-hint cost-hint" data-nocount>Scroll the table sideways for all columns →</p>
-      <div class="tablewrap" id="planning-summary" tabindex="0" role="region" aria-label="Table 4 pilot budget, scroll horizontally">
+      <div class="cb-table reveal" id="planning-summary">
         <table class="pilot-cost-table">
           <caption>Table 4. Pilot budget for one station over four months (VND); planning amounts, not supplier quotations.</caption>
-          <thead><tr><th scope="col">Item</th><th scope="col">VND</th><th scope="col">How calculated</th><th scope="col">Type</th></tr></thead>
+          <thead><tr><th scope="col">Item and calculation</th><th scope="col">Type</th><th scope="col">VND</th><th scope="col" data-nocount>Share</th></tr></thead>
           <tbody>
-            <tr><th scope="row">One-off setup</th><td>42,023,247</td><td>Equipment, glass enclosure, integration, installation, starter stock</td><td><span class="budget-tag capex">CAPEX</span></td></tr>
-            <tr><th scope="row">Advertising</th><td>5,000,000</td><td>One-off project communication</td><td><span class="budget-tag other">Other</span></td></tr>
-            <tr><th scope="row">Two service visits</th><td>3,000,000</td><td>Months 2 and 4, staff and transport</td><td><span class="budget-tag opex">OPEX</span></td></tr>
-            <tr><th scope="row">Cloud, SIM, software and messages</th><td>4,004,000</td><td>Four months; five SIM cycles</td><td><span class="budget-tag opex">OPEX</span></td></tr>
-            <tr><th scope="row">Additional supplies</th><td>700,000</td><td>Excludes starter stock</td><td><span class="budget-tag opex">OPEX</span></td></tr>
-            <tr><th scope="row">Fixed contingency</th><td>10,000,000</td><td>Lab tests, repairs and other needs</td><td><span class="budget-tag reserve">Reserve</span></td></tr>
+            <tr class="c1"><th scope="row">One-off setup<small>Equipment, glass enclosure, integration, installation, starter stock</small></th><td><span class="budget-tag capex">CAPEX</span></td><td class="amt">42,023,247</td><td class="share" data-nocount><span><i style="width:64.9%"></i></span><b>64.9%</b></td></tr>
+            <tr class="c2"><th scope="row">Advertising<small>One-off project communication</small></th><td><span class="budget-tag other">Other</span></td><td class="amt">5,000,000</td><td class="share" data-nocount><span><i style="width:7.7%"></i></span><b>7.7%</b></td></tr>
+            <tr class="c3"><th scope="row">Two service visits<small>Months 2 and 4, staff and transport</small></th><td><span class="budget-tag opex">OPEX</span></td><td class="amt">3,000,000</td><td class="share" data-nocount><span><i style="width:4.6%"></i></span><b>4.6%</b></td></tr>
+            <tr class="c4"><th scope="row">Cloud, SIM, software and messages<small>Four months; five SIM cycles</small></th><td><span class="budget-tag opex">OPEX</span></td><td class="amt">4,004,000</td><td class="share" data-nocount><span><i style="width:6.2%"></i></span><b>6.2%</b></td></tr>
+            <tr class="c5"><th scope="row">Additional supplies<small>Excludes starter stock</small></th><td><span class="budget-tag opex">OPEX</span></td><td class="amt">700,000</td><td class="share" data-nocount><span><i style="width:1.1%"></i></span><b>1.1%</b></td></tr>
+            <tr class="c6"><th scope="row">Fixed contingency<small>Lab tests, repairs and other needs</small></th><td><span class="budget-tag reserve">Reserve</span></td><td class="amt">10,000,000</td><td class="share" data-nocount><span><i style="width:15.4%"></i></span><b>15.4%</b></td></tr>
           </tbody>
-          <tfoot><tr><th scope="row">Total</th><td>64,727,247</td><td>One station, four months</td><td>Total</td></tr></tfoot>
+          <tfoot><tr><th scope="row">Total<small>One station, four months</small></th><td></td><td class="amt">64,727,247</td><td class="share" data-nocount><b>100%</b></td></tr></tfoot>
         </table>
+      </div>
+      <div class="cb-notes">
+        <p><b>Equipment</b>Setup is about 65% of Table 4: core equipment plus an enclosure, a spare pH kit and calibration fluids, at the historical 25,940 VND/USD assumption (<a href="#references">DFRobot, n.d.-a, n.d.-c</a>; <a href="#references">Hshop, n.d.-c</a>; <a href="#references">LILYGO, n.d.</a>; <a href="#references">NDH, n.d.</a>).</p>
+        <p><b>Enclosure and advertising</b>The ₫5 million glass enclosure is five 1 × 1.5 m sheets at ₫550,000/m² (<a href="#references">Tho Thi Cong Dien Nuoc Ha Noi, n.d.</a>) plus ₫875,000 frame; advertising is a one-off ₫5 million. Neither is a supplier quote.</p>
+        <p><b>Services</b>Other prices use market references (<a href="#references">FDI Care, n.d.</a>; <a href="#references">Viễn Thông Tia Sáng, n.d.</a>; <a href="#references">Render, n.d.-b</a>; <a href="#references">Viettel, n.d.</a>).</p>
       </div>
       <div class="cost-followup">
         <section>
@@ -142,76 +137,60 @@
 
   <section class="band" id="implementation-risks" style="background:var(--surface-2)">
     <div class="wrap">
-      <div class="head reveal"><p class="kicker">4 · Risks and community reaction</p><h2>What could go wrong, and the response</h2><p class="lede">Social: trust in alerts and fair enforcement. Cultural: Vietnamese text and familiar ward loudspeakers. Environmental: the life cycle in Figure 9. Budget: Table 4.</p></div>
-      <p class="risk-transcript-label" id="risk-transcript-label">Sample conversation</p>
-      <ol class="risk-conversation" role="list" aria-labelledby="risk-transcript-label">
-        <li class="risk-exchange">
-          <div class="risk-bubble risk-concern">
-            <p class="risk-speaker">User</p>
-            <h3>Readings near the limit are wrong</h3>
-            <p class="risk-assessment">Possible <span aria-hidden="true">·</span> <strong>High impact</strong></p>
-          </div>
-          <div class="risk-bubble risk-reply">
-            <p class="risk-speaker">Admin</p>
-            <p>Listed error: about ±50 NTU turbidity, ±0.6 mg/L oxygen (DFRobot, n.d.-b, n.d.-c). Test against reference instruments first.</p>
-          </div>
-        </li>
-        <li class="risk-exchange">
-          <div class="risk-bubble risk-concern">
-            <p class="risk-speaker">User</p>
-            <h3>Probe fouling and drift</h3>
-            <p class="risk-assessment"><strong>Likely</strong> <span aria-hidden="true">·</span> Medium impact</p>
-          </div>
-          <div class="risk-bubble risk-reply">
-            <p class="risk-speaker">Admin</p>
-            <p>Scheduled manual cleaning and an extra visit on drift.</p>
-          </div>
-        </li>
-        <li class="risk-exchange">
-          <div class="risk-bubble risk-concern">
-            <p class="risk-speaker">User</p>
-            <h3>Alert fatigue</h3>
-            <p class="risk-assessment">Possible <span aria-hidden="true">·</span> <strong>High impact</strong></p>
-          </div>
-          <div class="risk-bubble risk-reply">
-            <p class="risk-speaker">Admin</p>
-            <p>Tune the three-reading rule to each site’s baseline.</p>
-          </div>
-        </li>
-        <li class="risk-exchange">
-          <div class="risk-bubble risk-concern">
-            <p class="risk-speaker">User</p>
-            <h3>Theft or flooding</h3>
-            <p class="risk-assessment">Possible <span aria-hidden="true">·</span> Medium impact</p>
-          </div>
-          <div class="risk-bubble risk-reply">
-            <p class="risk-speaker">Admin</p>
-            <p>Locked cage above the flood line; ward staff watch the site.</p>
-          </div>
-        </li>
-        <li class="risk-exchange">
-          <div class="risk-bubble risk-concern">
-            <p class="risk-speaker">User</p>
-            <h3>Factory pushback</h3>
-            <p class="risk-assessment">Possible <span aria-hidden="true">·</span> <strong>High impact</strong></p>
-          </div>
-          <div class="risk-bubble risk-reply">
-            <p class="risk-speaker">Admin</p>
-            <p>Lab confirmation before any fine; clusters can use alerts to fix their treatment.</p>
-          </div>
-        </li>
-        <li class="risk-exchange">
-          <div class="risk-bubble risk-concern">
-            <p class="risk-speaker">User</p>
-            <h3>Digital divide</h3>
-            <p class="risk-assessment">Possible <span aria-hidden="true">·</span> Medium impact</p>
-          </div>
-          <div class="risk-bubble risk-reply">
-            <p class="risk-speaker">Admin</p>
-            <p>SMS and loudspeaker alerts; large Vietnamese text.</p>
-          </div>
-        </li>
-      </ol>
+      <div class="head reveal"><p class="kicker">4 · Risks and community reaction</p><h2>What could go wrong, and the response</h2></div>
+      <div class="rk-lens reveal">
+        <p><b>Social</b>Trust in alerts and fair enforcement.</p>
+        <p><b>Cultural</b>Vietnamese text and familiar ward loudspeakers.</p>
+        <p><b>Environmental and budget</b>The life cycle in Figure 9 and costs in Table 4.</p>
+      </div>
+      <section class="rk-group high reveal">
+        <h3>High impact<span data-nocount>3 risks to handle first</span></h3>
+        <div class="rk-cols" data-nocount aria-hidden="true"><span>Concern</span><span>Likelihood</span><span>Impact</span><span>What we will do</span></div>
+        <ul role="list">
+          <li class="rk-row">
+            <h4>Readings near the limit are wrong</h4>
+            <p class="rk-m"><span class="rk-k" data-nocount>Likelihood</span><span class="rk-meter n2"><i></i><i></i><i></i></span><b>Possible</b></p>
+            <p class="rk-m"><span class="rk-k" data-nocount>Impact</span><span class="rk-meter n3"><i></i><i></i><i></i></span><b>High</b></p>
+            <p class="rk-answer">Listed error: about ±50 NTU turbidity, ±0.6 mg/L oxygen (DFRobot, n.d.-b, n.d.-c). Test against reference instruments first.</p>
+          </li>
+          <li class="rk-row">
+            <h4>Alert fatigue</h4>
+            <p class="rk-m"><span class="rk-k" data-nocount>Likelihood</span><span class="rk-meter n2"><i></i><i></i><i></i></span><b>Possible</b></p>
+            <p class="rk-m"><span class="rk-k" data-nocount>Impact</span><span class="rk-meter n3"><i></i><i></i><i></i></span><b>High</b></p>
+            <p class="rk-answer">Tune the three-reading rule to each site’s baseline.</p>
+          </li>
+          <li class="rk-row">
+            <h4>Factory pushback</h4>
+            <p class="rk-m"><span class="rk-k" data-nocount>Likelihood</span><span class="rk-meter n2"><i></i><i></i><i></i></span><b>Possible</b></p>
+            <p class="rk-m"><span class="rk-k" data-nocount>Impact</span><span class="rk-meter n3"><i></i><i></i><i></i></span><b>High</b></p>
+            <p class="rk-answer">Lab confirmation before any fine; clusters can use alerts to fix their treatment.</p>
+          </li>
+        </ul>
+      </section>
+      <section class="rk-group mid reveal">
+        <h3>Medium impact<span data-nocount>3 risks to monitor</span></h3>
+        <div class="rk-cols" data-nocount aria-hidden="true"><span>Concern</span><span>Likelihood</span><span>Impact</span><span>What we will do</span></div>
+        <ul role="list">
+          <li class="rk-row">
+            <h4>Probe fouling and drift</h4>
+            <p class="rk-m"><span class="rk-k" data-nocount>Likelihood</span><span class="rk-meter n3"><i></i><i></i><i></i></span><b>Likely</b></p>
+            <p class="rk-m"><span class="rk-k" data-nocount>Impact</span><span class="rk-meter n2"><i></i><i></i><i></i></span><b>Medium</b></p>
+            <p class="rk-answer">Scheduled manual cleaning and an extra visit on drift.</p>
+          </li>
+          <li class="rk-row">
+            <h4>Theft or flooding</h4>
+            <p class="rk-m"><span class="rk-k" data-nocount>Likelihood</span><span class="rk-meter n2"><i></i><i></i><i></i></span><b>Possible</b></p>
+            <p class="rk-m"><span class="rk-k" data-nocount>Impact</span><span class="rk-meter n2"><i></i><i></i><i></i></span><b>Medium</b></p>
+            <p class="rk-answer">Locked cage above the flood line; ward staff watch the site.</p>
+          </li>
+          <li class="rk-row">
+            <h4>Digital divide</h4>
+            <p class="rk-m"><span class="rk-k" data-nocount>Likelihood</span><span class="rk-meter n2"><i></i><i></i><i></i></span><b>Possible</b></p>
+            <p class="rk-m"><span class="rk-k" data-nocount>Impact</span><span class="rk-meter n2"><i></i><i></i><i></i></span><b>Medium</b></p>
+            <p class="rk-answer">SMS and loudspeaker alerts; large Vietnamese text.</p>
+          </li>
+        </ul>
+      </section>
     </div>
   </section>
 
@@ -231,17 +210,46 @@
     </div>
   </section>
 
-  <section class="band" id="implementation-journey" style="background:var(--surface-2)">
+  <section class="band jm-band" id="implementation-journey">
     <div class="wrap">
       <div class="head reveal"><p class="kicker">6 · Journey map</p><h2>What a working station changes</h2><p class="lede">Illustrative scenario (Figure 10): Mrs Lan, 58, farms fish downstream on the Nhuệ in Thanh Trì. It assumes HWW-NHU-001 is commissioned after expansion; today the Nhuệ entry has no readings.</p></div>
-      <div class="journey">
-        <div class="j reveal"><span class="t">02:00</span><b>Discharge</b><p>Untreated water enters the river upstream of her ponds.</p><span class="mood" style="background:var(--surface-2)"></span></div>
-        <div class="j reveal d1"><span class="t">02:01</span><b>Detected</b><p>A station sees oxygen fall for three readings in a row.</p><span class="mood" style="background:var(--amber)"></span></div>
-        <div class="j reveal d2"><span class="t">02:02</span><b>Warned</b><p>She receives an SMS: do not pump river water tonight.</p><span class="mood" style="background:var(--coral)"></span></div>
-        <div class="j reveal d3"><span class="t">06:00</span><b>Protected</b><p>She keeps the pond gates shut and her fish survive.</p><span class="mood" style="background:var(--teal)"></span></div>
-        <div class="j reveal d4"><span class="t">Day 2</span><b>Followed up</b><p>An inspector’s sample confirms the pollution in a laboratory; checks of the drains upstream look for who released it.</p><span class="mood" style="background:var(--lime)"></span></div>
+      <div class="jm">
+        <p class="jm-axis" data-nocount aria-hidden="true">How Mrs Lan feels</p>
+        <svg class="jm-curve" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="jmTone" x1="0" x2="1"><stop offset=".1" stop-color="#8fb8d6"/><stop offset=".3" stop-color="#f2a541"/><stop offset=".5" stop-color="#ff6b57"/><stop offset=".7" stop-color="#7fd6e8"/><stop offset=".9" stop-color="#c8f169"/></linearGradient></defs><path d="M100 50C180 50 220 54 300 54S420 84 500 84S620 34 700 34S820 16 900 16"/></svg>
+        <ol class="jm-steps" role="list">
+          <li class="jm-step reveal" style="--y:50;--tone:#8fb8d6">
+            <span class="jm-time">02:00</span>
+            <div class="jm-feel"><i aria-hidden="true"></i><em>Asleep, unaware</em></div>
+            <h3>Discharge</h3>
+            <p>Untreated water enters the river upstream of her ponds.</p>
+          </li>
+          <li class="jm-step reveal d1" style="--y:54;--tone:#f2a541">
+            <span class="jm-time">02:01</span>
+            <div class="jm-feel"><i aria-hidden="true"></i><em>Still unaware</em></div>
+            <h3>Detected</h3>
+            <p>A station sees oxygen fall for three readings in a row.</p>
+          </li>
+          <li class="jm-step reveal d2" style="--y:84;--tone:#ff6b57">
+            <span class="jm-time">02:02</span>
+            <div class="jm-feel"><i aria-hidden="true"></i><em>Worried</em></div>
+            <h3>Warned</h3>
+            <p>She receives an SMS: do not pump river water tonight.</p>
+          </li>
+          <li class="jm-step reveal d3" style="--y:34;--tone:#7fd6e8">
+            <span class="jm-time">06:00</span>
+            <div class="jm-feel"><i aria-hidden="true"></i><em>Relieved</em></div>
+            <h3>Protected</h3>
+            <p>She keeps the pond gates shut and her fish survive.</p>
+          </li>
+          <li class="jm-step reveal d4" style="--y:16;--tone:#c8f169">
+            <span class="jm-time">Day 2</span>
+            <div class="jm-feel"><i aria-hidden="true"></i><em>Reassured</em></div>
+            <h3>Followed up</h3>
+            <p>An inspector’s sample confirms the pollution in a laboratory; checks of the drains upstream look for who released it.</p>
+          </li>
+        </ol>
       </div>
-      <p class="cap" style="margin-top:14px"><b>Figure 10.</b> Journey map of one discharge night, with WaterWatch in place.</p>
+      <p class="cap"><b>Figure 10.</b> Journey map of one discharge night, with WaterWatch in place.</p>
     </div>
   </section>
 

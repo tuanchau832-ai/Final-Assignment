@@ -1,56 +1,4 @@
-.rollout-timeline {
-  --timeline-gap: clamp(20px, 3vw, 44px);
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: var(--timeline-gap);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
 
-.rollout-timeline > li {
-  position: relative;
-  display: grid;
-  align-content: start;
-  gap: 8px;
-  padding-top: 34px;
-}
-
-.rollout-timeline > li:not(:last-child)::before,
-.rollout-timeline > li::after {
-  content: "";
-  position: absolute;
-}
-
-.rollout-timeline > li:not(:last-child)::before {
-  top: 8px;
-  left: 9px;
-  width: calc(100% + var(--timeline-gap));
-  height: 2px;
-  background: var(--blue-ink);
-}
-
-.rollout-timeline > li::after {
-  box-sizing: border-box;
-  top: 0;
-  left: 0;
-  width: 18px;
-  height: 18px;
-  border: 3px solid var(--blue-ink);
-  border-radius: 50%;
-  background: var(--bg);
-}
-
-.rollout-timeline > li:last-child::after { background: var(--blue-ink); }
-.rollout-date { color: var(--blue-ink); font: 700 15px/1.4 var(--sans); }
-
-.rollout-timeline ul {
-  margin: 0;
-  padding-inline-start: 1.1em;
-  color: var(--ink-2);
-}
-
-.rollout-timeline ul li + li { margin-top: 4px; }
 
 .operation-roles {
   display: grid;
@@ -113,7 +61,6 @@
 #implementation-journey .head,
 #implementation-journey .lede { max-width: none; }
 
-.cost-headlines,
 .cost-followup {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -121,60 +68,12 @@
   margin-block: clamp(26px, 4vw, 48px);
 }
 
-.cost-headlines > section {
-  display: grid;
-  align-content: start;
-  gap: 10px;
-  padding-top: 14px;
-  border-top: 1px solid var(--line);
-}
-
-.cost-headlines h3 {
-  color: var(--ink-2);
-  font: 700 16px/1.35 var(--sans);
-}
-
-.cost-headlines .num { font-size: clamp(29px, 3.8vw, 48px); }
-.cost-headlines > section:last-child .num { color: var(--blue-ink); }
-
-#planning-summary {
-  margin-top: 24px;
-  overscroll-behavior-inline: contain;
-}
-
-#planning-summary,
 .life-cycle-body { scroll-margin-top: 44px; }
 
-#planning-summary:focus-visible,
 .life-tabs button:focus-visible {
   outline: 2px solid var(--blue-ink);
   outline-offset: -3px;
 }
-
-.pilot-cost-table {
-  width: 100%;
-  min-width: 620px;
-}
-
-.page .pilot-cost-table :is(th, td) {
-  padding: 16px clamp(12px, 1.6vw, 22px);
-  vertical-align: middle;
-}
-
-.page .pilot-cost-table :is(th, td):nth-child(2) {
-  text-align: right;
-  white-space: nowrap;
-  font-variant-numeric: tabular-nums;
-}
-
-.page .pilot-cost-table tfoot :is(td, th) {
-  border-top: 2px solid var(--blue-ink);
-  background: color-mix(in srgb, var(--blue) 12%, var(--surface));
-  color: var(--ink);
-  font-weight: 700;
-}
-
-.pilot-cost-table tfoot td:nth-child(2) { font-size: 1.12em; }
 
 .budget-tag {
   display: inline-block;
@@ -215,71 +114,6 @@
 .budget-sources {
   padding-top: 14px;
   border-top: 1px solid var(--line);
-}
-
-.risk-transcript-label {
-  margin-bottom: 14px;
-  color: var(--ink-2);
-  font: 700 15px/1.4 var(--sans);
-}
-
-.risk-conversation {
-  display: grid;
-  gap: clamp(22px, 3vw, 34px);
-  max-width: 1020px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.risk-exchange {
-  display: grid;
-  gap: 8px;
-}
-
-.risk-bubble {
-  max-width: min(78%, 580px);
-  padding: 10px clamp(12px, 1.5vw, 18px);
-}
-
-.risk-concern {
-  justify-self: start;
-  border-radius: 12px 12px 12px 3px;
-  background: color-mix(in srgb, var(--blue) 9%, var(--surface));
-}
-
-.risk-reply {
-  justify-self: end;
-  border-radius: 12px 12px 3px 12px;
-  background: color-mix(in srgb, var(--teal-ink) 9%, var(--surface));
-}
-
-.risk-speaker {
-  margin-bottom: 5px;
-  color: var(--blue-ink);
-  font: 700 13px/1.4 var(--sans);
-}
-
-.risk-reply .risk-speaker { color: var(--teal-ink); }
-.risk-concern h3 { font: 700 17px/1.35 var(--sans); }
-
-.risk-assessment {
-  margin-top: 6px;
-  color: var(--ink-2);
-  font: 600 13px/1.4 var(--sans);
-}
-
-.risk-assessment strong { color: var(--coral-ink); }
-
-@media screen and (prefers-reduced-motion: no-preference) {
-  .risk-bubble:not(.risk-pending) { transition: opacity .28s ease-out, transform .28s ease-out; }
-
-  .risk-bubble.risk-pending:not(:focus-within) {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-
-  .risk-bubble:focus-within { transition: none; }
 }
 
 .life-cycle {
@@ -404,20 +238,7 @@
 }
 
 @media (max-width: 720px) {
-  .rollout-timeline {
-    --timeline-gap: 24px;
-    grid-template-columns: minmax(0, 1fr);
-  }
 
-  .rollout-timeline > li { padding: 0 0 0 34px; }
-
-  .rollout-timeline > li:not(:last-child)::before {
-    left: 8px;
-    width: 2px;
-    height: calc(100% + var(--timeline-gap));
-  }
-
-  .cost-headlines,
   .cost-followup,
   .life-cycle-body { grid-template-columns: minmax(0, 1fr); }
 
@@ -430,5 +251,5 @@
   .recommendations,
   .life-details dl > div { grid-template-columns: minmax(0, 1fr); }
 
-  .risk-bubble { max-width: 94%; }
+
 }

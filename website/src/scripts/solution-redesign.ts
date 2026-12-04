@@ -1,12 +1,3 @@
-function showSlide(carousel: HTMLElement, slides: HTMLElement[], index: number) {
-  const current = (index + slides.length) % slides.length;
-  slides.forEach((slide, i) => { slide.hidden = i !== current; });
-  const position = carousel.querySelector<HTMLElement>('.prototype-position');
-  // the slide heading reads "P2 · Map app": show the name beside the position
-  const name = slides[current].querySelector('h3')?.textContent?.split('·').pop()?.trim();
-  if (position) position.textContent = `P${current + 1} of ${slides.length}${name ? ` · ${name}` : ''}`;
-}
-
 export function initDetailedDesignGlow() {
   const flow = document.querySelector('#solution-how .flow');
   if (!flow) return;
@@ -15,43 +6,6 @@ export function initDetailedDesignGlow() {
     flow.classList.toggle('is-in-view', entry.intersectionRatio >= .01);
   }, { threshold: .01 });
   observer.observe(flow);
-}
-
-export function revealPrototypeContaining(target: Element | null) {
-  const slide = target?.closest<HTMLElement>('.prototype-slide[hidden]');
-  const carousel = slide?.closest<HTMLElement>('.prototype-carousel');
-  if (!slide || !carousel) return;
-
-  const slides = [...carousel.querySelectorAll<HTMLElement>('.prototype-slide')];
-  showSlide(carousel, slides, slides.indexOf(slide));
-}
-
-export function initPrototypeCarousel() {
-  const carousel = document.querySelector<HTMLElement>('.prototype-carousel');
-  if (!carousel) return;
-
-  const slides = [...carousel.querySelectorAll<HTMLElement>('.prototype-slide')];
-  if (!slides.length) return;
-  const currentIndex = () => slides.findIndex(slide => !slide.hidden);
-
-  carousel.querySelectorAll<HTMLButtonElement>('[data-prototype-move]').forEach(button => {
-    button.addEventListener('click', () => showSlide(carousel, slides, currentIndex() + Number(button.dataset.prototypeMove)));
-  });
-  carousel.addEventListener('keydown', event => {
-    const current = currentIndex();
-    const index = {
-      ArrowLeft: current - 1,
-      ArrowRight: current + 1,
-      Home: 0,
-      End: slides.length - 1,
-    }[event.key];
-    if (index === undefined || event.altKey || event.ctrlKey || event.metaKey) return;
-
-    event.preventDefault();
-    const focusInSlide = slides[current].contains(document.activeElement);
-    showSlide(carousel, slides, index);
-    if (focusInSlide) carousel.querySelector<HTMLButtonElement>('[data-prototype-move="1"]')?.focus({ preventScroll: true });
-  });
 }
 
 const PART_DURATION = 3200;

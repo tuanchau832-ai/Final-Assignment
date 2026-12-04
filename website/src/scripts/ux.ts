@@ -4,7 +4,6 @@
  * Everything here is created outside the counted report text, so the word count is unaffected.
  * Call initUx() once, after initSite().
  */
-import { revealPrototypeContaining } from './solution-redesign';
 
 const $ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => r.querySelector<T>(s);
 const $$ = <T extends Element = HTMLElement>(s: string, r: ParentNode = document) => [...r.querySelectorAll<T>(s)];
@@ -290,7 +289,6 @@ function showFigure(changedPage: boolean) {
   const hash = location.hash;
   const cap = /-(figure|table)-\d+$/.test(hash) ? document.getElementById(hash.slice(1)) : null;
   if (!cap) return;
-  revealPrototypeContaining(cap);
   const byKeyboard = figureByKeyboard;
   figureByKeyboard = false;
   setTimeout(() => {

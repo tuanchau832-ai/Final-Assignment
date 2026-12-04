@@ -4,7 +4,7 @@ import { MapScene } from '../scenes/mapScene';
 import { RiverScene } from '../scenes/riverScene';
 import { initDesignRedesign } from './design-redesign';
 import { initImplementationRedesign } from './implementation-redesign';
-import { initDetailedDesignGlow, initPrototypeCarousel, initStationTour, revealPrototypeContaining } from './solution-redesign';
+import { initDetailedDesignGlow, initStationTour } from './solution-redesign';
 
 let started = false;
 /** Wires up navigation, reveals, demos, charts and canvases once the page markup is in the DOM. */
@@ -111,7 +111,6 @@ const route = () => {
   else if (wasLive) document.title = `${page[0].toUpperCase() + page.slice(1)} · Hanoi WaterWatch`;
   const target = !live && h !== page ? document.getElementById(h) : null;
   for (let detail = target?.closest('details'); detail; detail = detail.parentElement?.closest('details')) detail.open = true;
-  revealPrototypeContaining(target);
   requestAnimationFrame(() => {
     if (target) target.scrollIntoView({ behavior: changed || wasLive || reduce ? 'instant' : 'smooth', block: 'start' });
     else if (changed || live) window.scrollTo({ top: 0, behavior: 'instant' });
@@ -153,7 +152,6 @@ $$('.cta .reveal, footer .reveal').forEach(el => revealObs.observe(el));
    The sensor simulator (iframe under "Alert rules") is the single source of truth.
    Page <- simulator state -> 3D station, phone demo, rule metrics and log. Buttons send commands back. */
 const simF = $('#simFrame'), stF = $('#stationFrame'), log = $('#log');
-initPrototypeCarousel();
 initDetailedDesignGlow();
 const stationTour = initStationTour(stF);
 function loadFrames() { $$('iframe[data-src]').forEach(f => { if (!f.src || f.src === 'about:blank' || !f.getAttribute('src')) f.src = f.dataset.src; }); }
@@ -191,10 +189,11 @@ const onState = s => {
   $('#rPh').textContent = v.ph.toFixed(1); $('#rDo').textContent = v.do.toFixed(1); $('#rTu').textContent = Math.round(v.turb); $('#rTe').textContent = v.temp.toFixed(1);
   $('#rPh').classList.toggle('hi', !!s.bad.ph); $('#rDo').classList.toggle('hi', !!s.bad.do); $('#rTu').classList.toggle('hi', !!s.bad.turb);
   $('#clock').textContent = hm(s.sim);
-  const col = held ? '#ff6b57' : phase === 'checking' ? '#f2a541' : '#4caf50';
-  $('#pt').setAttribute('fill', col); $('#ptRing').setAttribute('stroke', col); $('#ptRing').setAttribute('opacity', held ? 1 : 0);
+  // pin colours follow the app: green normal, amber checking, red alert, blue while no readings arrive
+  const col = held ? '#c0392b' : phase === 'checking' ? '#e08a12' : s.running === false ? '#5ba3cf' : '#4f7a2b';
+  $<SVGElement>('#pt').closest<SVGElement>('.ph-pin')!.style.setProperty('--pin', col); $('#ptRing').setAttribute('opacity', held ? '1' : '0');
+  $<HTMLElement>('#appAlert').closest<HTMLElement>('.screen')!.classList.toggle('has-alert', held);
   const pb = $('#ptBadge'); pb.textContent = phase === 'checking' ? `Checking ${streak}/3` : phase === 'clearing' ? `Clearing ${ok}/3` : phase === 'alert' ? 'Alert' : 'Normal'; pb.className = 'badge' + (held ? ' bad' : phase === 'checking' ? ' warn' : '');
-  const ab = $('#appBadge'); ab.textContent = held ? '1 active alert' : 'All clear'; ab.className = 'badge' + (held ? ' bad' : '');
   // the resident's notification: shown only once an alert is confirmed, kept until the all clear
   const box = $('#appAlert');
   if (held) {

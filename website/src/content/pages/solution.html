@@ -97,28 +97,16 @@
       <div class="phone reveal" aria-label="Interactive app simulation">
         <div class="screen">
           <div class="sb"><span id="clock">02:14</span><span>4G ▮▮▮</span></div>
-          <div class="apph"><div>WaterWatch Hà Nội<small>Outfalls near you</small></div><span class="badge" id="appBadge">All clear</span></div>
           <div class="map">
-            <svg viewBox="0 0 300 330" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-              <rect width="300" height="330" fill="#e6ebf0"/>
-              <g stroke="#ffffff" stroke-width="6"><path d="M0 90h300M0 210h300M90 0v330M210 0v330"/></g>
-              <path d="M260 -10c-30 90 10 170 -20 260s20 90 10 100" stroke="#a9d8ea" stroke-width="22" fill="none"/>
-              <path d="M40 -10c10 80 0 140 20 190s50 80 60 160" stroke="#7fc3dc" stroke-width="9" fill="none"/>
-              <path d="M222 40c-10 60 6 110 -18 170" stroke="#a9d2e3" stroke-width="5" fill="none"/>
-              <path d="M170 -10C162 25 158 40 152 60S124 120 130 165S166 225 160 270S150 320 154 345" stroke="#5fb0d3" stroke-width="10" fill="none" stroke-linecap="round"/>
-              <text x="62" y="112" style="font:600 11px Public Sans,Arial;fill:#5d8ea3">Nhuệ</text>
-              <text x="210" y="132" text-anchor="end" style="font:600 11px Public Sans,Arial;fill:#5d8ea3">Kim Ngưu</text>
-              <text x="78" y="236" style="font:700 12px Public Sans,Arial;fill:#1f6684">Tô Lịch</text>
-              <circle cx="152" cy="60" r="8" fill="#4caf50" stroke="#fff" stroke-width="2"/>
-              <text x="164" y="64" style="font:700 9.5px Public Sans,Arial;fill:#2a5d72">TLH · replay</text>
-              <circle cx="60" cy="180" r="8" fill="#94a3b8" stroke="#fff" stroke-width="2"/>
-              <text x="72" y="190" style="font:700 9.5px Public Sans,Arial;fill:#2a5d72">NHU · planned</text>
-              <circle id="ptRing" cx="207" cy="150" r="11" fill="none" stroke="#4caf50" stroke-width="2" opacity="0"/>
-              <circle id="pt" cx="207" cy="150" r="10" fill="#4caf50" stroke="#fff" stroke-width="2.5"/>
-              <text x="215" y="148" style="font:700 9.5px Public Sans,Arial;fill:#2a5d72">KNG</text>
-              <circle cx="176" cy="176" r="7" fill="#2f6df6" stroke="#fff" stroke-width="3"/>
-              <text x="187" y="180" style="font:700 10px Public Sans,Arial;fill:#2f6df6">You</text>
+            <svg data-nocount viewBox="0 -40 390 780" preserveAspectRatio="xMidYMin slice" aria-hidden="true">
+              <image href="img/hanoi-map-osm.jpg" x="0" y="0" width="390" height="780"/>
+              <g class="ph-pin"><ellipse class="ph-shadow" cx="178" cy="330" rx="12" ry="4.5"/><g class="ph-marker" transform="translate(156 277)"><path class="ph-shape" d="M22 52C22 52 4 33 4 20.5A18 18 0 0 1 40 20.5C40 33 22 52 22 52Z"/><circle fill="#fff" cx="22" cy="20.5" r="11.5"/><path class="ph-drop" d="M22 12.5C22 12.5 16.5 19 16.5 22.6A5.5 5.5 0 0 0 27.5 22.6C27.5 19 22 12.5 22 12.5Z"/></g><g transform="translate(138 246)"><rect class="ph-label" width="80" height="26" rx="13"/><circle class="ph-dot" cx="15" cy="13" r="4.5"/><text x="26" y="17.5">Tô Lịch</text></g></g>
+              <g class="ph-pin planned"><ellipse class="ph-shadow" cx="67" cy="452" rx="12" ry="4.5"/><g class="ph-marker" transform="translate(45 399)"><path class="ph-shape" d="M22 52C22 52 4 33 4 20.5A18 18 0 0 1 40 20.5C40 33 22 52 22 52Z"/><circle fill="#fff" cx="22" cy="20.5" r="11.5"/><path class="ph-drop" d="M22 12.5C22 12.5 16.5 19 16.5 22.6A5.5 5.5 0 0 0 27.5 22.6C27.5 19 22 12.5 22 12.5Z"/></g><g transform="translate(6 368)"><rect class="ph-label" width="122" height="26" rx="13"/><circle class="ph-dot" cx="15" cy="13" r="4.5"/><text x="26" y="17.5">Nhuệ · planned</text></g></g>
+              <g class="ph-pin"><circle id="ptRing" class="ph-ring" cx="318" cy="360" r="30" opacity="0"/><ellipse class="ph-shadow" cx="318" cy="392" rx="12" ry="4.5"/><g id="pt" class="ph-marker" transform="translate(296 339)"><path class="ph-shape" d="M22 52C22 52 4 33 4 20.5A18 18 0 0 1 40 20.5C40 33 22 52 22 52Z"/><circle fill="#fff" cx="22" cy="20.5" r="11.5"/><path class="ph-drop" d="M22 12.5C22 12.5 16.5 19 16.5 22.6A5.5 5.5 0 0 0 27.5 22.6C27.5 19 22 12.5 22 12.5Z"/></g><g transform="translate(269 308)"><rect class="ph-label" width="98" height="26" rx="13"/><circle class="ph-dot" cx="15" cy="13" r="4.5"/><text x="26" y="17.5">Kim Ngưu</text></g></g>
+              <g class="ph-you"><circle cx="262" cy="432" r="15" opacity=".2"/><circle cx="262" cy="432" r="7" stroke="#fff" stroke-width="3"/><text x="274" y="452">You</text></g>
             </svg>
+            <div class="ph-top" data-nocount><div class="ph-brand"><svg class="ph-logo" viewBox="0 0 160 96" aria-hidden="true"><rect x="36" y="2" width="17" height="92" rx="8.5" fill="#6c9c3f"/><rect x="107" y="2" width="17" height="92" rx="8.5" fill="#6c9c3f"/><path class="gap" d="M6 54C14 40 26 33 38 37C50 41 54 70 62 70C70 70 74 40 80 40C86 40 90 70 98 70C106 70 110 41 122 37C134 33 146 40 154 54" fill="none" stroke-width="27" stroke-linecap="round"/><path d="M6 54C14 40 26 33 38 37C50 41 54 70 62 70C70 70 74 40 80 40C86 40 90 70 98 70C106 70 110 41 122 37C134 33 146 40 154 54" fill="none" stroke="#5aa6d6" stroke-width="16" stroke-linecap="round"/></svg><span><small>HANOI</small><b>Water<em>Watch</em></b></span></div><span class="ph-round"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><i class="ph-count">1</i></span><span class="ph-round"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span></div>
+            <span class="ph-credit" data-nocount>© OpenStreetMap contributors</span>
             <div class="alert" id="appAlert" role="status"><b id="alertHd">Red alert · Kim Ngưu River, simulated demo</b><span id="alertMsg">Untreated wastewater confirmed at <span id="alertTime">02:15</span> after 3 readings in a row. Do not use river water for crops or fish. 400 m from you.</span><small id="alertSub"></small></div>
             <div class="phone-idle" id="phoneIdle" data-nocount hidden><b>Demo ready</b><span>Choose <em>Clean water</em> or <em>Polluted water</em> above to start the station. It reads every 2 seconds; three bad readings in a row send the alert here.</span></div>
           </div>
@@ -127,6 +115,7 @@
             <div class="reads"><div><small>pH</small><b id="rPh">7.2</b></div><div><small>DO</small><b id="rDo">5.1</b></div><div><small>NTU</small><b id="rTu">38</b></div><div><small>°C</small><b id="rTe">27.4</b></div></div>
             <div class="cycles"><span class="cyc" id="cycDots" aria-hidden="true"></span><small id="cycNote">Last 6 readings · 3 red in a row confirms</small></div>
           </div>
+          <div class="ph-nav" aria-hidden="true" data-nocount><span class="on"><svg viewBox="0 0 24 24"><path d="M3 6l6-3 6 3 6-3v15l-6 3-6-3-6 3zM9 3v15M15 6v15"/></svg>Map</span><span><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"/></svg>Overview</span><span class="ph-alerts"><svg viewBox="0 0 24 24"><path d="M12 4 2.5 20h19zM12 10v4M12 17v.5"/></svg>Alerts<i class="ph-count">1</i></span></div>
         </div>
       </div>
       <div class="ctrl">
@@ -146,49 +135,43 @@
   <section class="band" id="solution-prototypes" style="background:var(--surface-2)">
     <div class="wrap">
       <div class="head reveal"><p class="kicker">Prototyping</p><h2>Three prototypes, one working chain</h2><p class="lede">Without real sensors, the team built one prototype that works like the station, one that feels like the app and one that looks like the hardware.</p></div>
-      <div class="prototype-carousel" role="region" aria-roledescription="carousel" aria-label="Prototypes">
-        <div class="prototype-controls">
-          <button type="button" class="btn ghost" data-prototype-move="-1">← Previous</button>
-          <p class="prototype-position" role="status" data-nocount>P1 of 3 · Sensor station</p>
-          <button type="button" class="btn ghost" data-prototype-move="1">Next →</button>
-        </div>
-        <div class="prototype-slide" id="pt1" role="group" aria-roledescription="slide" aria-labelledby="tb1">
-          <figure class="prototype-figure">
+      <ol class="pt-chain reveal" role="list" data-nocount><li><a href="#solution-p1"><b>P1</b><span>Sensor station</span><small>Works like the station</small></a></li><li><a href="#solution-p2"><b>P2</b><span>Map app</span><small>Feels like the app</small></a></li><li><a href="#solution-p3"><b>P3</b><span>Station model</span><small>Looks like the hardware</small></a></li></ol>
+      <article class="pt-row" id="solution-p1">
+        <div class="pt-media reveal"><figure class="prototype-figure">
             <div class="figframe"><img src="/img/prototype-simulator.png" width="1200" height="640" alt="The Hanoi WaterWatch browser ESP32 simulator showing the simulated Kim Ngưu station and its probe controls." loading="lazy"></div>
             <figcaption class="cap">P1 browser simulator for HWW-KNG-001 on Kim Ngưu (simulated data).</figcaption>
-          </figure>
-          <div class="prototype-text"><h3 id="tb1">P1 · Sensor station</h3><div class="prototype-facts">
-          <div><b>What and why</b><p>Shows a station can detect a discharge and alert on its own.</p></div>
-          <div><b>How it was made</b><p>A browser ESP32 model with sliders as probes (Figure 6), plus Wokwi firmware that feeds the app.</p></div>
-          <div><b>Form and function</b><p>Reads every 2 s, applies Table 2 and the three-reading rule, and turns the map and phone red.</p></div>
-          <div><b>How it was tested</b><p>Four scenarios, ten automated runs each (Table 3).</p></div>
-          <div><b>Results</b><p>40 of 40 runs passed; phones warned a median 5.5 s after a discharge, the alert held until 3 clean readings, with no false alarms.</p></div>
-          </div><div class="prototype-links"><a href="#solution-rules">Open the simulator</a><a href="#appendices-testing">Test log (Appendix D)</a></div></div>
+          </figure></div>
+        <div class="pt-body reveal d1">
+          <h3 id="tb1"><span class="pt-tag" data-nocount>P1</span>Sensor station</h3>
+          <p class="pt-lead">Shows a station can detect a discharge and alert on its own.</p>
+          <dl class="pt-facts"><div><dt>Made</dt><dd>Browser ESP32 model with sliders as probes (Figure 6), plus Wokwi firmware.</dd></div><div><dt>Works</dt><dd>Reads every 2 s; Table 2 and the three-reading rule turn the map and phone red.</dd></div><div><dt>Tested</dt><dd>Four scenarios, ten runs each (Table 3).</dd></div></dl>
+          <p class="pt-result"><b>Result</b><strong>40/40 runs passed.</strong> Phones warned a median 5.5 s after a discharge; no false alarms.</p>
+          <div class="prototype-links"><a href="#solution-rules">Open the simulator</a><a href="#appendices-testing">Test log (Appendix D)</a></div>
         </div>
-        <div class="prototype-slide" id="pt2" role="group" aria-roledescription="slide" aria-labelledby="tb2" hidden>
-          <figure class="prototype-figure"><div class="figframe"><img src="img/app-v3.jpg" width="1560" height="1017" alt="Three phone screens of the deployed WaterWatch app: the sign-in page with an Explore the map option, the station map with Tô Lịch, Kim Ngưu and Nhuệ pins, and the network overview with three monitoring stations." loading="lazy"></div><figcaption class="cap" id="solution-figure-8"><b>Figure 8.</b> P2 version 2 as deployed on 3 December 2026: sign-in, station map and network overview. No simulated readings were being sent when captured.</figcaption></figure>
-          <div class="prototype-text"><h3 id="tb2">P2 · Map app</h3><div class="prototype-facts">
-            <div><b>What and why</b><p>Shows residents and authorities what readings mean for them.</p></div>
-            <div><b>How it was made</b><p>Version 1 was an AI-generated mock-up (Appendix F, Output F1); version 2 is a working bilingual web app fed by the simulated stations (Figure 8).</p></div>
-            <div><b>Form and function</b><p>Map, Overview and Alerts for residents; an administrator page to pause stations, notify users and track follow-up.</p></div>
-            <div><b>How it was tested</b><p>Team review; resident sessions follow Appendix D.</p></div>
-            <div><b>Results</b><p>Version 1 had too much single-colour text, and stations were hard to find.</p></div>
-          </div><div class="prototype-links"><a href="https://hanoi-waterwatch.vercel.app/map" target="_blank" rel="noopener noreferrer">Open the app ↗</a><a href="#appendices-testing">Usability session protocol (Appendix D)</a></div></div>
+      </article>
+      <article class="pt-row" id="solution-p2">
+        <div class="pt-media reveal"><figure class="prototype-figure"><div class="figframe"><img src="img/app-v3.jpg" width="1560" height="1017" alt="Three phone screens of the deployed WaterWatch app: the sign-in page with an Explore the map option, the station map with Tô Lịch, Kim Ngưu and Nhuệ pins, and the network overview with three monitoring stations." loading="lazy"></div><figcaption class="cap" id="solution-figure-8"><b>Figure 8.</b> P2 version 2 as deployed on 3 December 2026: sign-in, station map and network overview. No simulated readings were being sent when captured.</figcaption></figure></div>
+        <div class="pt-body reveal d1">
+          <h3 id="tb2"><span class="pt-tag" data-nocount>P2</span>Map app</h3>
+          <p class="pt-lead">Shows residents and authorities what readings mean for them.</p>
+          <dl class="pt-facts"><div><dt>Made</dt><dd>v1 was an AI-generated mock-up (Appendix F, Output F1); v2 is a bilingual web app on simulated data (Figure 8).</dd></div><div><dt>Works</dt><dd>Map, Overview and Alerts; an administrator page notifies users and tracks follow-up.</dd></div><div><dt>Tested</dt><dd>Team review; resident sessions follow Appendix D.</dd></div></dl>
+          <p class="pt-result"><b>Result</b>Version 1 had too much single-colour text, and stations were hard to find.</p>
+          <div class="prototype-links"><a href="https://hanoi-waterwatch.vercel.app/map" target="_blank" rel="noopener noreferrer">Open the app ↗</a><a href="#appendices-testing">Usability session protocol (Appendix D)</a></div>
         </div>
-        <div class="prototype-slide" id="pt3" role="group" aria-roledescription="slide" aria-labelledby="tb3" hidden>
-          <figure class="prototype-figure">
+      </article>
+      <article class="pt-row" id="solution-p3">
+        <div class="pt-media reveal"><figure class="prototype-figure">
             <div class="figframe"><img src="/img/prototype-station.png" width="1184" height="640" alt="The interactive 3D station on a Hanoi river embankment with numbered markers beside the proposed equipment." loading="lazy"></div>
             <figcaption class="cap">P3 interactive 3D station model on a Hanoi embankment.</figcaption>
-          </figure>
-          <div class="prototype-text"><h3 id="tb3">P3 · Station model</h3><div class="prototype-facts">
-          <div><b>What and why</b><p>Shows the station’s size and how the probe reaches the outflow.</p></div>
-          <div><b>How it was made</b><p>An interactive three.js model on a Hanoi embankment (Figure 5).</p></div>
-          <div><b>Form and function</b><p>Control box above the flood line, probe cage on an arm, locked frame.</p></div>
-          <div><b>How it was tested</b><p>Team review; a five-person session follows Appendix D.</p></div>
-          <div><b>Results</b><p>Linked to the simulator, but text labels hid the station.</p></div>
-          </div><div class="prototype-links"><a href="#solution-station">Open the 3D model</a><a href="#appendices-testing">Model feedback protocol (Appendix D)</a></div></div>
+          </figure></div>
+        <div class="pt-body reveal d1">
+          <h3 id="tb3"><span class="pt-tag" data-nocount>P3</span>Station model</h3>
+          <p class="pt-lead">Shows the station’s size and how the probe reaches the outflow.</p>
+          <dl class="pt-facts"><div><dt>Made</dt><dd>Interactive three.js model on a Hanoi embankment (Figure 5).</dd></div><div><dt>Works</dt><dd>Control box above the flood line, probe cage on an arm, locked frame.</dd></div><div><dt>Tested</dt><dd>Team review; a five-person session follows Appendix D.</dd></div></dl>
+          <p class="pt-result"><b>Result</b>Linked to the simulator, but text labels hid the station.</p>
+          <div class="prototype-links"><a href="#solution-station">Open the 3D model</a><a href="#appendices-testing">Model feedback protocol (Appendix D)</a></div>
         </div>
-      </div>
+      </article>
     </div>
   </section>
 

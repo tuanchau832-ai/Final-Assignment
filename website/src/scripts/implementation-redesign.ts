@@ -134,27 +134,6 @@ function initLifeCycle() {
   cues();
 }
 
-function initRiskReveal() {
-  if (matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return;
-
-  const reveal = (bubble: Element) => {
-    bubble.classList.remove('risk-pending');
-    observer.unobserve(bubble);
-  };
-  const observer = new IntersectionObserver((entries) => {
-    for (const entry of entries) {
-      if (entry.isIntersecting) reveal(entry.target);
-    }
-  }, { threshold: 0.12 });
-
-  document.querySelectorAll('#implementation-risks .risk-bubble').forEach((bubble) => {
-    bubble.addEventListener('focusin', () => reveal(bubble), { once: true });
-    bubble.classList.add('risk-pending');
-    observer.observe(bubble);
-  });
-}
-
 export function initImplementationRedesign(): void {
   initLifeCycle();
-  initRiskReveal();
 }

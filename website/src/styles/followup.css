@@ -9,9 +9,6 @@
 .scroll-hint{display:none;margin:0 0 8px;font:600 13.5px/1.4 var(--sans);color:var(--ink-2)}
 
 /* ---------- link to the WaterWatch app in the navigation ---------- */
-.menu .top.app-link{margin-left:6px;border:1.5px solid rgba(200,241,105,.6);border-radius:999px;color:#c8f169}
-.menu .top.app-link:hover{background:rgba(200,241,105,.14);color:#fff}
-@media (max-width:980px){.menu .top.app-link{margin:8px 0 0;justify-content:center}}
 
 /* ---------- section bar: current section + "Sections" disclosure on narrow screens ---------- */
 .secbar-compact{display:none}
@@ -56,18 +53,9 @@
   #p-solution:not(.livedemo) .station-description>.figcap{order:2}
   #p-solution:not(.livedemo) .station>.fig{order:3}
   #p-solution:not(.livedemo) #hotList{order:5}
-  .prototype-position{white-space:normal}
+
 }
 
-/* ---------- pilot cost: lead with the total on narrow screens ---------- */
-.cost-lead{display:none}
-@media (max-width:719.98px){
-  .cost-lead{display:grid;justify-items:start;gap:10px;margin-bottom:24px;padding:22px;border-radius:18px;background:var(--river);color:#e6eef4}
-  .cost-lead .num{font-size:32px;line-height:1.1;color:#c8f169;white-space:normal}
-  .cost-lead p{font:600 15px/1.45 var(--sans)}
-  .cost-lead .btn{--focus:#7fd6e8;color:#fff}
-  .cost-hint{display:block}
-}
 
 /* ---------- life cycle: edge cues and the current stage ---------- */
 .life-scroller{position:relative}

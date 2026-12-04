@@ -99,8 +99,8 @@ dialog.zoom button{position:fixed;top:14px;right:14px;width:48px;height:48px;bor
 
 /* ---------- cross-references and citations ---------- */
 a.xref{font-weight:600;text-decoration-style:dotted}
-a.cite-link{text-decoration-style:dotted;text-decoration-thickness:1px}
-a.cite-link[target=_blank]::after{content:"↗";font-size:.75em;margin-left:1px;vertical-align:super;text-decoration:none;display:inline-block}
+a.cite-link,.page a.cite-link{color:inherit;font-weight:inherit;text-decoration:underline solid;text-decoration-thickness:1px;text-underline-offset:3px;background:none}
+.page a.cite-link:hover{color:var(--blue-ink)}
 .xref-flash{animation:xrefFlash 1.8s ease-out}
 @keyframes xrefFlash{0%,35%{box-shadow:0 0 0 4px color-mix(in srgb,var(--blue) 55%,transparent);border-radius:12px}100%{box-shadow:0 0 0 4px transparent}}
 
