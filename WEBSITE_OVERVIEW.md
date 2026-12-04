@@ -1,4 +1,4 @@
-> **Cập nhật 01/12/2026.** App demo có ba mục trạm, mỗi sông một mục. Tô Lịch phát lại dữ liệu mô phỏng, Kim Ngưu dùng Wokwi, Nhuệ dự kiến và chưa có số đo. Đề xuất phần cứng là một trạm trên sông Tô Lịch trong bốn tháng, với ngân sách dự toán 54.727.247 VND.
+> **Cập nhật 04/12/2026.** App demo có ba mục trạm, mỗi sông một mục. Tô Lịch phát lại dữ liệu mô phỏng, Kim Ngưu dùng Wokwi, Nhuệ dự kiến và chưa có số đo. Đề xuất phần cứng là một trạm trên sông Tô Lịch trong bốn tháng, với ngân sách dự toán 64.727.247 VND. Các mục 5.1–5.5 mô tả nội dung; khi lệch với code trong `website/` thì code là chuẩn.
 
 # Hanoi WaterWatch: tổng quan toàn bộ website
 
@@ -159,7 +159,7 @@ Nhóm giữ lại ý hay của hai phương án còn lại: dân báo ô nhiễm
 | Inside a station | Trạm 3D và 5 bộ phận: pin mặt trời 20 W; hộp điều khiển ESP32 + 4G; lồng đầu dò inox (vệ sinh bằng tay khi bảo trì); hộp khoá trên mực ngập; biển ID và mã QR |
 | Alert rules | Ngưỡng theo QCVN 08:2023/BTNMT, kèm simulator cảm biến |
 | Live demo | Demo điện thoại, ô trạng thái, nút điều khiển, nhật ký |
-| Prototyping | Ba tab: P1 Sensor station (ESP32 trên Wokwi), P2 Map app (web app mobile, Việt–Anh, chữ lớn), P3 Station model (Tinkercad ghép ảnh bờ kè) |
+| Prototyping | Ba prototype hiện cùng lúc, ảnh bên trái, chữ bên phải: P1 Sensor station (simulator ESP32, 40/40 lượt đạt), P2 Map app (web app đã deploy), P3 Station model (mô hình 3D three.js) |
 | Testing | Bốn kịch bản: nước bình thường, xả đột ngột, một đột biến giả, trở lại bình thường; phần phản hồi và hạn chế |
 
 | Chỉ số | Ngưỡng trên web |
@@ -175,15 +175,15 @@ Trong hai tuần đầu, mỗi trạm tự học mức nền của mình. Hạn 
 
 | # | Mục | Nội dung chính |
 |---|---|---|
-| 1 | Rollout plan | Khảo sát một điểm trên Tô Lịch, đo nền hai tuần, vận hành thử và đánh giá vào cuối tháng 4. |
+| 1 | Rollout plan | Bốn bước: khảo sát và chuẩn bị → hai tuần đo nền → vận hành bốn tháng → quyết định ở tháng 4. |
 | 2 | Operation | Đơn vị chủ quản, đơn vị vận hành, lab, phường và dân. Dự kiến hai chuyến vào tháng 2 và 4. Tần suất thực tế phụ thuộc hướng dẫn thiết bị. Mục tiêu sửa 48 giờ cần thống nhất với đơn vị vận hành. |
-| 3 | Cost analysis | Dự toán 54.727.247 VND cho một trạm trong bốn tháng. Table 4 và Appendix E ghi cơ sở cho từng khoản. |
+| 3 | Cost analysis | Dự toán 64.727.247 VND cho một trạm trong bốn tháng: tổng, thanh tỷ trọng và Table 4; chi tiết ở Appendix E. |
 | 4 | Risks and community reaction | Số đo sai gần ngưỡng, bám bẩn và trôi, mệt mỏi cảnh báo, mất cắp hoặc ngập, nhà máy phản đối, khoảng cách số |
 | 5 | Life cycle | Bánh xe 6 giai đoạn: Materials, Assembly, Transport, Installation, Use, End of life; mỗi giai đoạn có tác động, bên liên quan, cách ứng phó |
 | 6 | Journey map | Kịch bản bà Lan, 58 tuổi, nuôi cá ở Thanh Trì: 02:00 xả thải → 02:01 phát hiện → 02:02 nhận SMS → 06:00 giữ được cá → ngày 2 lấy mẫu |
 | 7 | Recommendations | Chốt báo giá và bên trả phí; thử 1 trạm ngoài thực địa; thống nhất vai trò pháp lý của dữ liệu; thử với người lớn tuổi; thêm cảm biến amoni; công khai và liên kết dữ liệu |
 
-Dự toán bốn tháng gồm 37.023.247 VND dựng trạm, 3.000.000 VND cho hai chuyến, 4.004.000 VND cho các dịch vụ, 700.000 VND vật tư bổ sung và quỹ dự phòng cố định 10.000.000 VND. Quỹ dự phòng tương đương 22,36% chi phí trước dự phòng. Khoản dựng trạm đã bao gồm bộ pH dự phòng và dung dịch ban đầu. Ngân sách là ước tính và nguồn tài trợ chưa được xác nhận.
+Dự toán bốn tháng là **64.727.247 VND**, gồm: dựng trạm 42.023.247, quảng bá 5.000.000, hai chuyến bảo trì 3.000.000, cloud/SIM/hỗ trợ/tin nhắn 4.004.000, vật tư bổ sung 700.000 và quỹ dự phòng cố định 10.000.000 (chi phí trước dự phòng 54.727.247). Khoản dựng trạm gồm thiết bị lõi 13.933.146, bộ pH dự phòng 1.683.506, dung dịch ban đầu và vỏ kính cường lực 5.000.000. Ngân sách là ước tính, chưa phải báo giá, và nguồn tài trợ chưa được xác nhận.
 
 [Chi tiết dự toán và liên kết nguồn](website/public/documents/four-month-pilot-2026-12-01.html)
 
@@ -202,7 +202,7 @@ Có thêm phần Teamwork declaration (ai làm gì).
 
 ### 5.6 References và Appendices
 
-- **References:** 24 nguồn theo APA 7, link bấm được, có ô tìm kiếm.
+- **References:** danh sách APA 7, link bấm được, có ô tìm kiếm.
 - **Appendices** (không tính vào giới hạn từ):
 
 | Phụ lục | Nội dung |
@@ -211,12 +211,12 @@ Có thêm phần Teamwork declaration (ai làm gì).
 | B | Biên bản họp và buổi chấm ma trận |
 | C | Khảo sát và phỏng vấn |
 | D | Dữ liệu kiểm thử prototype |
-| E | Bảng vật tư và ảnh chụp giá (đã có link) |
-| F | Khai báo dùng AI (Claude, ChatGPT) và nhật ký prompt |
+| E | Sổ chi phí bốn tháng, nguồn giá và bảng báo giá kính |
+| F | Khai báo dùng AI và nhật ký prompt theo từng thành viên |
 
 ## 6. Live demo
 
-Ba thành phần trên trang Solution dùng chung một trạm mô phỏng **HWW-KNG-001, sông Kim Ngưu, mô phỏng** (trạm giữa trong ba trạm thí điểm). Bản đồ trong điện thoại hiện cả ba trạm HWW-TLH-001, HWW-KNG-001, HWW-NHU-001. Simulator là nguồn dữ liệu duy nhất.
+Ba thành phần trên trang Solution dùng chung một trạm mô phỏng **HWW-KNG-001, sông Kim Ngưu, mô phỏng** (trạm mô phỏng trong ba mục trạm demo). Bản đồ trong điện thoại hiện cả ba trạm HWW-TLH-001, HWW-KNG-001, HWW-NHU-001. Simulator là nguồn dữ liệu duy nhất.
 
 ```text
  Nút Discharge / Spike / Reset ──sim-cmd──► Simulator ESP32 (iframe)

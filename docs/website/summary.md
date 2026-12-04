@@ -1,4 +1,4 @@
-> **Sửa phạm vi 30/11/2026:** Ba trạm demo tổng cộng, mỗi sông một trạm. Tô Lịch phát lại mô phỏng, Kim Ngưu Wokwi mô phỏng, Nhuệ dự kiến/chưa có số đo. Lịch phần cứng 0/6/6 và ngân sách ba năm là giả định tương lai; không là lịch vận hành thực tế của demo.
+> **Cập nhật 04/12/2026:** Ba mục trạm demo, mỗi sông một mục. Tô Lịch phát lại mô phỏng, Kim Ngưu Wokwi mô phỏng, Nhuệ dự kiến/chưa có số đo. Đề xuất phần cứng: một trạm trên Tô Lịch trong bốn tháng, dự toán 64.727.247 VND. Kế hoạch ba trạm/ba năm trước đây đã bỏ.
 
 # Hanoi WaterWatch: tóm tắt toàn bộ website
 
@@ -19,8 +19,8 @@ Báo cáo cuối kỳ của **Group One** (6 thành viên), môn *Communication 
 | Vấn đề | Xả thải bị phát hiện chậm vài ngày và không truy ra được nguồn |
 | Giải pháp | Trạm cảm biến ở cửa xả, bản đồ màu và cảnh báo tức thời |
 | Ai hưởng lợi | Dân ven sông, cơ quan môi trường, nông dân hạ lưu |
-| Chi phí thí điểm | Core ba trạm 41.799.438 VND; có một kit pH chung là 43.482.944 VND. Dự toán phần cứng/vận hành giả định 339.314.885 VND gồm dự phòng, không phải chi thực tế demo. |
-| Trạng thái | Prototype mô phỏng đang chạy, đang kiểm thử người dùng |
+| Chi phí thí điểm | 64.727.247 VND cho một trạm trong bốn tháng (gồm dự phòng 10.000.000); thiết bị lõi 13.933.146 VND. Là dự toán, không phải chi thực tế. |
+| Trạng thái | Prototype mô phỏng đạt 40/40 lượt kiểm thử; phản hồi người dùng chưa có |
 
 ## 2. Từng trang
 
@@ -83,20 +83,20 @@ Báo cáo cuối kỳ của **Group One** (6 thành viên), môn *Communication 
 - **Demo điện thoại tương tác:** nút Simulate a discharge, Single spike, Reset. Chạy cùng luật 3 lần liên tiếp; một lần tăng vọt đơn lẻ bị bỏ qua.
 - **Trang demo ẩn** (nút Demo ở mục Try it, địa chỉ #solution-live): điện thoại bên trái, trạm 3D bên phải.
 - **Ba prototype (làm không cần phần cứng thật):**
-  - **P1 Sensor station:** mạch ESP32 trên Wokwi, đọc mỗi 2 giây, áp luật QCVN và 3 lần liên tiếp, gửi qua MQTT và báo Telegram. Kiểm thử bốn kịch bản, mỗi kịch bản 10 lần.
-  - **P2 Map app:** web app mobile (HTML, JavaScript) nhận dữ liệu từ P1, song ngữ Việt–Anh, chế độ chữ lớn, đăng trên GitHub Pages. Thử với 5–8 người dùng, gồm cả người lớn tuổi, bằng 3 nhiệm vụ và bảng hỏi SUS.
-  - **P3 Station model:** mô hình 3D bằng Tinkercad ghép vào ảnh bờ kè Hà Nội; hỏi 5 người trạm làm gì và họ lo gì.
+  - **P1 Sensor station:** simulator ESP32 trên trình duyệt và firmware Wokwi, đọc mỗi 2 giây, áp luật 3 lần liên tiếp. 40/40 lượt đạt, điện thoại cảnh báo trung vị 5,5 giây, không báo giả.
+  - **P2 Map app:** web app song ngữ Việt–Anh với Map, Overview, Alerts và trang quản trị, đã deploy tại hanoi-waterwatch.vercel.app (dữ liệu mô phỏng). Phiên thử với người dân theo Appendix D, chưa có kết quả.
+  - **P3 Station model:** mô hình 3D tương tác (three.js) trên bờ kè Hà Nội, liên kết với simulator.
 - **Kiểm thử:** bình thường 5 phút (không báo), xả đột ngột (có báo, đo thời gian tới điện thoại), tăng vọt đơn lẻ (không báo), trở lại bình thường (bản đồ về xanh). Mỗi kịch bản có ô kết quả /10.
 - **Hạn chế đã nêu:** simulator kiểm tra logic phát hiện và cảnh báo, không kiểm tra độ chính xác cảm biến trong nước thật. Đầu dò oxy cần hiệu chuẩn thường xuyên, cửa xả thật có bám bẩn và ngập, nên đề xuất thí điểm thực địa.
 
 ### Implementation
 Trang đi theo 7 bước: Rollout plan → Operation → Cost analysis → Risks and community reaction → Life cycle → Journey map → Recommendations.
 
-- **Phạm vi:** 3 trạm trong 3 năm. Thử trạm 1, đạt cổng nghiệm thu rồi mới mua trạm 2 và 3.
-- **Vận hành (đề xuất):** 6 chuyến bảo trì chung (tháng 6–36), 18 lượt kiểm trạm, mục tiêu sửa trong 48 giờ. Hiệu chuẩn thêm theo hãng cần báo giá.
-- **Chi phí đã có giá:** ₫13.933.146 mỗi trạm; ₫41.799.438 cho 3 trạm; thêm 1 bộ pH dự phòng ₫1.683.506 thành ₫43.482.944. Tỷ giá lịch sử ₫25.940/USD.
-- **Chưa có giá:** nguồn điện, anten, hộp và gá, lắp đặt, SIM, hosting, chuyến bảo trì, sửa chữa, thải bỏ. Chưa có tổng ngân sách đầy đủ, chưa có bên cam kết chi trả.
-- **Nguồn số liệu:** nhánh feature/ba-nguyen-cost-analysis, commit 0aa14906.
+- **Phạm vi:** một trạm trên Tô Lịch trong bốn tháng: khảo sát và chuẩn bị → hai tuần đo nền → vận hành → quyết định ở tháng 4.
+- **Vận hành (đề xuất):** hai chuyến bảo trì ở tháng 2 và 4, mục tiêu sửa trong 48 giờ (cần thống nhất với đơn vị vận hành).
+- **Dự toán:** dựng trạm 42.023.247; quảng bá 5.000.000; hai chuyến 3.000.000; cloud/SIM/hỗ trợ 4.004.000; vật tư 700.000; dự phòng 10.000.000; tổng **64.727.247 VND**. Tỷ giá lịch sử ₫25.940/USD.
+- **Chưa chắc chắn:** nhiều khoản là mức dự trù, chưa phải báo giá; chưa có bên cam kết chi trả.
+- **Nguồn số liệu:** `website/src/content/four-month-budget.ts` và workbook `website/public/documents/four-month-pilot-2026-12-01.html`.
 
 **Other considerations** (cùng trang Implementation):
 
@@ -146,7 +146,7 @@ Phụ lục không tính vào giới hạn 4.000 từ: A (điều lệ nhóm), B
 
 ## 4. Chỗ còn trống và chỗ lệch cần nhóm xử lý
 
-- **Chi phí và triển khai còn thiếu:** báo giá nguồn điện, anten, hộp, lắp đặt, SIM, hosting, bảo trì; người vận hành chính và dự phòng; bên trả phí; ngưỡng nghiệm thu.
-- **Còn chỗ giữ chỗ chờ điền:** kết quả /10 của bốn kịch bản kiểm thử, kết quả SUS, phản hồi và thay đổi ở phiên bản 2, liên kết video và mạch Wokwi, tiểu sử của Châu Hoàng Tuấn, và các liên kết phụ lục còn trống.
+- **Chi phí và triển khai còn thiếu:** báo giá nhà cung cấp cho các khoản dự trù, người vận hành chính và dự phòng, bên trả phí, ngưỡng nghiệm thu.
+- **Còn chờ nhóm cung cấp:** Team Charter đã ký, biên bản và điểm danh họp, kết quả khảo sát/thử người dùng, khai báo AI của Thư.
 - **Giá:** là giá niêm yết ghi ngày 19–25/11, chưa phải báo giá nhà cung cấp.
 - **Giá trị demo:** số đo trong trạm 3D và simulator là ví dụ minh họa, không phải số đo thực địa.

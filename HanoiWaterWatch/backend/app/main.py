@@ -13,9 +13,21 @@ import jwt
 from .service import Service,Problem,now,stamp,dt,ROOT
 from .schemas import Batch
 from .models import *
+from .notifications import notification_routes
+from .production import require_migrated_schema, require_production_database
+
+DEMO_LOOPS = {'HWW-TLH-001': 'tlh-demo', 'HWW-KNG-001': 'kng-demo', 'HWW-NHU-001': 'nhu-demo'}
 
 def create_app(database_url=None,testing=False):
-    service=Service(database_url or os.getenv('DATABASE_URL','sqlite:///./waterwatch.db'),testing)
+    database_url = database_url or os.getenv('DATABASE_URL')
+    production = os.getenv('APP_ENV') == 'production'
+    if production:
+        require_production_database(database_url)
+        if os.getenv('COOKIE_SECURE', 'true').lower() != 'true':
+            raise RuntimeError('Production requires COOKIE_SECURE=true.')
+        if os.getenv('DEMO_MODE', 'true').lower() != 'false' or os.getenv('REPLAY_TLH_ENABLED', 'true').lower() != 'false':
+            raise RuntimeError('Production requires DEMO_MODE=false and REPLAY_TLH_ENABLED=false.')
+    service=Service(database_url or 'sqlite:///./waterwatch.db',testing)
     secret=os.getenv('JWT_SECRET','test-only-secret-32-characters-long' if testing else '')
     if len(secret)<32: raise RuntimeError('JWT_SECRET must contain at least 32 characters')
     runs={};tasks=set();limits={};login_limits={};started=time.monotonic()
@@ -23,8 +35,29 @@ def create_app(database_url=None,testing=False):
     restart_tickets = {}
     def track(task):
         tasks.add(task);task.add_done_callback(tasks.discard);return task
+    def demo_loops_on():
+        return os.getenv('DEMO_MODE','true').lower()=='true' and os.getenv('REPLAY_TLH_ENABLED','true').lower()=='true'
+    async def resume_demo_loops():
+        # Keep each demo station's recording running: after the admin turns a station
+        # back on, or when a live device has been quiet for a minute.
+        for code, recording in DEMO_LOOPS.items():
+            if code in restart_tickets or not (ROOT/'shared/fixtures/replays'/(recording+'.jsonl')).exists():
+                continue
+            with service.DB() as db:
+                st = db.get(Station, code)
+                if not st or st.lifecycle != 'active' or st.registry['station']['data_mode'] == 'planned':
+                    continue
+                if st.current_session in runs:
+                    continue
+                session = db.get(Session, st.current_session) if st.current_session else None
+                if session and not session.ended_at and st.last_frame and (now()-dt(st.last_frame)).total_seconds() < 60:
+                    continue
+            try:
+                await start_replay(recording,{'station_code':code,'speed':1,'takeover':True,'loop':True})
+            except Problem:
+                pass
     async def monitor():
-        last_purge=None
+        last_purge=None;last_resume=time.monotonic()
         while True:
             await asyncio.sleep(1)
             try:
@@ -32,13 +65,28 @@ def create_app(database_url=None,testing=False):
                 ict=now()+timedelta(hours=7)
                 if ict.hour==3 and last_purge!=ict.date():
                     await asyncio.to_thread(service.purge);last_purge=ict.date()
+                if demo_loops_on() and time.monotonic()-last_resume>=10:
+                    last_resume=time.monotonic();await resume_demo_loops()
             except SQLAlchemyError:pass
     @asynccontextmanager
     async def lifespan(app):
-        service.seed()
+        if production:
+            require_migrated_schema(service.engine)
+        else:
+            service.seed()
         if not testing:
             track(asyncio.create_task(monitor()))
-            if os.getenv('DEMO_MODE','true').lower()=='true' and os.getenv('REPLAY_TLH_ENABLED','true').lower()=='true' and (ROOT/'shared/fixtures/replays/tlh-loop.jsonl').exists():await start_replay('tlh-loop',{'station_code':'HWW-TLH-001','speed':1,'takeover':True,'loop':True})
+            if demo_loops_on():
+                # Each demo station repeats its own 30-minute recording (tools/gen_demo_loops.py).
+                # A live Wokwi device can still take Kim Nguu over while the recording runs.
+                for code, recording in DEMO_LOOPS.items():
+                    if not (ROOT/'shared/fixtures/replays'/(recording+'.jsonl')).exists():
+                        continue
+                    with service.DB() as db:
+                        st = service.station(db, code)
+                        autorun = st.lifecycle == 'active' and st.registry['station']['data_mode'] != 'planned'
+                    if autorun:
+                        await start_replay(recording,{'station_code':code,'speed':1,'takeover':True,'loop':True})
         yield
         pending = list(tasks)
         for task in pending:task.cancel()
@@ -55,8 +103,8 @@ def create_app(database_url=None,testing=False):
     async def security(request,call_next):
         if request.method in ('POST','PUT','PATCH','DELETE') and request.url.path.startswith('/api/v1/') and not request.url.path.endswith('/ingest/frames'):
             if request.headers.get('X-Requested-With')!='hww' or not request.headers.get('Content-Type','').startswith('application/json'):return await problem(request,Problem(403,'forbidden','JSON and X-Requested-With: hww are required'))
-        response=await call_next(request);response.headers.update({'X-Content-Type-Options':'nosniff','Referrer-Policy':'same-origin','Strict-Transport-Security':'max-age=31536000; includeSubDomains'})
-        if response.headers.get('Content-Type','').startswith('text/html'):response.headers['Content-Security-Policy']="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org; connect-src 'self'; frame-ancestors 'none'"
+        response=await call_next(request);response.headers.update({'X-Content-Type-Options':'nosniff','Referrer-Policy':'strict-origin-when-cross-origin','Strict-Transport-Security':'max-age=31536000; includeSubDomains'})
+        if response.headers.get('Content-Type','').startswith('text/html'):response.headers['Content-Security-Policy']="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://tile.openstreetmap.org; connect-src 'self'; frame-ancestors 'self'"
         return response
     def current(request,role=None):
         token=request.cookies.get('hww_session');user=None
@@ -91,10 +139,10 @@ def create_app(database_url=None,testing=False):
         return {'status':'ok','db':'ok','app_version':'1.0.0','uptime_s':time.monotonic()-started,'ingest_enabled':os.getenv('INGEST_ENABLED','true').lower()=='true','is_simulated':True}
     @app.get('/api/v1/meta')
     def meta():return dict(app_version='1.0.0',version='1.0.0',features={'sse':False},languages=['en','vi'],model={'glb_path':'/models/station-v1.glb','version':1},api_version='v1',registry_version=1,server_time=stamp(),frame_interval_ms=int(os.getenv('FRAME_INTERVAL_MS','2000')),offline_after_s=int(os.getenv('OFFLINE_AFTER_S','15')),session_end_after_s=int(os.getenv('SESSION_END_AFTER_S','60')),wokwi_project_url=os.getenv('WOKWI_PROJECT_URL') or None,sse_enabled=False,is_simulated=True)
-    def metadata(st):return {**st.registry['station'],'sensors':[{**s,**service.types[s['channel']]} for s in st.registry['sensors']],'model':st.registry['model'],'device':st.registry.get('device'),'registry_version':st.registry['registry_version'],'is_simulated':True}
+    def metadata(st):return {**st.registry['station'],'lifecycle':st.lifecycle,'sensors':[{**s,**service.types[s['channel']]} for s in st.registry['sensors']],'model':st.registry['model'],'device':st.registry.get('device'),'registry_version':st.registry['registry_version'],'is_simulated':True}
     @app.get('/api/v1/stations')
     def stations():
-        with service.DB() as db:return {'items':[metadata(s) for s in db.scalars(select(Station).order_by(Station.code))],'is_simulated':True}
+        with service.DB() as db:return {'items':[metadata(s) for s in db.scalars(select(Station).where(Station.lifecycle != 'archived').order_by(Station.code))],'is_simulated':True}
     @app.get('/api/v1/stations/{code}')
     def station(code):
         with service.DB() as db:return metadata(service.station(db,code))
@@ -327,6 +375,10 @@ def create_app(database_url=None,testing=False):
             await asyncio.gather(*stopped,return_exceptions=True)
             runs.clear()
             with service.lock,service.DB.begin() as db:
+                quality_events = select(Notification.id).where(Notification.kind == 'water_quality')
+                db.execute(delete(NotificationDelivery).where(NotificationDelivery.notification_id.in_(quality_events)))
+                db.execute(delete(Notification).where(Notification.kind == 'water_quality'))
+                db.execute(delete(WaterCondition))
                 counts={name:db.scalar(select(func.count()).select_from(model)) for name,model in [('sessions',Session),('frames',FrameRow),('measurements',Measurement),('alerts',Alert)]};db.execute(delete(Event));db.execute(delete(Measurement));db.execute(delete(Alert));db.execute(delete(Review));db.execute(delete(FrameRow));db.execute(delete(Session))
                 for s in db.scalars(select(Sensor)):s.value=None;s.measured_at=None;s.received_at=None;s.quality=None;s.gen=None;s.fault_reason=None;s.status='unavailable';s.status_since=stamp();s.last_valid_at=None;s.last_valid_value=None;s.rule_state={};s.historical_rule_state={}
                 for s in db.scalars(select(Station)):s.version+=1;s.status='unavailable';s.status_since=stamp();s.active_device=None;s.current_session=None;s.last_frame=None;s.last_measured=None
@@ -384,6 +436,7 @@ def create_app(database_url=None,testing=False):
         if not lines:raise Problem(422,'validation_error')
         with service.DB() as db:
             station = service.station(db,code)
+            if station.lifecycle != 'active':raise Problem(409,'station_inactive')
             if station.registry['station']['data_mode']=='planned':raise Problem(409,'station_busy')
             device = db.get(Device,'replay-'+code.lower())
             previous_id = station.current_session
@@ -413,7 +466,10 @@ def create_app(database_url=None,testing=False):
                         await asyncio.gather(write,return_exceptions=True)
                         raise
             except asyncio.CancelledError:reason='replay_stopped';raise
-            except (Problem, SQLAlchemyError):reason='replay_failed';raise
+            except Problem as e:
+                if e.code!='station_busy':reason='replay_failed';raise
+                reason='superseded_by_device'  # a live device took the station over
+            except SQLAlchemyError:reason='replay_failed';raise
             finally:
                 finish_replay(sid,reason)
                 if loop and reason=='replay_finished':
@@ -432,6 +488,12 @@ def create_app(database_url=None,testing=False):
             with service.DB() as db:return {**service.session_dict(db.get(Session,id)),'is_simulated':True}
     @app.get('/api/v1/stream')
     def stream():raise Problem(503,'sse_disabled','Polling is supported; SSE is deferred')
+    notification_routes(app, service, current)
+    from .community import community_routes
+    community_routes(app, service, current, payload)
+    from .admin import register_admin
+    register_admin(app, service, current, payload, parse_range, metadata, replay_control,
+                   restart_tickets, cancel_replay)
     @app.api_route('/{path:path}',methods=['GET','HEAD'],include_in_schema=False)
     def spa(path:str):
         if path.startswith('api/'):raise Problem(404,'not_found')
