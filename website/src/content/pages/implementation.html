@@ -5,50 +5,55 @@
     <p class="crumbs"><a href="#home">Home</a> / Implementation</p>
     <h1>Implementation</h1>
     <p class="lede">A four-month pilot of one station, followed by a decision on what comes next.</p>
-    <nav class="subnav" aria-label="On this page"><a href="#implementation-plan">1 · Rollout plan</a><a href="#implementation-owners">2 · Operation</a><a href="#implementation-cost">3 · Cost analysis</a><a href="#implementation-risks">4 · Risks and community reaction</a><a href="#implementation-lifecycle">5 · Life cycle</a><a href="#implementation-journey">6 · Journey map</a><a href="#implementation-recommendations">7 · Recommendations</a></nav>
+    <nav class="subnav" aria-label="On this page"><a href="#implementation-plan">Rollout plan</a><a href="#implementation-owners">Operation</a><a href="#implementation-cost">Cost analysis</a><a href="#implementation-risks">Risks and community reaction</a><a href="#implementation-lifecycle">Life cycle</a><a href="#implementation-journey">Journey map</a><a href="#implementation-recommendations">Recommendations</a></nav>
   </div></header>
 
   <section class="band" id="implementation-plan">
     <div class="wrap">
-      <div class="head reveal"><p class="kicker">1 · Rollout plan</p><h2>One Tô Lịch hardware pilot</h2><p>The demo has three station entries (Tô Lịch replay, Kim Ngưu Wokwi, Nhuệ planned). The physical pilot is one Tô Lịch station for four months; site and start date are unconfirmed.</p></div>
-      <ol class="ro-stages" role="list">
-        <li class="reveal" style="--i:0">
-          <span class="ro-num" data-nocount aria-hidden="true">1</span>
-          <p class="ro-date">Before launch</p>
-          <h3>Survey and prepare</h3>
-          <ul><li>Select one Tô Lịch site; agree access.</li><li>Plan ₫42.0 million for setup; train two technicians.</li></ul>
-        </li>
-        <li class="reveal d1" style="--i:1">
-          <span class="ro-num" data-nocount aria-hidden="true">2</span>
-          <p class="ro-date">Weeks 1–2</p>
-          <h3>Baseline and test</h3>
-          <ul><li>Check reference readings, power and 4G recovery.</li></ul>
-        </li>
-        <li class="reveal d2" style="--i:2">
-          <span class="ro-num" data-nocount aria-hidden="true">3</span>
-          <p class="ro-date">Months 1–4</p>
-          <h3>Operate</h3>
-          <ul><li>Two visits in months 2 and 4; record alerts, false alarms and downtime.</li></ul>
-        </li>
-        <li class="reveal d3" style="--i:3">
-          <span class="ro-num" data-nocount aria-hidden="true">4</span>
-          <p class="ro-date">Month 4</p>
-          <h3>Decide</h3>
-          <ul><li>Evaluate accuracy, connectivity, power and whether to keep, move or expand.</li></ul>
-        </li>
-      </ol>
-      <p class="ro-sum reveal" data-nocount><span><b>1</b> station on the Tô Lịch</span><span><b>4</b> months</span><span><b>2</b> service visits</span><span><b>₫42.0M</b> setup</span><span><b>₫64.7M</b> total, <a href="#implementation-cost">see budget</a></span></p>
+      <div class="head reveal"><p class="kicker">Rollout plan</p><h2>One hardware pilot, four stages</h2><p>The physical pilot is one station for four months. The city reports every Tô Lịch outlet intercepted since August 2025 (<a href="#references">Hanoi Investment Promotion and Business Support Center, 2025</a>), so the site must be an outfall or overflow that still discharges, or else a surveyed Kim Ngưu or Nhuệ outfall. Site and start date are unconfirmed.</p></div>
+      <div class="rollflow">
+        <ol class="flow-stages" role="list">
+          <li class="flow-stage reveal" style="--c:#2f7fc1">
+            <span class="flow-node" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6"/><path d="m20 20-4.6-4.6M11 8v6M8 11h6"/></svg></span>
+            <p class="flow-when">Before launch</p>
+            <h3>Survey and prepare</h3>
+            <ul><li>Find a discharging outfall with the drainage company; agree safe access.</li><li>Plan ₫42.0 million for setup; train two technicians.</li></ul>
+            <p class="flow-gate"><b>Go if</b>access, a safe capture point and 4G are confirmed.</p>
+          </li>
+          <li class="flow-stage reveal d1" style="--c:#1f9bb4">
+            <span class="flow-node" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 12h4l3-7 4 14 3-7h4"/></svg></span>
+            <p class="flow-when">Weeks 1–2</p>
+            <h3>Baseline and test</h3>
+            <ul><li>Compare probes with reference samples; check solar power and 4G recovery.</li></ul>
+            <p class="flow-gate"><b>Go if</b>readings match the reference and the station runs a week unattended.</p>
+          </li>
+          <li class="flow-stage reveal d2" style="--c:#2aa37a">
+            <span class="flow-node" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg></span>
+            <p class="flow-when">Months 1–4</p>
+            <h3>Operate</h3>
+            <ul><li>Two visits in months 2 and 4; record alerts, false alarms and downtime.</li></ul>
+            <p class="flow-gate"><b>Stop if</b>faults repeat or access becomes unsafe.</p>
+          </li>
+          <li class="flow-stage reveal d3" style="--c:#6fae1f">
+            <span class="flow-node" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 22v-9M12 13 5.5 6.5M12 13l6.5-6.5M5 10V6h4M19 10V6h-4"/></svg></span>
+            <p class="flow-when">Month 4</p>
+            <h3>Decide</h3>
+            <ul><li>Score the pilot against Table 5.</li></ul>
+            <p class="flow-out" data-nocount><span>Keep</span><span>Move</span><span>Expand</span></p>
+          </li>
+        </ol>
+      </div>
     </div>
   </section>
 
   <section class="band" id="implementation-owners" style="background:var(--surface-2)">
     <div class="wrap">
-      <div class="head reveal"><p class="kicker">2 · Operation</p><h2>Who runs it and keeps it working</h2><p class="lede">Proposed roles; each needs a written agreement.</p></div>
+      <div class="head reveal"><p class="kicker">Operation</p><h2>Who runs it and keeps it working</h2><p class="lede">Proposed roles; none is agreed yet, and each needs a written agreement.</p></div>
       <div class="operation-roles">
         <section class="operation-role">
           <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M6 17 24 7l18 10H6Zm4 22h28M7 42h34M15 20v16m9-16v16m9-16v16"/></svg>
           <h3>Department of Agriculture and Environment</h3>
-          <p>Owns the stations and data, receives alerts, sends inspectors.</p>
+          <p>Proposed owner of the stations and data; receives alerts and decides on inspections.</p>
         </section>
         <section class="operation-role">
           <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="6" y="9" width="36" height="24" rx="3"/><path d="M17 40h14m-7-7v7M12 23h6l4-7 4 11 4-5h6"/></svg>
@@ -56,14 +61,19 @@
           <p>Runs the platform and repairs stations; a backup operator is needed before expanding.</p>
         </section>
         <section class="operation-role">
+          <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M6 14h14v8h8v-8h14M6 34h36M14 22v12m20-12v12M20 26h8"/><circle cx="24" cy="9" r="3"/></svg>
+          <h3>Drainage network and Yên Xá plant</h3>
+          <p>Run interceptors and treatment; alerts flag overflows. Operator unconfirmed.</p>
+        </section>
+        <section class="operation-role">
           <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M18 7h12m-10 0v13L10 36a3 3 0 0 0 3 5h22a3 3 0 0 0 3-5L28 20V7M16 30h16m-10 5h1m6 1h1"/></svg>
           <h3>Accredited laboratory</h3>
-          <p>Tests the sample that supports any fine.</p>
+          <p>Tests inspectors’ samples, the evidence any enforcement would need.</p>
         </section>
         <section class="operation-role">
           <svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><circle cx="18" cy="17" r="6"/><path d="M6 38v-4a12 12 0 0 1 24 0v4H6Zm25-27a6 6 0 1 1 0 12m2 5a10 10 0 0 1 9 10h-7"/></svg>
           <h3>Wards and residents</h3>
-          <p>Share alerts, report pollution with photos, watch the sites.</p>
+          <p>Pass alerts on through ward channels and watch the sites; photo reports are planned.</p>
         </section>
       </div>
       <section class="maintenance-schedule">
@@ -80,11 +90,11 @@
 
   <section class="band" id="implementation-cost">
     <div class="wrap">
-      <div class="head reveal"><p class="kicker">3 · Cost analysis</p><h2>One-station pilot budget</h2></div>
+      <div class="head reveal"><p class="kicker">Cost analysis</p><h2>One-station pilot budget</h2></div>
       <div class="cb-top">
         <div class="cb-total reveal">
           <p class="cb-lab">Four-month total</p>
-          <p class="cb-sum">₫64,727,247</p>
+          <p class="cb-sum"><span class="cur">₫</span>64,727,247</p>
           <p>Planning budget for one station, including a fixed 10,000,000 VND reserve.</p>
           <div class="cb-bar" data-nocount aria-hidden="true"><i class="c1" style="flex-basis:64.9%"></i><i class="c2" style="flex-basis:7.7%"></i><i class="c3" style="flex-basis:4.6%"></i><i class="c4" style="flex-basis:6.2%"></i><i class="c5" style="flex-basis:1.1%"></i><i class="c6" style="flex-basis:15.4%"></i></div>
           <ul class="cb-legend" data-nocount role="list"><li class="c1"><span>Setup</span><b>42.0M</b></li><li class="c2"><span>Advertising</span><b>5.0M</b></li><li class="c3"><span>Visits</span><b>3.0M</b></li><li class="c4"><span>Cloud and SIM</span><b>4.0M</b></li><li class="c5"><span>Supplies</span><b>0.7M</b></li><li class="c6"><span>Reserve</span><b>10.0M</b></li></ul>
@@ -98,7 +108,7 @@
       </div>
       <div class="cb-table reveal" id="planning-summary">
         <table class="pilot-cost-table">
-          <caption>Table 4. Pilot budget for one station over four months (VND); planning amounts, not supplier quotations.</caption>
+          <caption>Table 4. Pilot budget for one station over four months (VND; total ₫64,727,247); planning amounts, not supplier quotations.</caption>
           <thead><tr><th scope="col">Item and calculation</th><th scope="col">Type</th><th scope="col">VND</th><th scope="col" data-nocount>Share</th></tr></thead>
           <tbody>
             <tr class="c1"><th scope="row">One-off setup<small>Equipment, glass enclosure, integration, installation, starter stock</small></th><td><span class="budget-tag capex">CAPEX</span></td><td class="amt">42,023,247</td><td class="share" data-nocount><span><i style="width:64.9%"></i></span><b>64.9%</b></td></tr>
@@ -108,7 +118,6 @@
             <tr class="c5"><th scope="row">Additional supplies<small>Excludes starter stock</small></th><td><span class="budget-tag opex">OPEX</span></td><td class="amt">700,000</td><td class="share" data-nocount><span><i style="width:1.1%"></i></span><b>1.1%</b></td></tr>
             <tr class="c6"><th scope="row">Fixed contingency<small>Lab tests, repairs and other needs</small></th><td><span class="budget-tag reserve">Reserve</span></td><td class="amt">10,000,000</td><td class="share" data-nocount><span><i style="width:15.4%"></i></span><b>15.4%</b></td></tr>
           </tbody>
-          <tfoot><tr><th scope="row">Total<small>One station, four months</small></th><td></td><td class="amt">64,727,247</td><td class="share" data-nocount><b>100%</b></td></tr></tfoot>
         </table>
       </div>
       <div class="cb-notes">
@@ -120,15 +129,22 @@
         <section>
           <h3>Who pays?</h3>
           <ul class="cost-payers" role="list">
-            <li><span aria-hidden="true">₫</span><p>A city or institutional pilot fund is proposed for setup and operation; households pay nothing.</p></li>
-            <li><span aria-hidden="true">₫</span><p>No funding commitment is claimed.</p></li>
-            <li><span aria-hidden="true">₫</span><p>At month four the project can decide whether to keep funding the station.</p></li>
+            <li><span aria-hidden="true">₫</span><p>A city or institutional pilot fund is proposed, not committed; households pay nothing.</p></li>
             <li><span aria-hidden="true">₫</span><p>A grant or loan may be investigated (<a href="#references">Prime Minister of Vietnam, 2014</a>; <a href="#references">Văn Anh, 2026</a>).</p></li>
           </ul>
         </section>
         <section>
+          <h3>Spending the ₫5 million on outreach</h3>
+          <ul class="cost-reach" role="list">
+            <li><b>Residents and farmers</b>Ward Zalo, fanpage and loudspeaker notices with QR posters (<a href="#references">Vương Vân, 2026</a>); count scans and map visits.</li>
+            <li><b>Students</b>Short videos and a campus demo; count sign-ups.</li>
+            <li><b>Media and organisations</b>Direct pitches; count meetings and referrals.</li>
+          </ul>
+          <p>Organic posts first; any paid boost stays within the allowance.</p>
+        </section>
+        <section>
           <h3>After the pilot</h3>
-          <p>The station may stay or be reused under a revised budget. The structure may last seven years, but sensors and batteries may need earlier replacement and recycling. Four months may miss one season.</p>
+          <p>The station may stay or be reused. The structure may last seven years, but sensors and batteries need earlier replacement and recycling. Four months may miss a season.</p>
         </section>
       </div>
       <p class="budget-sources"><a href="#appendices-cost">Appendix E: detailed budget</a> · <a href="/documents/four-month-pilot-2026-12-01.html">Cost workbook and sources</a></p>
@@ -137,13 +153,28 @@
 
   <section class="band" id="implementation-risks" style="background:var(--surface-2)">
     <div class="wrap">
-      <div class="head reveal"><p class="kicker">4 · Risks and community reaction</p><h2>What could go wrong, and the response</h2></div>
+      <div class="head reveal"><p class="kicker">Risks and community reaction</p><h2>What could go wrong, and the response</h2></div>
       <div class="rk-lens reveal">
-        <p><b>Social</b>Trust in alerts and fair enforcement.</p>
-        <p><b>Cultural</b>Vietnamese text and familiar ward loudspeakers.</p>
-        <p><b>Environmental and budget</b>The life cycle in Figure 9 and costs in Table 4.</p>
+        <a class="rk-lens-card" href="#implementation-risks-high" style="--c:var(--blue-ink)">
+          <span class="rk-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3.2"/><path d="M3 20v-1.5A5.5 5.5 0 0 1 8.5 13h1A5.5 5.5 0 0 1 15 18.5V20"/><path d="M16 4.6a3.2 3.2 0 0 1 0 6.3M18 13.4a5.5 5.5 0 0 1 3 4.9V20"/></svg></span>
+          <h3>Social</h3>
+          <p>Trust in alerts and fair enforcement.</p>
+          <span class="rk-tags" data-nocount><i>Alert fatigue</i><i>Factory pushback</i></span>
+        </a>
+        <a class="rk-lens-card" href="#implementation-risks-mid" style="--c:var(--teal-ink)">
+          <span class="rk-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M4 10v4h3l5 4V6L7 10H4z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/></svg></span>
+          <h3>Cultural</h3>
+          <p>Vietnamese text, ward loudspeakers and Zalo.</p>
+          <span class="rk-tags" data-nocount><i>Digital divide</i></span>
+        </a>
+        <a class="rk-lens-card" href="#implementation-lifecycle" style="--c:var(--lime-ink)">
+          <span class="rk-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 19c0-8 5-13 14-14-1 9-6 14-14 14z"/><path d="M5 19c3-4 6-7 10-9"/></svg></span>
+          <h3>Environmental and budget</h3>
+          <p>The life cycle in Figure 9 and costs in Table 4.</p>
+          <span class="rk-tags" data-nocount><i>Probe fouling</i><i>Theft or flooding</i></span>
+        </a>
       </div>
-      <section class="rk-group high reveal">
+      <section class="rk-group high reveal" id="implementation-risks-high">
         <h3>High impact<span data-nocount>3 risks to handle first</span></h3>
         <div class="rk-cols" data-nocount aria-hidden="true"><span>Concern</span><span>Likelihood</span><span>Impact</span><span>What we will do</span></div>
         <ul role="list">
@@ -167,7 +198,7 @@
           </li>
         </ul>
       </section>
-      <section class="rk-group mid reveal">
+      <section class="rk-group mid reveal" id="implementation-risks-mid">
         <h3>Medium impact<span data-nocount>3 risks to monitor</span></h3>
         <div class="rk-cols" data-nocount aria-hidden="true"><span>Concern</span><span>Likelihood</span><span>Impact</span><span>What we will do</span></div>
         <ul role="list">
@@ -196,7 +227,7 @@
 
   <section class="band" id="implementation-lifecycle">
     <div class="wrap">
-      <div class="head reveal"><p class="kicker">5 · Life cycle</p><h2>A water sensor should not become water pollution</h2></div>
+      <div class="head reveal"><p class="kicker">Life cycle</p><h2>A water sensor should not become water pollution</h2></div>
       <figure class="life-cycle">
         <div class="life-cycle-body">
           <div class="life-chart" role="group" aria-label="Life-cycle chart" data-nocount></div>
@@ -212,7 +243,7 @@
 
   <section class="band jm-band" id="implementation-journey">
     <div class="wrap">
-      <div class="head reveal"><p class="kicker">6 · Journey map</p><h2>What a working station changes</h2><p class="lede">Illustrative scenario (Figure 10): Mrs Lan, 58, farms fish downstream on the Nhuệ in Thanh Trì. It assumes HWW-NHU-001 is commissioned after expansion; today the Nhuệ entry has no readings.</p></div>
+      <div class="head reveal"><p class="kicker">Journey map</p><h2>What a working station changes</h2><p class="lede">Illustrative scenario (Figure 10): Mrs Lan, 58, farms fish downstream on the Nhuệ in Thanh Trì. It assumes HWW-NHU-001 is commissioned after expansion; today the Nhuệ entry has no readings.</p></div>
       <div class="jm">
         <p class="jm-axis" data-nocount aria-hidden="true">How Mrs Lan feels</p>
         <svg class="jm-curve" viewBox="0 0 1000 100" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="jmTone" x1="0" x2="1"><stop offset=".1" stop-color="#8fb8d6"/><stop offset=".3" stop-color="#f2a541"/><stop offset=".5" stop-color="#ff6b57"/><stop offset=".7" stop-color="#7fd6e8"/><stop offset=".9" stop-color="#c8f169"/></linearGradient></defs><path d="M100 50C180 50 220 54 300 54S420 84 500 84S620 34 700 34S820 16 900 16"/></svg>
@@ -233,36 +264,60 @@
             <span class="jm-time">02:02</span>
             <div class="jm-feel"><i aria-hidden="true"></i><em>Worried</em></div>
             <h3>Warned</h3>
-            <p>She receives an SMS: do not pump river water tonight.</p>
+            <p>If ward SMS is in place, she is told to hold off pumping river water tonight.</p>
           </li>
           <li class="jm-step reveal d3" style="--y:34;--tone:#7fd6e8">
             <span class="jm-time">06:00</span>
             <div class="jm-feel"><i aria-hidden="true"></i><em>Relieved</em></div>
             <h3>Protected</h3>
-            <p>She keeps the pond gates shut and her fish survive.</p>
+            <p>She keeps the pond gates shut, so her fish are not exposed.</p>
           </li>
           <li class="jm-step reveal d4" style="--y:16;--tone:#c8f169">
             <span class="jm-time">Day 2</span>
             <div class="jm-feel"><i aria-hidden="true"></i><em>Reassured</em></div>
             <h3>Followed up</h3>
-            <p>An inspector’s sample confirms the pollution in a laboratory; checks of the drains upstream look for who released it.</p>
+            <p>An inspector samples the water; if a laboratory confirms pollution, upstream drain checks look for the source.</p>
           </li>
         </ol>
       </div>
-      <p class="cap"><b>Figure 10.</b> Journey map of one discharge night, with WaterWatch in place.</p>
+      <p class="cap"><b>Figure 10.</b> Journey map of one hypothetical discharge night, with WaterWatch in place.</p>
     </div>
   </section>
 
   <section class="band" id="implementation-recommendations">
     <div class="wrap">
-      <div class="head reveal"><p class="kicker">7 · Recommendations</p><h2>What should happen next</h2></div>
-      <div class="recommendations">
-        <section class="recommendation"><h3>Confirm quotes, operator and payer</h3><p>Settle them before ordering.</p></section>
-        <section class="recommendation"><h3>Prove one station in the field</h3><p>Test accuracy, fouling and battery life first.</p></section>
-        <section class="recommendation"><h3>Agree the legal role of the data</h3><p>Decide with the city how alerts and lab results count as evidence.</p></section>
-        <section class="recommendation"><h3>Test with older residents</h3><p>Check SMS and loudspeaker alerts with people who do not use the app.</p></section>
-        <section class="recommendation"><h3>Add ammonium sensing</h3><p>Ammonium points directly to sewage.</p></section>
-        <section class="recommendation"><h3>Share and link the data</h3><p>Publish quality-labelled data alongside the city’s river stations.</p></section>
+      <div class="head reveal"><p class="kicker">Recommendations</p><h2>What should happen next</h2></div>
+      <div class="roadmap">
+        <section class="road-phase reveal" style="--c:#2f7fc1">
+          <h3 class="road-when"><span>Before ordering</span></h3>
+          <div class="road-card"><h4>Confirm site, quotes, operator and payer</h4><p>Settle all four before ordering.</p></div>
+          <div class="road-card"><h4>Agree the legal role of the data</h4><p>An alert only screens; agree with the city how samples and laboratory results become evidence.</p></div>
+        </section>
+        <section class="road-phase reveal d1" style="--c:#2aa37a">
+          <h3 class="road-when"><span>During the pilot</span></h3>
+          <div class="road-card"><h4>Prove one station in the field</h4><p>Check accuracy, fouling, battery, 4G and downtime.</p></div>
+          <div class="road-card"><h4>Test with older residents</h4><p>Check SMS, Zalo and loudspeaker alerts with people who do not use the app.</p></div>
+        </section>
+        <section class="road-phase reveal d2" style="--c:#6fae1f">
+          <h3 class="road-when"><span>After month 4</span></h3>
+          <div class="road-card"><h4>Score it before expanding</h4><p>Decide only against Table 5.</p></div>
+          <div class="road-card"><h4>Add ammonium sensing</h4><p>A strong sewage marker, still confirmed by a laboratory.</p></div>
+          <div class="road-card"><h4>Share and link the data</h4><p>Publish quality-labelled data alongside the city’s river stations.</p></div>
+        </section>
+      </div>
+      <div class="score reveal">
+        <table class="score-table">
+          <caption>Table 5. Pilot scorecard for the month-4 decision (proposed targets).</caption>
+          <thead><tr><th scope="col">Measure</th><th scope="col">Proposed target</th><th scope="col">How it is measured</th></tr></thead>
+          <tbody>
+            <tr><th scope="row">Accuracy</th><td>Within listed probe error</td><td>Reference samples at visits</td></tr>
+            <tr><th scope="row">Uptime</th><td>95% of readings received</td><td>Platform log</td></tr>
+            <tr><th scope="row">False alerts</th><td>Under one a month</td><td>Alerts without a matching sample</td></tr>
+            <tr><th scope="row">Alert delay</th><td>Under 5 minutes</td><td>Test alert at visits</td></tr>
+            <tr><th scope="row">Cost</th><td>Within Table 4</td><td>Appendix E ledger</td></tr>
+            <tr><th scope="row">Residents</th><td>Most read an alert correctly</td><td>Ward session (Appendix D)</td></tr>
+          </tbody>
+        </table>
       </div>
     </div>
   </section>

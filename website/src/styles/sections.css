@@ -306,22 +306,6 @@
 
 /* ---------- team ---------- */
 .team{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
-.member{background:var(--surface);padding:14px 14px 26px;border-radius:6px;box-shadow:0 1px 0 var(--line);transition:transform .45s cubic-bezier(.2,.7,.2,1),box-shadow .45s}
-.member:hover{transform:translateY(-8px);box-shadow:0 26px 50px -28px rgba(11,34,56,.55)}
-.member .ph{aspect-ratio:1/1;background:var(--surface-2);overflow:hidden;position:relative;display:grid;place-items:center}
-.member .ph span{font:600 clamp(56px,6vw,84px)/1 var(--display);color:color-mix(in srgb,var(--ink) 22%,transparent);transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.member:hover .ph span{transform:scale(1.12)}
-.member .ph img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .6s cubic-bezier(.2,.7,.2,1)}
-.member:hover .ph img{transform:scale(1.05)}
-.member .ph small{position:absolute;bottom:10px;left:0;right:0;text-align:center;font:500 13px/1 var(--sans);color:var(--ink-2)}
-.member .role{font:500 13.5px/1.3 var(--mono);color:var(--blue-ink);letter-spacing:.06em;text-transform:uppercase;margin:22px 10px 10px}
-.member h3{font:500 26px/1.15 var(--sans);letter-spacing:-.01em;margin:0 10px}
-.member p{font:16.5px/1.6 var(--serif);color:var(--ink-2);margin:12px 10px 0}
-.member .rr{font:600 14px/1.4 var(--sans);color:var(--ink);margin:14px 10px 0;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.declare{display:grid;gap:0;border-top:1px solid var(--line)}
-.declare div{display:grid;grid-template-columns:minmax(0,220px) minmax(0,1fr) auto;gap:16px;align-items:center;padding:16px 0;border-bottom:1px solid var(--line)}
-.declare b{font:700 16px/1.3 var(--sans)}
-.declare span:not(.pending){font:15.5px/1.5 var(--serif);color:var(--ink-2)}
 
 /* ---------- references ---------- */
 .refs{display:grid;gap:16px;max-width:900px}

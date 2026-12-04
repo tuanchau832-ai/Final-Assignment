@@ -146,7 +146,7 @@ interface StationState { type: string; alert: number | boolean; cnt: number; str
 const STEP: Record<Phase, { cls: string; head: string; line: (n: number) => string }> = {
   normal: { cls: 'ok', head: 'Monitoring: water within limits', line: () => 'One reading every 2 seconds. 3 bad readings in a row confirm an alert.' },
   checking: { cls: 'warn', head: 'Checking a possible discharge', line: n => `${n} of 3 readings in a row outside limits. No alert yet.` },
-  alert: { cls: 'bad', head: 'Alert confirmed and sent', line: () => 'Residents keep seeing it until 3 readings in a row are clean.' },
+  alert: { cls: 'bad', head: 'Alert raised and sent (simulated)', line: () => 'Residents keep seeing it until 3 readings in a row are clean.' },
   clearing: { cls: 'bad', head: 'Alert held: water recovering', line: n => `${n} of 3 clean readings in a row needed for the all clear.` },
 };
 
@@ -215,18 +215,83 @@ function initReferences() {
   const tools = el('div', 'reftools', `<label for="refSearch">Search sources</label><input id="refSearch" type="search" placeholder="Author, year or title" autocomplete="off"><span role="status">${items.length} sources</span>`);
   const empty = el('p', 'refempty', 'No source matches that search.');
   empty.hidden = true;
-  list.prepend(tools);
-  list.append(empty);
   // ignore case and Vietnamese accents, so "dai doan" finds "Đại Đoàn"
   const fold = (s: string) => s.normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/gi, 'd').toLowerCase();
   const text = items.map(p => fold(p.textContent || ''));
-  $<HTMLInputElement>('input', tools)!.addEventListener('input', e => {
-    const words = fold((e.target as HTMLInputElement).value).split(/\s+/).filter(Boolean);
-    let n = 0;
-    items.forEach((p, i) => { p.hidden = !words.every(w => text[i].includes(w)); if (!p.hidden) n++; });
-    $('span', tools)!.textContent = words.length ? `${n} of ${items.length} sources` : `${items.length} sources`;
-    empty.hidden = n > 0;
+
+  // what kind of source each entry is, read from the entry itself
+  const kindOf = (t: string) =>
+    /doi\.org|journal|transactions|conferences|vestnik|evaluation in industry/i.test(t) ? 'Research'
+    : /^(government|ministry|prime minister|nguyet)/i.test(t) ? 'Government'
+    : /^(báo|dai doan|viet nam news|vnexpress|văn anh|ngọc thành|sơn bình)/i.test(t) ? 'News'
+    : /\[product|pricing|price|giá|retrieved/i.test(t) ? 'Products and prices'
+    : 'Project and web';
+  const kinds: string[] = items.map(p => kindOf((p.textContent || '').trim()));
+  items.forEach((p, i) => { p.dataset.kind = kinds[i]; });
+  const names = ['Research', 'Government', 'News', 'Products and prices', 'Project and web'].filter(k => kinds.includes(k));
+  const chips = el('div', 'refkinds', ['All', ...names].map(k =>
+    `<button type="button" data-k="${k}" aria-pressed="${k === 'All'}"><span>${k}</span><b>${k === 'All' ? items.length : kinds.filter(x => x === k).length}</b></button>`).join(''));
+  chips.setAttribute('role', 'group');
+  chips.setAttribute('aria-label', 'Filter by type of source');
+
+  // a letter heading before each run of authors
+  const groups: { head: HTMLElement; members: number[] }[] = [];
+  let last = '';
+  items.forEach((p, i) => {
+    const letter = text[i].trim().charAt(0).toUpperCase();
+    if (letter !== last) {
+      const head = el('div', 'ref-letter', letter);
+      head.setAttribute('role', 'heading');
+      head.setAttribute('aria-level', '2');
+      p.before(head);
+      groups.push({ head, members: [] });
+      last = letter;
+    }
+    groups[groups.length - 1].members.push(i);
   });
+  const side = el('div', 'refside');
+  side.append(tools, chips);
+  list.prepend(side);
+  list.append(empty);
+  side.style.gridRow = `1 / span ${items.length + groups.length + 1}`;
+
+  const input = $<HTMLInputElement>('input', tools)!;
+  let kind = 'All';
+  const apply = () => {
+    const words = fold(input.value).split(/\s+/).filter(Boolean);
+    let n = 0;
+    items.forEach((p, i) => { p.hidden = !(words.every(w => text[i].includes(w)) && (kind === 'All' || kinds[i] === kind)); if (!p.hidden) n++; });
+    groups.forEach(g => { g.head.hidden = g.members.every(i => items[i].hidden); });
+    $('span', tools)!.textContent = words.length || kind !== 'All' ? `${n} of ${items.length} sources` : `${items.length} sources`;
+    empty.hidden = n > 0;
+  };
+  input.addEventListener('input', apply);
+  $$<HTMLButtonElement>('button', chips).forEach(b => b.addEventListener('click', () => {
+    kind = b.dataset.k!;
+    $$('button', chips).forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+    apply();
+  }));
+  // a link to one entry clears any filter that would hide it
+  addEventListener('hashchange', () => {
+    const entry = location.hash.startsWith('#references-entry-') ? document.getElementById(location.hash.slice(1)) : null;
+    if (entry?.hidden) { input.value = ''; $<HTMLButtonElement>('button[data-k="All"]', chips)!.click(); }
+  });
+}
+
+/* ---------- appendices: what is still missing, and open or close everything ---------- */
+function initAppendices() {
+  const wrap = $('#p-appendices .acc');
+  if (!wrap) return;
+  const all = $$<HTMLDetailsElement>(':scope > details', wrap);
+  for (const d of all) {
+    const n = $$('.pending', d).length;
+    $('summary', d)!.append(el('span', n ? 'ap-state open' : 'ap-state', n ? `${n} item${n > 1 ? 's' : ''} pending` : 'Recorded'));
+  }
+  const toggle = $<HTMLButtonElement>('#apToggle', wrap);
+  if (!toggle) return;
+  const label = () => { toggle.textContent = all.every(d => d.open) ? 'Close all' : 'Open all'; };
+  toggle.addEventListener('click', () => { const open = !all.every(d => d.open); all.forEach(d => { d.open = open; }); });
+  all.forEach(d => d.addEventListener('toggle', label));
 }
 
 /* ---------- links in the text: "(Figure 3)" to the figure, "(Nguyen, 2019)" to the source ---------- */
@@ -343,12 +408,6 @@ function initCitationLinks() {
     open.setAttribute('aria-label', `Open source: ${m[1]} (${m[2]}), opens in a new tab`);
     p.append(open);
   });
-  // a citation must always be able to reach its entry, even while the list is filtered
-  addEventListener('hashchange', () => {
-    const entry = location.hash.startsWith('#references-entry-') ? document.getElementById(location.hash.slice(1)) : null;
-    const search = $<HTMLInputElement>('#refSearch');
-    if (entry?.hidden && search) { search.value = ''; search.dispatchEvent(new Event('input')); }
-  });
   const lookup = (author: string, year: string) => {
     const name = author.replace(/^(?:e\.g\.,?|see|cited in|citing)\s+/i, '');
     // an organisation is matched whole; for people, the first surname before "et al.", "&" or "and"
@@ -463,6 +522,7 @@ export function initUx(): void {
   }, true);
   initSameHashLinks();
   initReferences();
+  initAppendices();
   initFigureLinks();
   initCitationLinks();
   initZoom();

@@ -45,17 +45,21 @@ initImplementationRedesign();
 /* team */
 // each contribution record has its own stable anchor, e.g. #team-contribution-nguyen-gia-ngan
 const slug = n => n.normalize('NFD').replace(/\p{M}/gu, '').replace(/đ/gi, 'd').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+const portrait = (m, cls, w, h) => m.ph
+  ? `<img class="${cls}" src="${esc(m.ph)}" alt="" width="${w}" height="${h}" loading="lazy" decoding="async">`
+  : `<span class="${cls}" aria-hidden="true">${esc(initials(m.n))}</span>`;
 $('#teamGrid').innerHTML = TEAM.map((m, i) => `
-  <article class="member reveal d${i % 3}">
-    <div class="ph">${m.ph
-      ? `<img src="${esc(m.ph)}" alt="Portrait of ${esc(m.n)}" width="640" height="640" loading="lazy" decoding="async">`
-      : `<span>${esc(initials(m.n))}</span><small>Photo to be added</small>`}</div>
-    <div class="who"><h3>${esc(m.n)}</h3><p class="role">${esc(m.f)}</p></div>
-    <p class="rr" data-nocount><a href="#team-contribution-${slug(m.n)}">View ${esc(m.n)}’s contribution</a></p>
+  <article class="member" data-who="${slug(m.n)}">
+    <a href="#team-contribution-${slug(m.n)}">
+      <span class="ph"><span class="no" aria-hidden="true" data-nocount>${String(i + 1).padStart(2, '0')}</span>${portrait(m, 'face', 640, 800)}</span>
+      <span class="who"><h3>${esc(m.n)}</h3><span class="role">${esc(m.f)}</span><span class="go" aria-hidden="true">→</span><span class="vh" data-nocount>See contribution</span></span>
+    </a>
   </article>`).join('');
 $('#declare').innerHTML = TEAM.map(m => `
-  <div id="team-contribution-${slug(m.n)}"><b>${esc(m.n)}</b><span>${esc(m.contribution ?? 'Contribution statement pending.')}</span>
-    ${m.evidence ? `<a href="${esc(m.evidence)}" aria-label="Evidence for ${esc(m.n)}">Evidence</a>` : ''}</div>`).join('');
+  <div class="log" id="team-contribution-${slug(m.n)}" data-who="${slug(m.n)}">
+    <span class="av">${portrait(m, 'face', 112, 140)}</span><b>${esc(m.n)}</b>
+    <span class="did">${esc(m.contribution ?? 'Contribution statement pending.')}</span>
+    ${m.evidence ? `<a class="proof" href="${esc(m.evidence)}" aria-label="Evidence for ${esc(m.n)}">Evidence <span aria-hidden="true">→</span></a>` : ''}</div>`).join('');
 
 /* ================= NAVIGATION ================= */
 const PAGES = ['home', 'design', 'solution', 'implementation', 'team', 'references', 'appendices'];
@@ -169,7 +173,7 @@ const LIVE = { ph: v => v.ph.toFixed(1), do: v => v.do.toFixed(1) + ' mg/L', tur
 /* One message per simulator update. The simulator decides the phase:
    normal -> checking (1-2 bad readings in a row) -> alert (3 in a row, latched) -> clearing (1-2 clean in a row) -> normal (3 clean = all clear).
    Residents are only notified of confirmed events: the alert card stays until the all clear replaces it. */
-const PHASE = { normal: 'Normal', checking: 'Checking', alert: 'Alert confirmed', clearing: 'Clearing' };
+const PHASE = { normal: 'Normal', checking: 'Checking', alert: 'Alert raised', clearing: 'Clearing' };
 const hm = sec => clockOf(sec).slice(0, 2).join(':');
 const onState = s => {
   S = s; const v = s.values;
@@ -199,7 +203,7 @@ const onState = s => {
   if (held) {
     if (box.dataset.mode !== 'alert') {
       $('#alertHd').textContent = 'Red alert · Kim Ngưu River, simulated demo';
-      $('#alertMsg').innerHTML = `Untreated wastewater confirmed at <span id="alertTime">${hm(s.alertAt ?? s.sim)}</span> after 3 readings in a row. Do not use river water for crops or fish. 400 m from you.`;
+      $('#alertMsg').innerHTML = `Abnormal water at <span id="alertTime">${hm(s.alertAt ?? s.sim)}</span>, 3 readings in a row. Possible discharge: avoid using river water for crops or fish until the Department checks.`;
     }
     $('#alertSub').textContent = phase === 'clearing' ? `Readings back within limits: ${ok} of 3. The alert stays until 3 in a row are clean.` : 'Still outside the limits. This alert stays until the water recovers.';
     box.dataset.mode = 'alert'; box.classList.add('show'); box.classList.remove('clear');
@@ -214,13 +218,13 @@ const onState = s => {
   // the last six monitoring cycles, oldest on the left
   const hist = (s.hist || []).slice(-6);
   $('#cycDots').innerHTML = Array.from({ length: 6 - hist.length }, () => '<i></i>').concat(hist.map(b => `<i class="${b ? 'bad' : 'ok'}"></i>`)).join('');
-  $('#cycNote').textContent = phase === 'checking' ? `${streak} of 3 in a row outside limits` : phase === 'alert' ? 'Confirmed: 3 in a row outside limits' : phase === 'clearing' ? `${ok} of 3 clean readings to clear` : 'Last 6 readings · 3 red in a row confirms';
+  $('#cycNote').textContent = phase === 'checking' ? `${streak} of 3 in a row outside limits` : phase === 'alert' ? 'Alert: 3 in a row outside limits' : phase === 'clearing' ? `${ok} of 3 clean readings to clear` : 'Last 6 readings · 3 red in a row confirms';
   // the log: one line per monitoring cycle, so the verification can be followed step by step
   if (!prev || s.sim < prev.sim - 1 || (s.reads ?? 0) < (prev.reads ?? 0)) { log.innerHTML = ''; say('Station HWW-KNG-001 (Kim Ngưu demo) online. One reading every 2 seconds.', 'ok'); }
   else if (s.reads !== prev.reads) {
     const was = PHASE[prev.phase] ? prev.phase : 'normal', r = `pH ${v.ph.toFixed(1)}, DO ${v.do.toFixed(1)}, ${Math.round(v.turb)} NTU`;
     let msg = `${r}: within limits`, cls = '';
-    if (phase === 'alert' && !(was === 'alert' || was === 'clearing')) { msg = `${r}: outside limits 3/3. ALERT CONFIRMED and sent to the Department and nearby residents`; cls = 'bad'; }
+    if (phase === 'alert' && !(was === 'alert' || was === 'clearing')) { msg = `${r}: outside limits 3/3. ALERT RAISED; simulated warning to the Department and nearby residents`; cls = 'bad'; }
     else if (phase === 'alert') { msg = `${r}: still outside limits, alert held`; cls = 'bad'; }
     else if (phase === 'clearing') { msg = `${r}: within limits, clean ${ok}/3, alert held`; cls = 'warn'; }
     else if (phase === 'checking') { msg = `${r}: outside limits ${streak}/3, checking, no alert yet`; cls = 'warn'; }
@@ -292,7 +296,7 @@ const countWords = () => {
   return words;
 };
 const wc = countWords();
-$('#wc').textContent = `Main report length: about ${fmt(wc)} words (limit 4,000)`;
+$('#wc').textContent = `Main report length: about ${fmt(wc)} words (limit 4,000, up to 10% over)`;
 window.__wc = wc;
 
 route();

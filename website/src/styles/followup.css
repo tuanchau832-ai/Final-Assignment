@@ -68,20 +68,6 @@
 .life-current{margin:16px 0 10px;font:700 15px/1.4 var(--sans);color:var(--ink)}
 
 /* ---------- team ---------- */
-.member .who h3{margin-top:18px}
-.member .who .role{margin:8px 10px 0}
-.member .rr a{display:inline-flex;align-items:center;min-height:44px}
-.draft-flag{display:inline-block;margin:0 0 16px;padding:8px 14px;border:1.5px dashed var(--amber-ink);border-radius:999px;font:700 13.5px/1.4 var(--sans);color:var(--amber-ink)}
-.declare div:target{background:color-mix(in srgb,var(--lime) 18%,transparent);box-shadow:inset 4px 0 0 var(--lime-ink);padding-inline:14px}
-@media (max-width:719.98px){
-  .team .member{display:grid;grid-template-columns:112px minmax(0,1fr);gap:0 14px;align-items:center;padding:14px}
-  .team .member .ph{width:112px;height:112px;border-radius:10px}
-  .team .member .ph span{font-size:38px}
-  .team .member .ph small{display:none}
-  .team .member .who h3{margin:0;font-size:20px;line-height:1.25}
-  .team .member .who .role{margin:6px 0 0;font-size:12px}
-  .team .member .rr{grid-column:1/-1;margin:8px 0 0}
-}
 
 /* ---------- references ---------- */
 .reftools label{font:700 15px/1.3 var(--sans);color:var(--ink)}
@@ -96,19 +82,12 @@
 .refs [hidden]{display:none!important}
 
 /* ---------- appendices ---------- */
-.quicklinks{padding:18px 20px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
-.quicklinks>p{margin-bottom:12px;font:700 15px/1.3 var(--sans)}
-.quicklinks ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.quicklinks a{display:flex;align-items:center;gap:12px;min-height:48px;padding:8px 14px 8px 8px;border-radius:12px;background:var(--surface-2);font:600 14.5px/1.35 var(--sans);color:var(--ink);text-decoration:none}
-.quicklinks a:hover{background:color-mix(in srgb,var(--lime) 24%,var(--surface-2))}
-.quicklinks b{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--river);color:#c8f169;font:600 16px/1 var(--display)}
 .acc .downloads{display:flex;flex-wrap:wrap;gap:8px 18px;font:700 14.5px/1.5 var(--sans)}
 .acc .downloads a{display:inline-flex;align-items:center;min-height:44px}
 #appendices-ai-akai-prompt-log img{height:auto}
 .anchor{display:block;height:0;scroll-margin-top:8px}
 #cost-budget-ledger th:first-child,#cost-budget-ledger td:first-child{position:sticky;left:0;z-index:1;min-width:150px;max-width:220px;background:var(--surface);box-shadow:1px 0 0 var(--line);text-align:left}
 @media (max-width:560px){
-  .quicklinks ul{grid-template-columns:minmax(0,1fr)}
   #cost-budget-ledger th:first-child,#cost-budget-ledger td:first-child{min-width:128px;max-width:140px}
 }
 

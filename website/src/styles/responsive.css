@@ -25,7 +25,7 @@
 }
 @media (max-width:720px){
   body{font-size:16.5px}
-  .grid2,.grid3,.grid4,.road,.team,.ideal{grid-template-columns:minmax(0,1fr)}
+  .grid2,.grid3,.grid4,.road,.ideal{grid-template-columns:minmax(0,1fr)}
   .opt{grid-template-columns:minmax(0,1fr)}
   .opt .art{min-height:150px}
   .tl{grid-template-columns:minmax(0,1fr);padding-top:0;padding-left:40px;gap:26px}
