@@ -4,7 +4,7 @@ const T={
 en:{eyebrow:"Hanoi WaterWatch · interactive 3D",title:'A station on a <em>polluted Hanoi river</em>',
 rot:"Drag to rotate in any direction · scroll or pinch to zoom · right-drag to move",
 sliderT:"Wastewater discharge",tLow:"Light",tMid:"Normal",tHigh:"Heavy",
-play:"Play: how it works",pause:"Pause",spike:"Simulate a discharge",spin:"Auto-rotate",reset:"Reset",info:"Details",focus:"◎ Focus on station",
+play:"Play: how it works",pause:"Pause",spike:"Simulate a discharge",spin:"Auto-rotate",reset:"Reset",info:"Details",focus:"◎ Focus on station",doorOpen:"Open service door",doorClose:"Close service door",
 tStatus:"Status",tRun:"Over limit in a row",
 hint:"Tap marker 1 (the screen) or 2 (the drain outlet). You can also tap the parts on the model.",
 disclaimer:"Example values for the demonstration, not real measurements. The probe measures pH, dissolved oxygen, turbidity and temperature only; BOD, COD and heavy metals still need lab samples.",
@@ -29,7 +29,7 @@ lcdFoot:"Limits: QCVN · example values",rowName:{ph:"pH",do:"Dissolved O₂",tu
 vi:{eyebrow:"Hanoi WaterWatch · mô hình 3D tương tác",title:'Trạm quan trắc trên <em>sông ô nhiễm Hà Nội</em>',
 rot:"Kéo để xoay mọi hướng · cuộn hoặc chụm hai ngón để phóng to · kéo chuột phải để di chuyển",
 sliderT:"Lượng nước thải xả ra",tLow:"Ít",tMid:"Bình thường",tHigh:"Nhiều",
-play:"Chạy: cách hoạt động",pause:"Tạm dừng",spike:"Mô phỏng xả thải",spin:"Tự xoay",reset:"Về ban đầu",info:"Chi tiết",focus:"◎ Quay về trạm",
+play:"Chạy: cách hoạt động",pause:"Tạm dừng",spike:"Mô phỏng xả thải",spin:"Tự xoay",reset:"Về ban đầu",info:"Chi tiết",focus:"◎ Quay về trạm",doorOpen:"Mở cửa bảo trì",doorClose:"Đóng cửa bảo trì",
 tStatus:"Trạng thái",tRun:"Vượt ngưỡng liên tiếp",
 hint:"Bấm điểm 1 (màn hình) hoặc 2 (miệng cống xả). Cũng có thể bấm thẳng vào bộ phận trên mô hình.",
 disclaimer:"Số liệu minh hoạ để trình bày, không phải số đo thật. Đầu dò chỉ đo pH, oxy hoà tan, độ đục và nhiệt độ; BOD, COD và kim loại nặng vẫn cần lấy mẫu gửi phòng thí nghiệm.",
@@ -218,14 +218,95 @@ box(1.06,0.006,0.008,M(0xdfe9f1),0,0.036,0,panelGrp,false);
 const cablePts=[V(0.12,1.43,BZ),V(0.12,0.4,BZ),V(0.15,0.14,NEAR-0.03),V(0.3,-0.2,NEAR-0.06),V(0.32,-1.1,NEAR-0.06),V(0.42,-1.4,NEAR-0.55),V(0.42,-1.67,NEAR-0.72)];
 const cableCurve=new THREE.CatmullRomCurve3(cablePts,false,"catmullrom",0.2);
 const cable=new THREE.Mesh(new THREE.TubeGeometry(cableCurve,90,0.022,8,false),M(0x1b1f24));cable.castShadow=true;scene.add(cable);
+const conduitPts=[V(0.12,1.43,BZ),V(0.12,0.4,BZ),V(0.15,0.14,NEAR-0.03),V(0.3,-0.2,NEAR-0.06),V(0.32,-0.62,NEAR-0.06)];
+const conduitCurve=new THREE.CatmullRomCurve3(conduitPts,false,"catmullrom",0.2);
+const cableConduit=new THREE.Mesh(new THREE.TubeGeometry(conduitCurve,64,0.05,10,false),M(0x45535E,{metalness:.25,roughness:.62}));cableConduit.castShadow=true;scene.add(cableConduit);
 const packets=[0,1,2].map(i=>{const p=new THREE.Mesh(new THREE.SphereGeometry(0.06,12,10),new THREE.MeshBasicMaterial({color:0xFFD447}));p.visible=false;p.userData.t=i/3;scene.add(p);return p});
 
 // outfall ID plate + QR (illustrative pattern, not a scannable code)
-const plateC=document.createElement("canvas");plateC.width=256;plateC.height=200;{const c=plateC.getContext("2d");c.fillStyle="#f2f5f8";c.fillRect(0,0,256,200);c.fillStyle="#0b2238";c.fillRect(0,0,256,46);c.fillStyle="#c8f169";c.font='700 34px "IBM Plex Mono",monospace';c.fillText("HWW-KNG-001",14,35);
-  let q=7;const r=()=>(q=(q*16807)%2147483647)/2147483647;for(let y=0;y<9;y++)for(let x=0;x<9;x++){const f=(x<3&&y<3)||(x>5&&y<3)||(x<3&&y>5);if(f?!(x%3==1&&y%3==1)&&((x%3==0||x%3==2||y%3==0||y%3==2)):r()>.5){c.fillStyle="#0b2238";c.fillRect(70+x*13,64+y*14,12,13)}}}
+const plateC=document.createElement("canvas");plateC.width=256;plateC.height=200;{const c=plateC.getContext("2d");c.fillStyle="#f2f5f8";c.fillRect(0,0,256,200);c.fillStyle="#0b2238";c.fillRect(0,0,256,46);c.fillStyle="#c8f169";c.font='700 30px "IBM Plex Mono",monospace';c.fillText("HWW-KNG-001",14,34);
+  const n=21,cell=6,left=65,top=55;let q=29;const r=()=>(q=(q*16807)%2147483647)/2147483647;
+  const finder=(x0,y0)=>{for(let y=0;y<7;y++)for(let x=0;x<7;x++){const edge=x===0||x===6||y===0||y===6,center=x>=2&&x<=4&&y>=2&&y<=4;c.fillStyle=edge||center?"#0b2238":"#f2f5f8";c.fillRect(left+(x0+x)*cell,top+(y0+y)*cell,cell,cell)}};
+  c.fillStyle="#0b2238";c.fillRect(left,top,n*cell,n*cell);
+  for(let y=1;y<n-1;y++)for(let x=1;x<n-1;x++){const inFinder=(x<8&&y<8)||(x>=13&&y<8)||(x<8&&y>=13);if(!inFinder&&r()>.48){c.fillStyle="#f2f5f8";c.fillRect(left+x*cell,top+y*cell,cell,cell)}}
+  finder(0,0);finder(14,0);finder(0,14);c.fillStyle="#0b2238";c.font='600 10px "IBM Plex Mono",monospace';c.fillText("DEMO / NOT SCANNABLE",12,198)}
 const plateTex=new THREE.CanvasTexture(plateC);
-const plate=new THREE.Mesh(new THREE.PlaneGeometry(0.34,0.27),new THREE.MeshBasicMaterial({map:plateTex}));plate.position.set(0.78,1.75,BZ-0.002);plate.rotation.y=Math.PI;st.add(plate);
+const plate=new THREE.Mesh(new THREE.PlaneGeometry(0.34,0.27),new THREE.MeshBasicMaterial({map:plateTex}));plate.position.set(0.78,1.75,BZ+0.032);st.add(plate);
 box(0.37,0.3,0.03,M(0x55606a),0.78,1.75,BZ+0.012,st);
+// Separate protective cage around the cabinet; the antenna passes through a roof slot.
+const guard=new THREE.Group();st.add(guard);
+const guardSize={width:1.5,height:1.5,depth:1.0,centerX:0.23,centerY:2.0,centerZ:BZ};
+const guardFrame=M(0x45535E,{metalness:.62,roughness:.32});
+const guardGlass=new THREE.MeshStandardMaterial({color:0x9BC7D1,transparent:true,opacity:.12,roughness:.18,metalness:.04,side:THREE.DoubleSide,depthWrite:false});
+const gx=guardSize.centerX,gy=guardSize.centerY,gz=guardSize.centerZ;
+const gx0=gx-guardSize.width/2,gx1=gx+guardSize.width/2;
+const gy0=gy-guardSize.height/2,gy1=gy+guardSize.height/2;
+const gz0=gz-guardSize.depth/2,gz1=gz+guardSize.depth/2;
+const rail=0.045;
+for(const x of [gx0+rail/2,gx1-rail/2])for(const z of [gz0+rail/2,gz1-rail/2])box(rail,guardSize.height,rail,guardFrame,x,gy,z,guard,false);
+for(const y of [gy0+rail/2,gy,gy1-rail/2]){
+  box(guardSize.width,rail,rail,guardFrame,gx,y,gz0+rail/2,guard,false);
+  if(y!==gy)box(guardSize.width,rail,rail,guardFrame,gx,y,gz1-rail/2,guard,false);
+  box(rail,rail,guardSize.depth,guardFrame,gx0+rail/2,y,gz,guard,false);
+  box(rail,rail,guardSize.depth,guardFrame,gx1-rail/2,y,gz,guard,false);
+}
+const guardFront=new THREE.Mesh(new THREE.PlaneGeometry(guardSize.width-rail*2,guardSize.height-rail*2),guardGlass);
+guardFront.position.set(gx,gy,gz0+rail/2+0.003);guardFront.rotation.y=Math.PI;guard.add(guardFront);
+const guardDoorWidth=guardSize.width-rail*2,guardDoorHeight=guardSize.height-rail*2;
+const guardDoorPivot=new THREE.Group();guardDoorPivot.position.set(gx0+rail,gy,gz1-rail/2-0.003);guard.add(guardDoorPivot);
+const guardDoorGlass=new THREE.Mesh(new THREE.PlaneGeometry(guardDoorWidth-rail*2,guardDoorHeight-rail*2),guardGlass);
+guardDoorGlass.position.set(guardDoorWidth/2,0,rail/2+0.004);guardDoorPivot.add(guardDoorGlass);
+const guardDoorTrim=M(0x45535E,{metalness:.55,roughness:.38});
+box(rail,guardDoorHeight,rail,guardDoorTrim,rail/2,0,0.008,guardDoorPivot,false);
+box(rail,guardDoorHeight,rail,guardDoorTrim,guardDoorWidth-rail/2,0,0.008,guardDoorPivot,false);
+box(guardDoorWidth,rail,rail,guardDoorTrim,guardDoorWidth/2,guardDoorHeight/2-rail/2,0.008,guardDoorPivot,false);
+box(guardDoorWidth,rail,rail,guardDoorTrim,guardDoorWidth/2,-guardDoorHeight/2+rail/2,0.008,guardDoorPivot,false);
+[-0.52,0.52].forEach(y=>cyl(0.028,0.12,guardDoorTrim,rail/2,y,0.01,guardDoorPivot,12));
+box(0.035,0.2,0.035,guardDoorTrim,guardDoorWidth-0.09,0,0.045,guardDoorPivot,false);
+box(0.13,0.035,0.045,guardDoorTrim,guardDoorWidth-0.09,0.04,0.045,guardDoorPivot,false);
+const guardDoorHit=new THREE.Mesh(new THREE.PlaneGeometry(guardDoorWidth,guardDoorHeight),new THREE.MeshBasicMaterial({transparent:true,opacity:0,side:THREE.DoubleSide,depthWrite:false}));
+guardDoorHit.position.set(guardDoorWidth/2,0,0.065);guardDoorHit.userData.target="guard-door";guardDoorPivot.add(guardDoorHit);
+let guardDoorTarget=0;
+for(const side of [-1,1]){
+  const pane=new THREE.Mesh(new THREE.PlaneGeometry(guardSize.depth-rail*2,guardSize.height-rail*2),guardGlass);
+  pane.position.set(side*(guardSize.width/2-rail/2)+gx,gy,gz);pane.rotation.y=side*Math.PI/2;guard.add(pane);
+}
+const roofY=gy1-rail/2;
+const antennaSlot=0.12;
+const antennaX=0.28;
+const roofLeftWidth=antennaX-antennaSlot/2-gx0;
+const roofRightWidth=gx1-antennaX-antennaSlot/2;
+for(const side of [-1,1]){
+  const width=side<0?roofLeftWidth:roofRightWidth;
+  const center=side<0?gx0+width/2:gx0+roofLeftWidth+antennaSlot+width/2;
+  const roof=new THREE.Mesh(new THREE.PlaneGeometry(width,guardSize.depth-rail*2),guardGlass);
+  roof.position.set(center,roofY,gz);roof.rotation.x=-Math.PI/2;guard.add(roof);
+}
+const canopyWidth=guardSize.width+0.24,canopyDepth=guardSize.depth+0.24,canopyY=gy1+0.12;
+const canopyX0=gx-canopyWidth/2,canopyX1=gx+canopyWidth/2;
+const canopyLeft=antennaX-antennaSlot/2-canopyX0,canopyRight=canopyX1-antennaX-antennaSlot/2;
+const canopyMat=M(0x65727A,{metalness:.48,roughness:.5});
+for(const side of [-1,1]){
+  const width=side<0?canopyLeft:canopyRight;
+  const center=side<0?canopyX0+width/2:canopyX0+canopyLeft+antennaSlot+width/2;
+  const panel=box(width,0.035,canopyDepth,canopyMat,center,canopyY,gz,guard,false);
+  panel.rotation.x=-0.045;
+}
+box(canopyWidth,0.07,0.035,canopyMat,gx,canopyY-0.035,gz-canopyDepth/2,guard,false);
+box(canopyWidth,0.07,0.035,canopyMat,gx,canopyY-0.035,gz+canopyDepth/2,guard,false);
+box(0.035,0.07,canopyDepth,canopyMat,gx-canopyWidth/2,canopyY-0.035,gz,guard,false);
+box(0.035,0.07,canopyDepth,canopyMat,gx+canopyWidth/2,canopyY-0.035,gz,guard,false);
+const antennaGasketMat=M(0x253238,{roughness:.78});
+function addAntennaSlotGasket(length,y){
+  const shape=new THREE.Shape();shape.moveTo(-antennaSlot/2,-length/2);shape.lineTo(antennaSlot/2,-length/2);shape.lineTo(antennaSlot/2,length/2);shape.lineTo(-antennaSlot/2,length/2);shape.closePath();
+  const hole=new THREE.Path();hole.absarc(0,0,0.026,0,Math.PI*2,true);shape.holes.push(hole);
+  const gasket=new THREE.Mesh(new THREE.ExtrudeGeometry(shape,{depth:0.012,bevelEnabled:false}),antennaGasketMat);
+  gasket.rotation.x=-Math.PI/2;gasket.position.set(antennaX,y,gz);guard.add(gasket);
+}
+addAntennaSlotGasket(guardSize.depth-rail*2,roofY+0.004);
+addAntennaSlotGasket(canopyDepth,canopyY+0.018);
+const antennaSeal=new THREE.Mesh(new THREE.TorusGeometry(0.026,0.008,10,32),antennaGasketMat);
+antennaSeal.rotation.x=Math.PI/2;antennaSeal.position.set(antennaX,canopyY+0.03,gz);guard.add(antennaSeal);
 // flood line: dashed teal band on the wall face, well below the box
 const FLOOD_Y=-0.8;for(let i=-9;i<=9;i++)box(0.3,0.05,0.02,new THREE.MeshBasicMaterial({color:0x2aa8c4}),i*0.4,FLOOD_Y,NEAR-0.012,null,false);
 /* ================= readings ================= */
@@ -244,6 +325,11 @@ function drawScreen(){const c=sctx;c.fillStyle="#13283A";c.fillRect(0,0,512,316)
   Object.keys(cur).forEach((k,i)=>{const y=110+i*60,s=status(k,cur[k]);c.fillStyle="#ffffff";c.font='600 44px "IBM Plex Mono",monospace';c.textAlign="left";c.fillText(nm[k],18,y);c.textAlign="right";c.fillText(fmt(k,cur[k]),318,y);c.fillStyle=col[s];c.font='700 40px "IBM Plex Mono",monospace';c.fillText(word(s,k),498,y)});
   c.textAlign="left";scrTex.needsUpdate=true}
 const $=id=>document.getElementById(id);
+const guardDoorButton=document.createElement("button");guardDoorButton.type="button";guardDoorButton.className="btn";guardDoorButton.setAttribute("aria-pressed","false");
+document.querySelector(".btns").appendChild(guardDoorButton);
+function setGuardDoor(open){guardDoorTarget=open?-Math.PI*0.42:0;guardDoorButton.setAttribute("aria-pressed",String(open));guardDoorButton.textContent=t(open?"doorClose":"doorOpen");if(reduce)guardDoorPivot.rotation.y=guardDoorTarget}
+function toggleGuardDoor(){setGuardDoor(guardDoorTarget===0)}
+guardDoorButton.addEventListener("click",toggleGuardDoor);
 function render(){
   drawScreen();const s=stState();
   ledG.material.color.setHex(s==="ok"?0x5ee08a:0x1d4a2c);ledY.material.color.setHex(s==="watch"?0xffd34d:0x5a4a16);ledR.material.color.setHex(s==="bad"?0xff4a4a:0x4a1616);
@@ -310,7 +396,7 @@ $("playBtn").onclick=()=>{if(playing){stopPlay();return}
 function animateLevel(to){const from=level,t0=performance.now();const f=now=>{const k=Math.min(1,(now-t0)/900);level=Math.round(from+(to-from)*k);$("discharge").value=level;render();if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
 $("spikeBtn").onclick=()=>animateLevel(85);
 $("spinBtn").onclick=()=>{controls.autoRotate=!controls.autoRotate;$("spinBtn").setAttribute("aria-pressed",controls.autoRotate)};
-$("resetBtn").onclick=()=>{stopPlay();level=20;run=0;alertOn=false;$("discharge").value=20;cur={...LO};view="default";step=0;controls.autoRotate=false;$("spinBtn").setAttribute("aria-pressed","false");showPanel(true);render();flyTo(HOME.pos,HOME.tgt)};
+$("resetBtn").onclick=()=>{stopPlay();level=20;run=0;alertOn=false;$("discharge").value=20;cur={...LO};view="default";step=0;controls.autoRotate=false;$("spinBtn").setAttribute("aria-pressed","false");setGuardDoor(false);showPanel(true);render();flyTo(HOME.pos,HOME.tgt)};
 $("discharge").addEventListener("input",e=>{level=+e.target.value;render()});
 
 /* ================= markers + tags ================= */
@@ -338,10 +424,10 @@ function place(el,p,dx=0){tmp.copy(p).project(camera);const w=stage.clientWidth,
 /* ================= picking ================= */
 const ray=new THREE.Raycaster(),mouse=new THREE.Vector2();let down=null,hover=null;
 function pick(e){const r=renderer.domElement.getBoundingClientRect();mouse.set((e.clientX-r.left)/r.width*2-1,-(e.clientY-r.top)/r.height*2+1);ray.setFromCamera(mouse,camera);
-  const hits=ray.intersectObjects([...targets.screen,...targets.outlet],true);for(const h of hits){let o=h.object;while(o&&!o.userData.target)o=o.parent;if(o)return o.userData.target}return null}
+  const hits=ray.intersectObjects([...targets.screen,...targets.outlet,guardDoorHit],true);for(const h of hits){let o=h.object;while(o&&!o.userData.target)o=o.parent;if(o)return o.userData.target}return null}
 renderer.domElement.addEventListener("pointermove",e=>{if(e.pointerType!=="mouse")return;const id=pick(e);if(id!==hover){hover=id;renderer.domElement.style.cursor=id?"pointer":"grab";whiteMat.emissive.setHex(id==="screen"?0x3a3200:0x000000)}});
 renderer.domElement.addEventListener("pointerdown",e=>{down={x:e.clientX,y:e.clientY}});
-renderer.domElement.addEventListener("pointerup",e=>{if(!down)return;const mv=Math.hypot(e.clientX-down.x,e.clientY-down.y);down=null;if(mv>6)return;const id=pick(e);if(id)select(id)});
+renderer.domElement.addEventListener("pointerup",e=>{if(!down)return;const mv=Math.hypot(e.clientX-down.x,e.clientY-down.y);down=null;if(mv>6)return;const id=pick(e);if(id==="guard-door")toggleGuardDoor();else if(id)select(id)});
 controls.addEventListener("start",()=>{tween=null;clearReportPart()});
 
 const TMIN=V(-18,-3.5,-22),TMAX=V(18,8,14),FOCUS_T=V(0.2,0.6,-1.2);
@@ -351,6 +437,7 @@ function applyLang(){document.documentElement.lang=L;
   document.querySelectorAll("[data-i]").forEach(el=>{const v=T[L][el.dataset.i];if(el.hasAttribute("data-html"))el.innerHTML=v;else el.textContent=v});
   $("lang-en").setAttribute("aria-pressed",L==="en");$("lang-vi").setAttribute("aria-pressed",L==="vi");
   if(playing)$("playBtn").textContent=t("pause");
+  guardDoorButton.textContent=t(guardDoorTarget===0?"doorOpen":"doorClose");guardDoorButton.setAttribute("aria-pressed",String(guardDoorTarget!==0));
   [hot1,hot2].forEach(b=>b.querySelector(".lbl").textContent=t(b.dataset.key));
   tags.forEach(g=>g.el.textContent=T[L].lab[g.k]);
   nums.forEach((n,i)=>{n.el.querySelector(".nl").textContent=T[L].lab[n.k];n.el.setAttribute("aria-label",`${i+1}. ${T[L].lab[n.k]}`)});
@@ -365,6 +452,7 @@ new ResizeObserver(resize).observe(stage);resize();
 const clock=new THREE.Clock();const reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
 function loop(){const dt=Math.min(clock.getDelta(),.05),T0=clock.elapsedTime;
   if(tween){const k=Math.min(1,(performance.now()-tween.s)/tween.ms),e=k<.5?2*k*k:1-Math.pow(-2*k+2,2)/2;camera.position.lerpVectors(tween.p0,tween.p1,e);controls.target.lerpVectors(tween.t0,tween.t1,e);if(k>=1)tween=null}
+  if(!reduce&&guardDoorTarget!==guardDoorPivot.rotation.y){const delta=guardDoorTarget-guardDoorPivot.rotation.y;guardDoorPivot.rotation.y+=Math.sign(delta)*Math.min(Math.abs(delta),dt*2.4)}
   controls.target.clamp(TMIN,TMAX);controls.update();
   {const far=camera.position.distanceTo(FOCUS_T)>16||controls.target.distanceTo(FOCUS_T)>5;focusBtn.classList.toggle("far",far)}
   {const w=stage.clientWidth,h=stage.clientHeight,sh=innerWidth<=820&&panel.classList.contains("open");const oy=sh?h*0.27:0;if(camera.view?camera.view.offsetY!==oy||camera.view.fullHeight!==h||camera.view.fullWidth!==w:oy){camera.setViewOffset(w,h,0,oy,w,h)}}
