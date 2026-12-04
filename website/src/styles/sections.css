@@ -252,6 +252,10 @@
 .ctrl .row{display:flex;flex-wrap:wrap;gap:8px}
 .ctrl .row .btn{padding-inline:18px}
 .figframe{border-radius:20px;overflow:hidden;border:1px solid var(--line);background:#fff}
+/* Tall conversation excerpts in the AI appendix are narrowed to sit within the page; the figure zoom shows them full size. */
+.ai-shot{max-width:540px;margin-inline:auto}
+.ai-shot .figframe img{display:block;width:100%;height:auto}
+.ai-shot .cap{text-align:center}
 .note{padding:20px 24px;border-radius:16px;background:color-mix(in srgb,var(--coral) 10%,var(--surface));border:1px solid color-mix(in srgb,var(--coral) 40%,var(--line));display:grid;gap:6px}
 .note b{font:700 15px/1.2 var(--sans);color:var(--coral-ink)}
 
