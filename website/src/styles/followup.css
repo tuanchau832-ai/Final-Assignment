@@ -116,6 +116,7 @@
 .quicklinks b{flex:none;display:grid;place-items:center;width:32px;height:32px;border-radius:9px;background:var(--river);color:#c8f169;font:600 16px/1 var(--display)}
 .acc .downloads{display:flex;flex-wrap:wrap;gap:8px 18px;font:700 14.5px/1.5 var(--sans)}
 .acc .downloads a{display:inline-flex;align-items:center;min-height:44px}
+#appendices-ai-akai-prompt-log img{height:auto}
 .anchor{display:block;height:0;scroll-margin-top:8px}
 #cost-budget-ledger th:first-child,#cost-budget-ledger td:first-child{position:sticky;left:0;z-index:1;min-width:150px;max-width:220px;background:var(--surface);box-shadow:1px 0 0 var(--line);text-align:left}
 @media (max-width:560px){
