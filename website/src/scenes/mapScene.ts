@@ -118,11 +118,13 @@ export const MapScene = class {
     const dpr = Math.min(devicePixelRatio || 1, 1.5);
     if (r.width === this.W && r.height === this.H && dpr === this.dpr) return;
     this.W = r.width; this.H = r.height; this.dpr = dpr;
-    // up to 860px wide the map has its own box under the headline, so it is centred (matches hero.css)
-    this.compact = matchMedia('(max-width: 860px)').matches;
-    this.cx = this.W * (this.compact ? .5 : .7);
-    this.cy = this.H * (this.compact ? .43 : .55);
-    this.F = this.compact ? Math.min(this.W * 1.2, this.H * 1.56) : Math.min(this.W * .84, this.H * 1.55);
+    // desktop: words on the left, map on the right; phones: map in the top of the banner (matches hero.css)
+    this.compact = matchMedia('(max-width: 600px)').matches;
+    const mid = !this.compact && matchMedia('(max-width: 1100px)').matches; // nudge the map clear of the words
+    this.cx = this.W * (this.compact ? .54 : mid ? .76 : .7);
+    const tablet = !this.compact && matchMedia('(max-width: 860px)').matches; // and above the headline
+    this.cy = this.H * (this.compact ? .25 : tablet ? .29 : mid ? .42 : .55);
+    this.F = this.compact ? Math.min(this.W * 1.4, this.H * .8) : Math.min(this.W * .84, this.H * 1.55);
     this.u = this.F / 1100;
     for (const cv of [this.cv, this.below, this.above]) { cv.width = Math.round(r.width * dpr); cv.height = Math.round(r.height * dpr); }
     this.paintLayers();
