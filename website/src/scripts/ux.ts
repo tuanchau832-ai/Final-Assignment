@@ -375,14 +375,21 @@ function initCitationLinks() {
     return a;
   };
   // citations written as links to the reference list point at the source as well
+  const part = new RegExp(String.raw`^(\s*)(.+?),\s*(${YEAR}(?:,\s*${YEAR})*)(\s*)$`);
   $$<HTMLAnchorElement>('.page a[href="#references"]').forEach(a => {
-    const m = new RegExp(String.raw`^(.+?),\s*(${YEAR})$`).exec(a.textContent?.trim() || '');
-    const r = m && lookup(m[1], m[2]);
-    if (r) point(a, r);
+    const pm = part.exec(a.textContent || '');
+    if (!pm) return;
+    const years = pm[3].split(/,\s*/);
+    const hits = years.map(y => lookup(pm[2], y));
+    if (!hits.every(Boolean)) return;
+    if (hits.length === 1) { point(a, hits[0]!); return; }
+    // "DFRobot, n.d.-c, n.d.-d, 2026": one link per work
+    const frag = document.createDocumentFragment();
+    hits.forEach((r, k) => { if (k) frag.append(', '); frag.append(cite(k ? years[k] : `${pm[2]}, ${years[k]}`, r!)); });
+    a.replaceWith(frag);
   });
   const paren = new RegExp(String.raw`\(([^()]*?${YEAR}[^()]*)\)`, 'g');
   const narrative = new RegExp(String.raw`((?:[\p{Lu}][\p{L}\p{M}.’'&-]*|et al\.)(?: (?:[\p{Lu}][\p{L}\p{M}.’'&-]*|et al\.|of|and|&))*) \((${YEAR})\)`, 'gu');
-  const part = new RegExp(String.raw`^(\s*)(.+?),\s*(${YEAR}(?:,\s*${YEAR})*)(\s*)$`);
   for (const page of $$('.page:not(#p-references)')) for (const node of textNodes(page)) {
     linkify(node, paren, m => {
       // "(DFRobot, n.d.-b, n.d.-c; Pule et al., 2017)": one link per work, the rest stays text
