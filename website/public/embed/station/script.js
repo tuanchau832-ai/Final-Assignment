@@ -499,9 +499,9 @@ function screenShot(){const h=stage.clientHeight||1,part=(q,max)=>{const e=docum
 const FOCI=[
   [V(-0.6,4.5,2.3),V(0.23,3.0,BZ)],
   [V(0.35,2.75,4.2),V(0,2.15,BZ+0.19)],
-  [V(1.4,-0.35,1.9),V(0.4,-1.8,NEAR-0.7)],
-  [V(1.8,1.2,2.7),V(1.6,FLOOD_Y,NEAR-0.012)],
-  [V(0.95,2.1,2.7),V(0.78,1.75,gz1+0.03)]
+  [V(1.9,-0.75,-3.5),V(0.35,-1.6,NEAR-0.6)],
+  [V(3.1,0.9,-5.2),V(0.6,0.25,NEAR)],
+  [V(0.3,1.95,1.55),V(0.7,1.76,BZ+0.03)]
 ];
 function say(part){try{if(window.parent!==window)window.parent.postMessage({type:"station-part",part},"*")}catch(e){}}
 function openSheet(){panel.classList.add("open")}
@@ -535,7 +535,7 @@ const SOLAR_P=V(-0.21,3.12,BZ);
 const tags=[["flood",V(1.6,FLOOD_Y,NEAR-0.012)],["plate",V(0.78,1.95,gz1+0.045)],["solar",SOLAR_P],["ant",V(0.28,3.46,BZ)],["beacon",V(-0.26,2.76,BZ)],["cable",V(0.32,-0.6,NEAR-0.06)],["river",V(-5,WATER_Y,-7)],["homes",V(-6,8.5,FAR-8)]].map(([k,p])=>{const e=document.createElement("div");e.className="tag";e.dataset.k=k;e.hidden=true;stage.appendChild(e);return {el:e,p,k}});
 /* In the report page the model shows numbered dots that match the numbered list beside it.
    A part's name appears only when it is picked (here or in the list), so the model stays visible. */
-const PARTS=[["solar",SOLAR_P],["box",V(0,2.24,BZ+0.34)],["cage",V(0.4,-1.8,-1.1)],["flood",V(1.6,FLOOD_Y,NEAR-0.012)],["plate",V(0.78,1.95,gz1+0.045)]];
+const PARTS=[["solar",SOLAR_P],["box",V(0,2.24,BZ+0.34)],["cage",V(0.42,-1.74,-1.24)],["flood",V(1.6,FLOOD_Y,NEAR-0.012)],["plate",V(0.78,1.95,gz1+0.045)]];
 const nums=PARTS.map(([k,p],i)=>{const b=document.createElement("button");b.type="button";b.className="pmk";b.innerHTML=`<i>${i+1}</i><span class="nl"></span>`;
   b.setAttribute("aria-pressed","false");
   b.onclick=()=>{focusPart(i);say(i)};stage.appendChild(b);return {el:b,p,k}});
