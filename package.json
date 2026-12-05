@@ -1,0 +1,8 @@
+{
+  "name": "citp",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix website run dev --",
+    "preview": "npm --prefix website run preview --"
+  }
+}
