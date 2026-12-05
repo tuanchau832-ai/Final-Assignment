@@ -60,54 +60,11 @@
 #implementation-journey .head,
 #implementation-journey .lede { max-width: none; }
 
-.cost-followup {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: clamp(18px, 4vw, 48px);
-  margin-block: clamp(26px, 4vw, 48px);
-}
-
 .life-cycle-body { scroll-margin-top: 44px; }
 
 .life-tabs button:focus-visible {
   outline: 2px solid var(--blue-ink);
   outline-offset: -3px;
-}
-
-.budget-tag {
-  display: inline-block;
-  padding: 4px 9px;
-  border-radius: 4px;
-  background: color-mix(in srgb, currentColor 11%, var(--surface));
-  font: 700 12px/1.35 var(--sans);
-}
-
-.budget-tag.capex { color: var(--blue-ink); }
-.budget-tag.opex { color: var(--teal-ink); }
-.budget-tag.reserve { color: var(--amber-ink); }
-.budget-tag.other { color: var(--coral-ink); }
-
-.cost-followup { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-.cost-followup h3 { margin-bottom: 12px; }
-
-.cost-payers {
-  display: grid;
-  gap: 9px;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.cost-payers li {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: baseline;
-  gap: 10px;
-}
-
-.cost-payers li > span {
-  color: var(--blue-ink);
-  font: 700 16px/1 var(--sans);
 }
 
 .budget-sources {
@@ -226,7 +183,6 @@
 
 @media (max-width: 720px) {
 
-  .cost-followup,
   .life-cycle-body { grid-template-columns: minmax(0, 1fr); }
 
   .life-chart { width: min(100%, 190px); }

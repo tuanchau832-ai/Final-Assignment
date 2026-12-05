@@ -91,60 +91,91 @@
   <section class="band" id="implementation-cost">
     <div class="wrap">
       <div class="head reveal"><p class="kicker">Cost analysis</p><h2>One-station pilot budget</h2></div>
-      <div class="cb-top">
-        <div class="cb-total reveal">
+      <div class="cb-top reveal">
+        <div class="cb-total">
           <p class="cb-lab">Four-month total</p>
           <p class="cb-sum"><span class="cur">₫</span>64,727,247</p>
-          <p>Planning budget for one station, including a fixed 10,000,000 VND reserve.</p>
-          <div class="cb-bar" data-nocount aria-hidden="true"><i class="c1" style="flex-basis:64.9%"></i><i class="c2" style="flex-basis:7.7%"></i><i class="c3" style="flex-basis:4.6%"></i><i class="c4" style="flex-basis:6.2%"></i><i class="c5" style="flex-basis:1.1%"></i><i class="c6" style="flex-basis:15.4%"></i></div>
-          <ul class="cb-legend" data-nocount role="list"><li class="c1"><span>Setup</span><b>42.0M</b></li><li class="c2"><span>Advertising</span><b>5.0M</b></li><li class="c3"><span>Visits</span><b>3.0M</b></li><li class="c4"><span>Cloud and SIM</span><b>4.0M</b></li><li class="c5"><span>Supplies</span><b>0.7M</b></li><li class="c6"><span>Reserve</span><b>10.0M</b></li></ul>
-          <a class="cb-link" href="#appendices-ledger" data-nocount>Open the Appendix E ledger →</a>
+          <p>Includes a fixed ₫10 million reserve.</p>
+          <a class="cb-link" href="#appendices-ledger" data-nocount>Appendix E ledger →</a>
         </div>
-        <dl class="cb-keys reveal d1">
+        <dl class="cb-keys">
           <div><dt>Core equipment</dt><dd data-cost="first">₫13,933,146</dd><dd>Listed core components for one station.</dd></div>
           <div><dt>Spare pH kit</dt><dd>₫1,683,506</dd><dd>One shared spare included in setup.</dd></div>
           <div><dt>Monthly operation</dt><dd>₫1.93M</dd><dd>Average before the reserve.</dd></div>
         </dl>
       </div>
-      <div class="cb-table reveal" id="planning-summary">
-        <table class="pilot-cost-table">
-          <caption>Table 4. Pilot budget for one station over four months (VND; total ₫64,727,247); planning amounts, not supplier quotations.</caption>
-          <thead><tr><th scope="col">Item and calculation</th><th scope="col">Type</th><th scope="col">VND</th><th scope="col" data-nocount>Share</th></tr></thead>
-          <tbody>
-            <tr class="c1"><th scope="row">One-off setup<small>Equipment, glass enclosure, integration, installation, starter stock</small></th><td><span class="budget-tag capex">CAPEX</span></td><td class="amt">42,023,247</td><td class="share" data-nocount><span><i style="width:64.9%"></i></span><b>64.9%</b></td></tr>
-            <tr class="c2"><th scope="row">Advertising<small>One-off project communication</small></th><td><span class="budget-tag other">Other</span></td><td class="amt">5,000,000</td><td class="share" data-nocount><span><i style="width:7.7%"></i></span><b>7.7%</b></td></tr>
-            <tr class="c3"><th scope="row">Two service visits<small>Months 2 and 4, staff and transport</small></th><td><span class="budget-tag opex">OPEX</span></td><td class="amt">3,000,000</td><td class="share" data-nocount><span><i style="width:4.6%"></i></span><b>4.6%</b></td></tr>
-            <tr class="c4"><th scope="row">Cloud, SIM, software and messages<small>Four months; five SIM cycles</small></th><td><span class="budget-tag opex">OPEX</span></td><td class="amt">4,004,000</td><td class="share" data-nocount><span><i style="width:6.2%"></i></span><b>6.2%</b></td></tr>
-            <tr class="c5"><th scope="row">Additional supplies<small>Excludes starter stock</small></th><td><span class="budget-tag opex">OPEX</span></td><td class="amt">700,000</td><td class="share" data-nocount><span><i style="width:1.1%"></i></span><b>1.1%</b></td></tr>
-            <tr class="c6"><th scope="row">Fixed contingency<small>Lab tests, repairs and other needs</small></th><td><span class="budget-tag reserve">Reserve</span></td><td class="amt">10,000,000</td><td class="share" data-nocount><span><i style="width:15.4%"></i></span><b>15.4%</b></td></tr>
-          </tbody>
-        </table>
-      </div>
+      <figure class="budget-chart reveal" id="planning-summary" aria-labelledby="budget-chart-title">
+        <figcaption>
+          <h3 id="budget-chart-title">Table 4. Pilot budget by expenditure</h3>
+          <p>One station over four months. Planning estimates in VND.</p>
+        </figcaption>
+        <div class="budget-plot" aria-hidden="true" data-nocount>
+          <p>Expenditure (VND)</p>
+          <div class="budget-axis"></div>
+          <div class="budget-columns">
+            <div data-budget-segment="capex" data-budget-kind="capex"><span data-budget-column-label></span><div class="budget-stack"></div><b>CAPEX</b></div>
+            <div data-budget-segment="opex" data-budget-kind="opex"><span data-budget-column-label></span><div class="budget-stack"></div><b>OPEX</b></div>
+            <div data-budget-segment="outreach" data-budget-kind="outreach"><span data-budget-column-label></span><div class="budget-stack"></div><b>Ads</b></div>
+            <div data-budget-segment="reserve" data-budget-kind="reserve"><span data-budget-column-label></span><div class="budget-stack"></div><b>Reserve</b></div>
+          </div>
+        </div>
+        <p class="budget-chart-hint" id="budget-chart-hint" data-nocount>Each bar stacks that category’s costs. Hover a section or select a category to see the amounts.</p>
+        <div class="budget-chart-legend" role="group" aria-label="Expenditure categories" aria-describedby="budget-chart-hint">
+          <button type="button" data-budget-control="capex" data-budget-kind="capex" aria-pressed="true" aria-controls="budget-capex" aria-describedby="budget-capex"><span>CAPEX <small>Setup</small></span><strong data-budget-value="capex"></strong><small data-budget-share data-nocount></small></button>
+          <button type="button" data-budget-control="opex" data-budget-kind="opex" aria-pressed="false" aria-controls="budget-opex" aria-describedby="budget-opex"><span>OPEX <small>Operations</small></span><strong data-budget-value="opex"></strong><small data-budget-share data-nocount></small></button>
+          <button type="button" data-budget-control="outreach" data-budget-kind="outreach" aria-pressed="false" aria-controls="budget-outreach" aria-describedby="budget-outreach"><span>Advertising <small>Other</small></span><strong data-budget-value="outreach"></strong><small data-budget-share data-nocount></small></button>
+          <button type="button" data-budget-control="reserve" data-budget-kind="reserve" aria-pressed="false" aria-controls="budget-reserve" aria-describedby="budget-reserve"><span>Reserve <small>Contingency</small></span><strong data-budget-value="reserve"></strong><small data-budget-share data-nocount></small></button>
+        </div>
+        <div class="budget-chart-details">
+          <dl id="budget-capex" data-budget-detail="capex" data-budget-kind="capex">
+            <div data-budget-part="core"><dt>Core equipment <strong data-budget-value="core"></strong></dt><dd>Q190 sensors and controller</dd></div>
+            <div data-budget-part="starter"><dt>Spare kit and starter stock <strong data-budget-value="starter"></strong></dt><dd>Shared pH kit and calibration fluids</dd></div>
+            <div data-budget-part="enclosure"><dt>Glass enclosure <strong data-budget-value="enclosure"></strong></dt><dd>Tempered glass, frame and fittings</dd></div>
+            <div data-budget-part="otherSetup"><dt>Other setup <strong data-budget-value="otherSetup"></strong></dt><dd>Includes power, protection, integration and installation</dd></div>
+          </dl>
+          <dl id="budget-opex" data-budget-detail="opex" data-budget-kind="opex" hidden>
+            <div data-budget-part="visits"><dt>Two service visits <strong data-budget-value="visits"></strong></dt><dd>Months 2 and 4, staff and transport</dd></div>
+            <div data-budget-part="services"><dt>Cloud, SIM, software and messages <strong data-budget-value="services"></strong></dt><dd>Four months and five SIM cycles</dd></div>
+            <div data-budget-part="supplies"><dt>Additional supplies <strong data-budget-value="supplies"></strong></dt><dd>Excludes starter stock</dd></div>
+          </dl>
+          <dl id="budget-outreach" data-budget-detail="outreach" data-budget-kind="outreach" hidden>
+            <div data-budget-part="outreach"><dt>Advertising <strong data-budget-value="outreach" data-nocount></strong></dt><dd>One-off project communication</dd></div>
+          </dl>
+          <dl id="budget-reserve" data-budget-detail="reserve" data-budget-kind="reserve" hidden>
+            <div data-budget-part="reserve"><dt>Fixed contingency <strong data-budget-value="reserve" data-nocount></strong></dt><dd>Lab tests, repairs and other needs</dd></div>
+          </dl>
+        </div>
+      </figure>
       <div class="cb-notes">
         <p><b>Equipment</b>Setup is about 65% of Table 4: core equipment plus an enclosure, a spare pH kit and calibration fluids, at the historical 25,940 VND/USD assumption (<a href="#references">DFRobot, n.d.-a, n.d.-c</a>; <a href="#references">Hshop, n.d.-c</a>; <a href="#references">LILYGO, n.d.</a>; <a href="#references">NDH, n.d.</a>).</p>
         <p><b>Enclosure and advertising</b>The ₫5 million glass enclosure is five 1 × 1.5 m sheets at ₫550,000/m² (<a href="#references">Tho Thi Cong Dien Nuoc Ha Noi, n.d.</a>) plus ₫875,000 frame; advertising is a one-off ₫5 million. Neither is a supplier quote.</p>
         <p><b>Services</b>Other prices use market references (<a href="#references">FDI Care, n.d.</a>; <a href="#references">Viễn Thông Tia Sáng, n.d.</a>; <a href="#references">Render, n.d.-b</a>; <a href="#references">Viettel, n.d.</a>).</p>
       </div>
       <div class="cost-followup">
-        <section>
+        <section class="cost-followup-card cost-funding">
           <h3>Who pays?</h3>
-          <ul class="cost-payers" role="list">
-            <li><span aria-hidden="true">₫</span><p>A city or institutional pilot fund is proposed, not committed; households pay nothing.</p></li>
-            <li><span aria-hidden="true">₫</span><p>A grant or loan may be investigated (<a href="#references">Prime Minister of Vietnam, 2014</a>; <a href="#references">Văn Anh, 2026</a>).</p></li>
-          </ul>
+          <p class="cost-funding-highlight"><strong>₫0</strong> for households</p>
+          <dl class="cost-facts">
+            <div><dt>Proposed payer</dt><dd>City or institutional pilot fund. Funding is uncommitted.</dd></div>
+            <div><dt>Other options</dt><dd>A grant or loan may be investigated (<a href="#references">Prime Minister of Vietnam, 2014</a>; <a href="#references">Văn Anh, 2026</a>).</dd></div>
+          </dl>
         </section>
-        <section>
+        <section class="cost-followup-card cost-outreach">
           <h3>Spending the ₫5 million on outreach</h3>
-          <ul class="cost-reach" role="list">
-            <li><b>Residents and farmers</b>Ward Zalo, fanpage and loudspeaker notices with QR posters (<a href="#references">Vương Vân, 2026</a>); count scans and map visits.</li>
-            <li><b>Students</b>Short videos and a campus demo; count sign-ups.</li>
-            <li><b>Media and organisations</b>Direct pitches; count meetings and referrals.</li>
-          </ul>
-          <p>Organic posts first; any paid boost stays within the allowance.</p>
+          <dl class="cost-facts">
+            <div><dt>Residents and farmers</dt><dd>Ward Zalo, fanpage, loudspeaker notices and QR posters (<a href="#references">Vương Vân, 2026</a>).</dd><dd class="cost-measure">Scans and map visits</dd></div>
+            <div><dt>Students</dt><dd>Short videos and a campus demo.</dd><dd class="cost-measure">Sign-ups</dd></div>
+            <div><dt>Media and organisations</dt><dd>Direct pitches.</dd><dd class="cost-measure">Meetings and referrals</dd></div>
+          </dl>
+          <p class="cost-followup-note">Start with organic posts and keep paid boosts within the allowance.</p>
         </section>
-        <section>
+        <section class="cost-followup-card cost-after">
           <h3>After the pilot</h3>
-          <p>The station may stay or be reused. The structure may last seven years, but sensors and batteries need earlier replacement and recycling. Four months may miss a season.</p>
+          <dl class="cost-facts">
+            <div><dt>Station</dt><dd>Keep it in place or reuse it. The structure may last seven years.</dd></div>
+            <div><dt>Sensors and batteries</dt><dd>Replace and recycle them sooner.</dd></div>
+            <div><dt>Seasonal coverage</dt><dd>The four-month pilot may miss a season.</dd></div>
+          </dl>
         </section>
       </div>
       <p class="budget-sources"><a href="#appendices-cost">Appendix E: detailed budget</a> · <a href="/documents/four-month-pilot-2026-12-01.html">Cost workbook and sources</a></p>
