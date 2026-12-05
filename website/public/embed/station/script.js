@@ -24,7 +24,7 @@ steps:[
 ["Readings travel up the cable","A sealed cable runs up the embankment wall to the white box on the railing post, above flood level."],
 ["The box checks the limits","The controller compares each reading with the QCVN limit and shows it on the screen. Only 3 readings in a row over the limit turn the light red."],
 ["The alert goes out","The 4G / LoRa antenna sends every reading to the cloud. When the light turns red, the beacon flashes, people nearby get a phone alert and the authority sees it on the map."]],
-lab:{box:"Control box + 4G",cage:"Probe cage",flood:"Flood line",plate:"Outfall ID + QR",solar:"Solar panel + battery",ant:"4G / LoRa antenna",beacon:"Alert beacon",cable:"Probe cable",river:"Polluted city river (the Tô Lịch)",homes:"Tube houses along the river"},
+lab:{box:"Control box + 4G",cage:"Probe cage",flood:"Flood line",plate:"Outfall ID + QR",cctv:"Monitoring cameras",solar:"Solar panel + battery",ant:"4G / LoRa antenna",beacon:"Alert beacon",cable:"Probe cable",river:"Polluted city river (the Tô Lịch)",homes:"Tube houses along the river"},
 lcdFoot:"Limits: QCVN · example values",rowName:{ph:"pH",do:"Dissolved O₂",tu:"Turbidity",te:"Temperature"}},
 vi:{eyebrow:"Hanoi WaterWatch · mô hình 3D tương tác",title:'Trạm quan trắc trên <em>sông ô nhiễm Hà Nội</em>',
 rot:"Kéo để xoay mọi hướng · cuộn hoặc chụm hai ngón để phóng to · kéo chuột phải để di chuyển",
@@ -49,7 +49,7 @@ steps:[
 ["Số đo chạy lên theo cáp","Cáp kín nước chạy dọc tường kè lên hộp trắng gắn trên cột lan can, cao hơn mức ngập."],
 ["Hộp so với ngưỡng","Bộ điều khiển so từng số đo với ngưỡng QCVN và hiện lên màn hình. Chỉ khi 3 lần đo liên tiếp vượt ngưỡng thì đèn mới chuyển đỏ."],
 ["Gửi cảnh báo","Ăng-ten 4G / LoRa gửi mọi số đo lên hệ thống. Khi đèn đỏ, đèn báo động nháy, người dân gần đó nhận cảnh báo trên điện thoại và cơ quan quản lý thấy trên bản đồ."]],
-lab:{box:"Hộp điều khiển + 4G",cage:"Lồng đầu dò",flood:"Mực ngập",plate:"Biển số cống + QR",solar:"Tấm pin mặt trời + pin sạc",ant:"Ăng-ten 4G / LoRa",beacon:"Đèn báo động",cable:"Cáp đầu dò",river:"Sông nội đô ô nhiễm (sông Tô Lịch)",homes:"Nhà ống ven sông"},
+lab:{box:"Hộp điều khiển + 4G",cage:"Lồng đầu dò",flood:"Mực ngập",plate:"Biển số cống + QR",cctv:"Camera theo dõi",solar:"Tấm pin mặt trời + pin sạc",ant:"Ăng-ten 4G / LoRa",beacon:"Đèn báo động",cable:"Cáp đầu dò",river:"Sông nội đô ô nhiễm (sông Tô Lịch)",homes:"Nhà ống ven sông"},
 lcdFoot:"Ngưỡng: QCVN · số minh hoạ",rowName:{ph:"pH",do:"Oxy hoà tan",tu:"Độ đục",te:"Nhiệt độ"}}};
 const EMBED=/[?&]embed=1/.test(location.search);if(EMBED)document.body.classList.add("embed");
 let L="en";try{const s=localStorage.getItem("ww-lang");if(!EMBED&&(s==="vi"||s==="en"))L=s}catch(e){}
@@ -103,7 +103,7 @@ const railMat=M(0x56606A,{metalness:.4,roughness:.5});
   box(88,0.06,0.06,railMat,0,1.05,z);box(88,0.04,0.04,railMat,0,0.6,z)});
 
 // ----- water + pollution -----
-const water=new THREE.Mesh(new THREE.PlaneGeometry(90,14.2,60,12),new THREE.MeshStandardMaterial({color:0x48523F,roughness:.35,metalness:.15}));
+const water=new THREE.Mesh(new THREE.PlaneGeometry(90,14.2,60,12),new THREE.MeshStandardMaterial({color:0x3F626B,roughness:.35,metalness:.15}));
 water.rotation.x=-Math.PI/2;water.position.set(0,WATER_Y,-7.5);water.receiveShadow=true;scene.add(water);
 const wPos=water.geometry.attributes.position;const wBase=Float32Array.from(wPos.array);
 const foamMat=new THREE.MeshBasicMaterial({color:0xD9D4C0,transparent:true,opacity:.55,depthWrite:false});
@@ -458,7 +458,7 @@ function render(){
   $("clock").textContent=new Date().toTimeString().slice(0,5);
   $("sval").textContent=level+"%";
   plumeMat.opacity=0.12+level/100*0.75;fallMat.opacity=0.35+level/100*0.6;
-  water.material.color.setHex(level>60?0x3F4636:0x48523F);
+  water.material.color.setHex(level>60?0x3A5153:0x3F626B);
   if(view==="screen")fillLcd();
 }
 function tickData(){sample();if(linked&&linked.cnt!=null){run=linked.cnt;alertOn=!!linked.alert}else{run=overBad()?run+1:0;alertOn=run>=3}render()}
@@ -496,6 +496,8 @@ function select(v){
 /* Close, near head-on view of the screen; backs off on narrow stages so the full width still fits. */
 function screenShot(){const h=stage.clientHeight||1,part=(q,max)=>{const e=document.querySelector(q);return Math.min(max,(e?e.offsetHeight:0)/h)},f=part(".dock",.5),top=part(".titlebar",.2),k=2*Math.tan(camera.fov*Math.PI/360);
   const d=Math.max(1.25,0.95/(k*camera.aspect),0.56/(k*(1-f-top))),tgt=V(0,2.21-(f-top)/2*k*d,BZ+0.2);return [V(0.08,0.15,1).normalize().multiplyScalar(d).add(tgt),tgt]}
+/* Close view of one roadside camera from its lens side; backs off a little on narrow stages. */
+function cameraShot(){const tgt=V(-4.55,4.4,2.7),d=Math.max(1.7,1.0/(2*Math.tan(camera.fov*Math.PI/360)*camera.aspect));return [V(0.72,-0.08,-0.69).normalize().multiplyScalar(d).add(tgt),tgt]}
 const FOCI=[
   [V(-0.6,4.5,2.3),V(0.23,3.0,BZ)],
   [V(0.35,2.75,4.2),V(0,2.15,BZ+0.19)],
@@ -535,11 +537,11 @@ const SOLAR_P=V(-0.21,3.12,BZ);
 const tags=[["flood",V(1.6,FLOOD_Y,NEAR-0.012)],["plate",V(0.78,1.95,gz1+0.045)],["solar",SOLAR_P],["ant",V(0.28,3.46,BZ)],["beacon",V(-0.26,2.76,BZ)],["cable",V(0.32,-0.6,NEAR-0.06)],["river",V(-5,WATER_Y,-7)],["homes",V(-6,8.5,FAR-8)]].map(([k,p])=>{const e=document.createElement("div");e.className="tag";e.dataset.k=k;e.hidden=true;stage.appendChild(e);return {el:e,p,k}});
 /* In the report page the model shows numbered dots that match the numbered list beside it.
    A part's name appears only when it is picked (here or in the list), so the model stays visible. */
-const PARTS=[["solar",SOLAR_P],["box",V(0,2.24,BZ+0.34)],["cage",V(0.42,-1.74,-1.24)],["flood",V(1.6,FLOOD_Y,NEAR-0.012)],["plate",V(0.78,1.95,gz1+0.045)]];
+const PARTS=[["solar",SOLAR_P],["box",V(0,2.24,BZ+0.34)],["cage",V(0.42,-1.74,-1.24)],["flood",V(1.6,FLOOD_Y,NEAR-0.012)],["plate",V(0.78,1.95,gz1+0.045)],["cctv",V(-4.55,4.7,2.7)]];
 const nums=PARTS.map(([k,p],i)=>{const b=document.createElement("button");b.type="button";b.className="pmk";b.innerHTML=`<i>${i+1}</i><span class="nl"></span>`;
   b.setAttribute("aria-pressed","false");
   b.onclick=()=>{focusPart(i);say(i)};stage.appendChild(b);return {el:b,p,k}});
-function focusPart(i){nums.forEach((n,j)=>{n.el.classList.toggle("sel",j===i);n.el.setAttribute("aria-pressed",j===i)});const f=i===1?screenShot():FOCI[i];if(f){stopPlay();flyTo(f[0],f[1])}}
+function focusPart(i){nums.forEach((n,j)=>{n.el.classList.toggle("sel",j===i);n.el.setAttribute("aria-pressed",j===i)});const f=i===1?screenShot():i===5?cameraShot():FOCI[i];if(f){stopPlay();flyTo(f[0],f[1])}}
 function clearReportPart(){if(EMBED&&nums.some(n=>n.el.classList.contains("sel"))){focusPart(-1);say(-1)}}
 const tmp=new THREE.Vector3();
 const overlayRay=new THREE.Raycaster(),overlayOccluders=[];
@@ -622,7 +624,7 @@ let lastBreach=null;
 window.addEventListener("message",e=>{
   if(e.source!==window.parent||window.parent===window)return;
   const d=e.data;if(!d||typeof d!=="object")return;
-  if(d.type==="station-focus"){if(FOCI[d.part])focusPart(d.part);return}
+  if(d.type==="station-focus"){if(d.part===5||FOCI[d.part])focusPart(d.part);return}
   if(d.type==="station-unlink"){linked=null;lastBreach=null;document.body.classList.remove("linked");$("discharge").disabled=false;$("spikeBtn").disabled=false;sample();render();return}
   if(d.type!=="station-state")return;
   const v=d.values,b=d.bad,ok=x=>typeof x==="number"&&isFinite(x);
