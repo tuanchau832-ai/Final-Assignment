@@ -1,4 +1,7 @@
 {
+  "demoAlert": "Demo alert",
+  "demoAlerts": "Demo alerts",
+  "simulatedLabel": "Simulated",
   "notifications": "Notifications",
   "adminAnnouncement": "Admin announcement",
   "conditionTransition": "Water-quality change",
@@ -221,7 +224,7 @@
   "severity_warning": "Warning",
   "severity_critical": "Critical",
   "demoIndicator": "DEMO MODE · Synthetic data",
-  "demoSource": "Source: Demonstration dataset",
+  "demoSource": "Simulated · Demonstration dataset",
   "demoExplanation": "Demo mode. Synthetic station measurements, alerts and reviews for demonstration. Station locations are illustrative.",
   "demoSimulation": "Simulated result · Not an observed measurement",
   "demoProfile": "Demo workspace profile",

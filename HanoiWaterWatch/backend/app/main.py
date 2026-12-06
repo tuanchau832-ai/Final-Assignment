@@ -14,6 +14,7 @@ from .service import Service,Problem,now,stamp,dt,ROOT
 from .schemas import Batch
 from .models import *
 from .notifications import notification_routes
+from .historical import register_historical
 from .production import require_migrated_schema, require_production_database
 
 DEMO_LOOPS = {'HWW-TLH-001': 'tlh-demo', 'HWW-KNG-001': 'kng-demo', 'HWW-NHU-001': 'nhu-demo'}
@@ -113,6 +114,7 @@ def create_app(database_url=None,testing=False):
                 claims=jwt.decode(token,secret,algorithms=['HS256'],options={'require':['exp','sub','jti']})
                 with service.DB() as db:user=db.get(User,claims['sub'])
                 if user and not user.is_active:user=None
+                if user:request.state.session_scope=hashlib.sha256(f"{claims['sub']}:{claims['jti']}".encode()).hexdigest()
             except jwt.InvalidTokenError:pass
         if role and not user:raise Problem(401,'unauthenticated')
         if role and ['operator','reviewer','admin'].index(user.role)<['operator','reviewer','admin'].index(role):raise Problem(403,'forbidden')
@@ -262,11 +264,11 @@ def create_app(database_url=None,testing=False):
             try:valid=user and user.is_active and PasswordHasher().verify(user.password_hash,password)
             except (VerificationError,TypeError):valid=False
             if not valid:raise Problem(401,'invalid_credentials')
-            user.last_login_at=stamp();ttl=int(os.getenv('SESSION_TTL_MIN','480'))*60;token=jwt.encode({'sub':user.username,'role':user.role,'exp':now()+timedelta(seconds=ttl),'jti':os.urandom(16).hex()},secret,algorithm='HS256');response.set_cookie('hww_session',token,max_age=ttl,httponly=True,secure=os.getenv('COOKIE_SECURE','true').lower()=='true',samesite='strict',path='/api')
-            return {'user':{'username':user.username,'display_name':user.display_name,'role':user.role},'is_simulated':True}
+            user.last_login_at=stamp();ttl=int(os.getenv('SESSION_TTL_MIN','480'))*60;jti=os.urandom(16).hex();token=jwt.encode({'sub':user.username,'role':user.role,'exp':now()+timedelta(seconds=ttl),'jti':jti},secret,algorithm='HS256');response.set_cookie('hww_session',token,max_age=ttl,httponly=True,secure=os.getenv('COOKIE_SECURE','true').lower()=='true',samesite='strict',path='/api')
+            return {'user':{'username':user.username,'display_name':user.display_name,'role':user.role,'session_scope':hashlib.sha256(f'{user.username}:{jti}'.encode()).hexdigest()},'is_simulated':True}
     @app.get('/api/v1/auth/me')
     def me(request:Request):
-        user=current(request,'operator');return {'user':{'username':user.username,'display_name':user.display_name,'role':user.role},'is_simulated':True}
+        user=current(request,'operator');return JSONResponse({'user':{'username':user.username,'display_name':user.display_name,'role':user.role,'session_scope':request.state.session_scope},'is_simulated':True},headers={'Cache-Control':'private, no-store','Vary':'Cookie'})
     @app.post('/api/v1/auth/logout',status_code=204)
     def logout(request:Request,response:Response):
         current(request,'operator');response.status_code=204;response.delete_cookie('hww_session',path='/api',secure=os.getenv('COOKIE_SECURE','true').lower()=='true',httponly=True,samesite='strict');return response
@@ -293,15 +295,19 @@ def create_app(database_url=None,testing=False):
     def review_dict(r,staff=True):
         if not r:raise Problem(404,'not_found')
         return dict(id=r.id,status=r.status,alert_ids=r.alert_ids,**({'created_by':r.created_by,'note':r.note,'lab_reference':r.lab_reference} if staff else {}),started_at=r.started_at,submitted_at=r.submitted_at,outcome=r.outcome,is_simulated=True)
-    def review_owner(r,user):
+    def review_owner(r,user,db):
         if not r:raise Problem(404,'not_found')
         if r.created_by!=user.username and user.role!='admin':raise Problem(403,'forbidden')
         if r.status!='in_progress':raise Problem(409,'invalid_transition')
+        if any(a and a.evidence_class == 'simulated_anomaly' for a in (db.get(Alert, ident) for ident in r.alert_ids)):
+            raise Problem(409,'demo_alert','Demo alerts cannot enter the operational review queue.')
     @app.get('/api/v1/incident-reviews')
     def reviews(request:Request):
         current(request,'operator')
         with service.DB() as db:
-            rows=list(db.scalars(select(Review).order_by(Review.id.desc())))
+            demo_ids=set(db.scalars(select(Alert.id).where(Alert.evidence_class=='simulated_anomaly')))
+            rows=[review for review in db.scalars(select(Review).order_by(Review.id.desc()))
+                  if not demo_ids.intersection(review.alert_ids or [])]
             if request.query_params.get('status'):rows=[r for r in rows if r.status==request.query_params['status']]
             return page([review_dict(r) for r in rows],request)
     @app.post('/api/v1/incident-reviews',status_code=201)
@@ -311,6 +317,7 @@ def create_app(database_url=None,testing=False):
         with service.lock,service.DB.begin() as db:
             alerts=[db.get(Alert,id) for id in ids]
             if any(a is None for a in alerts):raise Problem(404,'not_found')
+            if any(a.evidence_class == 'simulated_anomaly' for a in alerts):raise Problem(409,'demo_alert','Demo alerts cannot enter the operational review queue.')
             if any(a.review_status not in ('open','acknowledged') or a.review_id for a in alerts):raise Problem(409,'invalid_transition')
             r=Review(alert_ids=ids,created_by=user.username,started_at=stamp(),note=body.get('note',''));db.add(r);db.flush()
             for a in alerts:a.review_status='under_review';a.review_id=r.id;service.event(db,a.station,'review_started',{'review_id':r.id},a.sensor,a.id,user.username)
@@ -324,13 +331,14 @@ def create_app(database_url=None,testing=False):
     async def edit_review(id:int,request:Request):
         user=current(request,'reviewer');body=await payload(request)
         with service.lock,service.DB.begin() as db:
-            r=db.get(Review,id);review_owner(r,user);ids=list(r.alert_ids);affected=set()
+            r=db.get(Review,id);review_owner(r,user,db);ids=list(r.alert_ids);affected=set()
             for aid in body.get('remove_alert_ids',[]):
                 if aid not in ids:raise Problem(409,'invalid_transition')
                 a=db.get(Alert,aid);affected.add(a.station);a.review_id=None;a.review_status='acknowledged';ids.remove(aid)
             for aid in body.get('add_alert_ids',[]):
                 a=db.get(Alert,aid)
                 if not a:raise Problem(404,'not_found')
+                if a.evidence_class == 'simulated_anomaly':raise Problem(409,'demo_alert','Demo alerts cannot enter the operational review queue.')
                 if a.review_id or a.review_status not in ('open','acknowledged'):raise Problem(409,'invalid_transition')
                 affected.add(a.station);a.review_id=id;a.review_status='under_review';ids.append(aid)
             if not ids:raise Problem(422,'validation_error')
@@ -342,7 +350,7 @@ def create_app(database_url=None,testing=False):
         user=current(request,'reviewer');body=await payload(request);outcome=body.get('outcome')
         if outcome not in ('confirmed_simulated_anomaly','sensor_or_equipment_fault','false_positive','test_or_calibration'):raise Problem(422,'outcome_not_allowed','Simulated observations cannot verify a field incident')
         with service.lock,service.DB.begin() as db:
-            r=db.get(Review,id);review_owner(r,user);r.status='submitted';r.outcome=outcome;r.note=body.get('note',r.note);r.lab_reference=body.get('lab_reference');r.submitted_at=stamp()
+            r=db.get(Review,id);review_owner(r,user,db);r.status='submitted';r.outcome=outcome;r.note=body.get('note',r.note);r.lab_reference=body.get('lab_reference');r.submitted_at=stamp()
             for aid in r.alert_ids:
                 a=db.get(Alert,aid);a.review_status='closed';a.is_preliminary=False;a.outcome=outcome;service.event(db,a.station,'review_submitted',{'review_id':id,'outcome':outcome},a.sensor,a.id,user.username);service.event(db,a.station,'alert_closed',{'alert_id':aid},a.sensor,a.id,user.username)
             for code in {db.get(Alert,aid).station for aid in r.alert_ids}:service.bump_snapshot(db,code)
@@ -494,6 +502,7 @@ def create_app(database_url=None,testing=False):
     from .admin import register_admin
     register_admin(app, service, current, payload, parse_range, metadata, replay_control,
                    restart_tickets, cancel_replay)
+    register_historical(app, service, current)
     @app.api_route('/{path:path}',methods=['GET','HEAD'],include_in_schema=False)
     def spa(path:str):
         if path.startswith('api/'):raise Problem(404,'not_found')

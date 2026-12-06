@@ -7,6 +7,8 @@ import { api, useStations } from './api';
 import { requestId, useFeed, useRefreshFeed, type NoticeCategory } from './community';
 import { useText } from './common';
 import { HandlingControl } from './HandlingControl';
+import { HistoricalImport } from './HistoricalImport';
+import { demoMode } from './features';
 import type { Station } from './types';
 
 const fmt = (at?: string | null) => at ? new Date(at).toLocaleString() : '—';
@@ -40,6 +42,7 @@ export default function NoticesPage() {
         {inbox.length > visible.length && <button className="show-more" onClick={() => setShown(shown + 10)}>{t('showMore', { count: Math.min(10, inbox.length - visible.length), total: inbox.length - visible.length })}</button>}
       </section>
       <div className="notices-side">
+        {!demoMode && <HistoricalImport/>}
         <StationControl stations={list} names={names}/>
         <SendNotice stations={list} names={names}/>
         <section className="panel hub-panel"><div className="panel-head"><h2><History size={18}/>{t('sentNotices')}</h2></div>

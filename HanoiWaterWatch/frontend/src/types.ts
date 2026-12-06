@@ -27,6 +27,7 @@ export interface Station {
     location: {
         lat: number;
         lng: number;
+        precision?: string;
     };
     data_mode: string;
     sensors?: Array<Sensor & {
@@ -102,4 +103,5 @@ export interface User {
     username: string;
     display_name: string;
     role: string;
+    session_scope?: string;
 }

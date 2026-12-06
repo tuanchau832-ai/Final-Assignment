@@ -49,12 +49,12 @@ def test_persistence_fault_clear_and_review_guard(client):
     svc.create_user('reviewer','secret-password','reviewer')
     assert client.post('/api/v1/auth/login',json={'username':'reviewer','password':'secret-password'},headers={'X-Requested-With':'hww'}).status_code==200
     review=client.post('/api/v1/incident-reviews',json={'alert_ids':[1],'note':'Demo'},headers={'X-Requested-With':'hww'})
-    assert review.status_code==201
-    result=client.post('/api/v1/incident-reviews/'+str(review.json()['id'])+'/submit',json={'outcome':'verified_incident','lab_reference':'fake'},headers={'X-Requested-With':'hww'})
-    assert result.status_code==422
+    assert review.status_code==409 and review.json()['code']=='demo_alert'
 
 def test_offline_nulls_and_recovery(client):
     ingest(client,batch())
+    snapshot = state(client)
+    assert snapshot['freshness_s'] is None and snapshot['simulation_freshness_s'] is not None
     client.app.state.service.freshness(datetime.now(timezone.utc)+timedelta(seconds=16))
     assert state(client)['station_status']=='offline'
     assert state(client)['sensors'][0]['value'] is None
@@ -83,7 +83,7 @@ def test_baseline_frozen_and_clear(client):
     for i in range(90,95):send(i,18.4)
     assert client.get('/api/v1/alerts/'+str(a['id'])).json()['cleared_at'] is not None
 
-def test_review_close_notes_csrf_and_roles(client):
+def test_demo_review_isolation_notes_csrf_and_roles(client):
     now=datetime.now(timezone.utc)-timedelta(seconds=10)
     for i in range(3):ingest(client,batch(i,5.4,now+timedelta(seconds=2*i)))
     svc=client.app.state.service;svc.create_user('op','operator-password','operator');svc.create_user('rev','reviewer-password','reviewer');headers={'X-Requested-With':'hww'}
@@ -94,10 +94,9 @@ def test_review_close_notes_csrf_and_roles(client):
     assert client.post('/api/v1/auth/logout',json={},headers=headers).status_code==204
     detail=client.get('/api/v1/alerts/1').json();assert 'Private operator note' not in str(detail) and '"actor"' not in str(detail)
     client.post('/api/v1/auth/login',json={'username':'rev','password':'reviewer-password'},headers=headers)
-    r=client.post('/api/v1/incident-reviews',json={'alert_ids':[1]},headers=headers).json()
-    result=client.post('/api/v1/incident-reviews/'+str(r['id'])+'/submit',json={'outcome':'confirmed_simulated_anomaly'},headers=headers)
-    assert result.status_code==200 and result.json()['alerts'][0]['review_status']=='closed'
-    assert result.json()['alerts'][0]['is_preliminary'] is False
+    response=client.post('/api/v1/incident-reviews',json={'alert_ids':[1]},headers=headers)
+    assert response.status_code==409 and response.json()['code']=='demo_alert'
+    assert client.get('/api/v1/incident-reviews').json()['items']==[]
 
 def test_batch_validation_atomic_and_temperature_fault(client):
     b=batch();b['frames'].append(batch(1)['frames'][0]);b['frames'][1]['readings']['ph']['u']='bad'
@@ -228,10 +227,9 @@ def test_snapshot_etag_changes_for_staff_lifecycle(client):
     assert client.post('/api/v1/alerts/1/acknowledge',json={},headers=h).status_code==200
     acknowledged=client.get(url,headers={'If-None-Match':before.headers['etag']});assert acknowledged.status_code==200
     assert acknowledged.json()['version']>before.json()['version']
-    r=client.post('/api/v1/incident-reviews',json={'alert_ids':[1]},headers=h);assert r.status_code==201
-    reviewed=client.get(url,headers={'If-None-Match':acknowledged.headers['etag']});assert reviewed.status_code==200
-    assert client.post('/api/v1/incident-reviews/'+str(r.json()['id'])+'/submit',json={'outcome':'confirmed_simulated_anomaly'},headers=h).status_code==200
-    closed=client.get(url,headers={'If-None-Match':reviewed.headers['etag']});assert closed.status_code==200 and closed.json()['open_alert_count']==0
+    response=client.post('/api/v1/incident-reviews',json={'alert_ids':[1]},headers=h)
+    assert response.status_code==409
+    assert client.get(url,headers={'If-None-Match':acknowledged.headers['etag']}).status_code==304
 
 def test_session_end_invalidates_snapshot_etag(client):
     ingest(client,batch());url='/api/v1/stations/HWW-KNG-001/state';client.app.state.service.freshness(datetime.now(timezone.utc)+timedelta(seconds=16));before=client.get(url)

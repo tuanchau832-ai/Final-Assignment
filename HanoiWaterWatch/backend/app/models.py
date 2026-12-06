@@ -53,6 +53,30 @@ class Event(Base):
 class User(Base):
     __tablename__='users'
     username=Column(String,primary_key=True); display_name=Column(String); role=Column(String); password_hash=Column(String); is_active=Column(Boolean,default=True); last_login_at=Column(UTCStamp())
+
+
+class HistoricalClock(Base):
+    __tablename__ = 'historical_clock'
+    id = Column(Integer, primary_key=True)
+    revision = Column(Integer, nullable=False)
+    __table_args__ = (CheckConstraint('id = 1'),)
+
+
+class HistoricalImport(Base):
+    __tablename__ = 'historical_imports'
+    sha256 = Column(String(64), primary_key=True)
+    revision = Column(Integer, unique=True, nullable=False)
+    actor = Column(String, ForeignKey('users.username'), nullable=False)
+    published_at = Column(UTCStamp(), nullable=False)
+    summary = Column(J, nullable=False)
+
+
+class HistoricalObservation(Base):
+    __tablename__ = 'historical_observations'
+    file_sha256 = Column(String(64), ForeignKey('historical_imports.sha256'), primary_key=True)
+    row_number = Column(Integer, primary_key=True)
+    evidence = Column(J, nullable=False)
+
 class Review(Base):
     __tablename__='incident_reviews'
     id=Column(Integer,primary_key=True); status=Column(String,default='in_progress'); alert_ids=Column(J); created_by=Column(String,ForeignKey('users.username')); started_at=Column(UTCStamp()); submitted_at=Column(UTCStamp()); note=Column(String); outcome=Column(String); lab_reference=Column(String)

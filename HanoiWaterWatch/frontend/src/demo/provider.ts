@@ -143,6 +143,19 @@ export function createDemoProvider(authorize: () => Promise<User | null>, now = 
     if (resource === 'admin') return admin.read(id,query);
     if (resource === 'notifications') return admin.read(resource,query);
     if (resource === 'health') return {status:'ok',db:'demo',ingest_enabled:false,is_simulated:true};
+    if (resource === 'public' && id === 'feed') {
+      const demo_episodes = alerts.filter(alert => alert.category === 'water_quality').map(alert => {
+        const channel = alert.sensor_uid?.split(':').at(-1);
+        const status = alert.cleared_at ? 'resolved' : 'open';
+        return {
+          id: alert.id, station: alert.station_code, started_at: alert.opened_at, ended_at: alert.cleared_at ?? null,
+          channels: channel ? [channel] : [], peaks: channel && alert.observed_value != null ? { [channel]: alert.observed_value } : {},
+          active: !alert.cleared_at, severity: alert.severity, alert_ids: [alert.id],
+          status, auto_status: status, handling: null, is_simulated: true,
+        };
+      });
+      return { episodes: [], demo_episodes, notices: [], is_simulated: true };
+    }
     if (resource === 'meta') return {wokwi_project_url:null,server_time:stamp(anchor),is_simulated:true};
     if (resource === 'replays' && !id) { await staff('operator'); return {items:recordings,is_simulated:true}; }
     if (resource === 'stations') {

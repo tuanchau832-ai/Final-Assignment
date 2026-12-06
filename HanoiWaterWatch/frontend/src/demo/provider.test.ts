@@ -13,6 +13,11 @@ describe('isolated demo provider', () => {
     expect(await demo().request('/stations')).toEqual(stations);
     const alerts = await provider.request<{items:Alert[]}>('/alerts?severity=critical&active=true');
     const alert = alerts.items[0], code = alert.station_code;
+    expect(await provider.request('/public/feed')).toMatchObject({
+      episodes: [], notices: [], demo_episodes: expect.arrayContaining([
+        expect.objectContaining({ id: alert.id, station: code, active: true, is_simulated: true }),
+      ]),
+    });
     const state = await provider.request<Snapshot>('/stations/' + code + '/state');
     expect(state.sensors.find(sensor => sensor.channel === 'ph')?.value).toBe(alert.observed_value);
     const range = new URLSearchParams({channel:'ph',from:new Date(epoch - 120000).toISOString(),to:new Date(epoch).toISOString()});

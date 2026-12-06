@@ -8,6 +8,7 @@ export interface Episode {
   id: number; station: string; started_at: string; ended_at: string | null; active: boolean;
   severity: 'warning' | 'critical'; channels: string[]; peaks: Record<string, number>; alert_ids: number[];
   auto_status: HandlingStatus; status: HandlingStatus;
+  is_simulated?: boolean;
   handling: { status: HandlingStatus; note: string | null; actor: string; at: string } | null;
 }
 export type NoticeCategory = 'station_stopped' | 'station_resumed' | 'station_fault' | 'maintenance' | 'app_update' | 'general';
@@ -15,7 +16,7 @@ export interface Notice { id: number; at: string; station: string | null; catego
 
 export const useFeed = () => useQuery({
   queryKey: ['feed'], refetchInterval: 4000,
-  queryFn: () => api<{ episodes: Episode[]; notices: Notice[] }>('/public/feed'),
+  queryFn: () => api<{ episodes: Episode[]; demo_episodes?: Episode[]; notices: Notice[] }>('/public/feed'),
 });
 export function useRefreshFeed() {
   const client = useQueryClient();

@@ -70,10 +70,10 @@ function CoordinateGrid() {
 
 type MapProps = {
   stations: Station[]; states: (Snapshot | undefined)[]; network?: Station[]; selected?: string;
-  onSelect?: (code: string) => void; streets?: boolean; markers?: boolean; counts?: boolean;
+  onSelect?: (code: string) => void; streets?: boolean; markers?: boolean; counts?: boolean; historyLabel?: string;
 };
 
-function Pins({ stations, states, selected, counts, onSelect }: MapProps) {
+function Pins({ stations, states, selected, counts, onSelect, historyLabel }: MapProps) {
   const map = useMap(), label = useMapLabel(), { i18n } = useTranslation();
   const [zoom, setZoom] = useState(map.getZoom());
   useMapEvents({ zoomend: () => setZoom(map.getZoom()) });
@@ -96,9 +96,9 @@ function Pins({ stations, states, selected, counts, onSelect }: MapProps) {
           className: 'station-cluster', html: String(indices.length), iconSize: [42, 42], iconAnchor: [21, 21]
         })} eventHandlers={{ click: () => fit(map, points) }}/>;
     }
-    const title = station.river + ' · ' + station.code + ' · ' + visuals.statuses[status].label[i18n.language === 'vi' ? 'vi' : 'en'];
+    const title = historyLabel ?? (station.river + ' · ' + station.code + ' · ' + visuals.statuses[status].label[i18n.language === 'vi' ? 'vi' : 'en']);
     const icon = L.divIcon({
-      className: 'station-pin pin-' + status + (station.data_mode === 'planned' ? '' : ' pin-simulated') + (selected === station.code ? ' pin-selected' : ''),
+      className: 'station-pin pin-' + status + (historyLabel || station.data_mode === 'planned' ? '' : ' pin-simulated') + (selected === station.code ? ' pin-selected' : ''),
       // A large teardrop pin coloured by status, with a water-drop sensor glyph, so stations stand out on busy streets.
       html: '<span class="pin-pulse"></span><svg class="pin-svg" viewBox="0 0 44 54" aria-hidden="true"><path class="pin-shape" d="M22 52C22 52 4 33 4 20.5A18 18 0 0 1 40 20.5C40 33 22 52 22 52Z"/><circle class="pin-core" cx="22" cy="20.5" r="11.5"/><path class="pin-drop" d="M22 12.5C22 12.5 16.5 19 16.5 22.6A5.5 5.5 0 0 0 27.5 22.6C27.5 19 22 12.5 22 12.5Z"/></svg>',
       iconSize: [44, 54], iconAnchor: [22, 52]
@@ -106,15 +106,15 @@ function Pins({ stations, states, selected, counts, onSelect }: MapProps) {
     const open = states[first]?.open_alert_count;
     return <Marker key={station.code} position={xy(station)} title={title} icon={icon}
       eventHandlers={{ click: () => onSelect?.(station.code) }}>
-      <Tooltip key={String(counts) + status} permanent direction="top" offset={[0, -50]} className={'station-pin-label label-' + status}>
-        <i className="label-dot"/>{station.river}<StationLifecycle lifecycle={station.lifecycle}/>{counts && open !== undefined && <b> · {open} ⚑</b>}
+      <Tooltip key={historyLabel ?? String(counts) + status} permanent direction="top" offset={[0, -50]} className={'station-pin-label label-' + status}>
+        {historyLabel ?? <><i className="label-dot"/>{station.river}<StationLifecycle lifecycle={station.lifecycle}/>{counts && open !== undefined && <b> · {open} ⚑</b>}</>}
       </Tooltip>
     </Marker>;
   })}</>;
 }
 
 export default function StationMap({ stations, states, network = stations, selected, onSelect,
-  streets = true, markers = true, counts = false, onMap }: MapProps & { onMap: (map: L.Map | null) => void }) {
+  streets = true, markers = true, counts = false, historyLabel, onMap }: MapProps & { onMap: (map: L.Map | null) => void }) {
   const navigate = useNavigate(), label = useMapLabel();
   const [failed, setFailed] = useState(false), [attempt, setAttempt] = useState(0);
   const selectedStation = network.find(station => station.code === selected);
@@ -126,7 +126,7 @@ export default function StationMap({ stations, states, network = stations, selec
       <CoordinateGrid/>
       {streets && <TileLayer key={attempt} url="https://tile.openstreetmap.org/{z}/{x}/{y}.png"
         attribution={osmAttribution} zIndex={1} maxZoom={19} eventHandlers={{ tileerror: () => setFailed(true) }}/>}
-      {markers && <Pins stations={stations} states={states} selected={selected} counts={counts}
+      {markers && <Pins stations={stations} states={states} selected={selected} counts={counts} historyLabel={historyLabel}
         onSelect={onSelect || (code => navigate('/map?station=' + encodeURIComponent(code)))}/>}
       <Camera initial={all} selected={selectedStation ? JSON.stringify(xy(selectedStation)) : ''}/>
       <ScaleControl imperial={false} position="bottomleft"/>

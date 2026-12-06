@@ -3,7 +3,7 @@ from uuid import UUID
 
 from fastapi import Request
 from fastapi.responses import JSONResponse
-from sqlalchemy import select, text
+from sqlalchemy import or_, select, text
 
 from .models import Alert, Measurement, Notification, NotificationDelivery, NotificationInbox, Sensor, User, WaterCondition
 
@@ -25,6 +25,8 @@ def publish_announcement(db, *, recipients, message, actor, at):
 
 def update_condition(db, station, session, at, *, ready, pending, changes, freshness_window):
     """Called once per frame, after all live sensor evaluations, under the station lock."""
+    if session.source.startswith('simulated_'):
+        return
     if not (changes or ready):
         return
     state = db.get(WaterCondition, station.code)
@@ -74,7 +76,7 @@ def update_condition(db, station, session, at, *, ready, pending, changes, fresh
                                                alert.severity == 'critical', alert.id))
     event = Notification(kind='water_quality', station=station.code, at=at, sequence=state.sequence,
                          detail={'previous': previous, 'condition': condition, 'source': session.source,
-                                 'is_simulated': True, 'alert_id': evidence.id})
+                                 'is_simulated': False, 'alert_id': evidence.id})
     audience = select(User.username).where(User.is_active.is_(True),
                                            User.username.in_(select(NotificationInbox.username)))
     publish(db, event, audience)
@@ -89,7 +91,10 @@ def notification_routes(app, service, current):
                             headers={'Cache-Control': 'private, no-store', 'Vary': 'Cookie'})
 
     def inbox_query(username):
-        return select(Notification).join(NotificationDelivery).where(NotificationDelivery.username == username)
+        return select(Notification).join(NotificationDelivery).where(
+            NotificationDelivery.username == username,
+            or_(Notification.kind != 'water_quality', Notification.detail['is_simulated'].as_boolean().is_(False)),
+        )
 
     @app.get('/api/v1/notifications')
     def history(request: Request):

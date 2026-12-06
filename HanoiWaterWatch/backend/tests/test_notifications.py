@@ -57,7 +57,7 @@ def test_rules_used_for_quality_delivery(client):
     assert rules['VALID_RANGE']['category'] == rules['STN_OFFLINE']['category'] == 'equipment'
 
 
-def test_ordered_quality_changes_clear_and_recurrence(client):
+def test_simulated_quality_changes_do_not_deliver_notifications(client):
     sign_in(client)
     assert poll(client).json()['items'] == []
     send = recording(client)
@@ -70,10 +70,10 @@ def test_ordered_quality_changes_clear_and_recurrence(client):
     assert send(15, ph=5.9)['duplicates'] == 1
     rid = str(uuid4())
     events = poll(client, request_id=rid).json()['items']
-    assert [(e['previous'], e['condition']) for e in events] == [
-        ('normal','warning'), ('warning','critical'), ('critical','warning'), ('warning','normal'), ('normal','critical')]
-    assert [e['id'] for e in events] == sorted({e['id'] for e in events})
-    assert all(e['is_simulated'] and e['station_code'] == STATION and e['source'] == 'simulated_wokwi' for e in events)
+    assert events == []
+    resident_feed = client.get('/api/v1/public/feed').json()
+    assert resident_feed['episodes'] == [] and resident_feed['demo_episodes']
+    assert all(event['is_simulated'] for event in resident_feed['demo_episodes'])
     assert poll(client, request_id=rid).json()['items'] == events
     assert not poll(client).json()['items']
     history = client.get('/api/v1/notifications')
@@ -102,14 +102,14 @@ def test_silent_initial_abnormal_fault_stale_backfill_and_restart(client):
     send(8, ph=7)
     assert not poll(client).json()['items']
     send(9, ph=7)
-    assert [e['condition'] for e in poll(client).json()['items']] == ['normal']
+    assert not poll(client).json()['items']
     for i in range(10,13): send(i, ph=5, measured=i-15, buffered=True)
     for i in range(13,16): send(i, ph=5, delay=20, buffered=True)
     send(16, ph=5)
     for i in range(17,20): send(i, ph=5, boot='abcdef02')
     assert not poll(client).json()['items']
     for i in range(20,23): send(i, ph=7, boot='abcdef02')
-    assert [e['condition'] for e in poll(client).json()['items']] == ['normal']
+    assert not poll(client).json()['items']
 
 
 def test_concurrent_claims_and_paging_addressed_events(client):
@@ -146,13 +146,15 @@ def test_buffered_and_stale_samples_never_advance_live_persistence(client):
     send(4, ph=5)
     assert not poll(client).json()['items']
     send(5, ph=5)
-    assert [e['condition'] for e in poll(client).json()['items']] == ['critical']
+    assert not poll(client).json()['items']
+    assert client.get('/api/v1/alerts?rule=REF_PH_BAND&active=true').json()['items']
     for n in range(6, 10): send(n, ph=7, buffered=True)
     send(10, ph=7)
     send(11, ph=7)
     assert not poll(client).json()['items']
     send(12, ph=7)
-    assert [e['condition'] for e in poll(client).json()['items']] == ['normal']
+    assert not poll(client).json()['items']
+    assert not client.get('/api/v1/alerts?rule=REF_PH_BAND&active=true').json()['items']
     # No monitor sweep occurs during the gap. A returned stream establishes
     # its initial abnormal class silently under a fresh monitoring session.
     for n in range(100, 103): send(n, ph=5)
@@ -165,11 +167,11 @@ def test_deescalation_waits_for_fresh_evidence_on_remaining_rule(client):
     send(0, ph=7, temp=20)
     for i in range(1, 4): send(i, ph=7, temp=41)
     for i in range(4, 7): send(i, ph=5)
-    assert [e['condition'] for e in poll(client).json()['items']] == ['warning', 'critical']
+    assert not poll(client).json()['items']
     for i in range(20, 23): send(i, ph=7)
     assert not poll(client).json()['items']
     send(23, temp=41)
-    assert [e['condition'] for e in poll(client).json()['items']] == ['warning']
+    assert not poll(client).json()['items']
 
 
 def test_concurrent_workers_cannot_duplicate_a_confirmed_transition(client):
@@ -187,6 +189,7 @@ def test_concurrent_workers_cannot_duplicate_a_confirmed_transition(client):
         with ThreadPoolExecutor(max_workers=2) as pool:
             results = list(pool.map(lambda svc: svc.ingest(final, device, received=at), [service, second]))
         assert sorted(result['accepted'] for result in results) == [0, 1]
-        assert [e['condition'] for e in poll(client).json()['items']] == ['critical']
+        assert not poll(client).json()['items']
+        assert len(client.get('/api/v1/alerts?rule=REF_PH_BAND').json()['items']) == 1
     finally:
         second.engine.dispose()
