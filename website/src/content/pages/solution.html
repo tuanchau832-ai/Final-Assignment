@@ -140,22 +140,22 @@
       <article class="pt-row" id="solution-p1">
         <div class="pt-media reveal"><figure class="prototype-figure">
             <div class="figframe"><img src="/img/prototype-simulator.png" width="1200" height="640" alt="The Hanoi WaterWatch browser ESP32 simulator showing the simulated Kim Ngưu station and its probe controls." loading="lazy"></div>
-            <figcaption class="cap">P1 browser simulator for HWW-KNG-001 on Kim Ngưu (simulated data).</figcaption>
+            <figcaption class="cap"><b>Figure 8.</b> P1 browser simulator for HWW-KNG-001 on Kim Ngưu (simulated data).</figcaption>
           </figure></div>
         <div class="pt-body reveal d1">
           <h3 id="tb1"><span class="pt-tag" data-nocount>P1</span>Sensor station</h3>
           <p class="pt-lead">Shows a station can detect a discharge and alert on its own.</p>
           <dl class="pt-facts"><div><dt>Made</dt><dd>Browser ESP32 model with sliders as probes (Figure 6), plus Wokwi firmware.</dd></div><div><dt>Works</dt><dd>Reads every 2 s; Table 2 and the three-reading rule turn the map and phone red.</dd></div><div><dt>Tested</dt><dd>Four scenarios, ten runs each (Table 3).</dd></div></dl>
-          <p class="pt-result"><b>Result</b><strong>40/40 runs passed.</strong> Phones warned a median 5.5 s after a discharge; no false alarms.</p>
+          <p class="pt-result"><b>Result</b><strong>39/40 runs passed.</strong> Phones warned a median 5.4 s after a discharge; no false alarms. The one miss was a paused browser timer.</p>
           <div class="prototype-links"><a href="#solution-rules">Open the simulator</a><a href="#appendices-testing">Test log (Appendix D)</a></div>
         </div>
       </article>
       <article class="pt-row" id="solution-p2">
-        <div class="pt-media reveal"><figure class="prototype-figure"><div class="figframe"><img src="img/app-v3.jpg" width="1560" height="1017" alt="Three phone screens of the deployed WaterWatch app: the sign-in page with an Explore the map option, the station map with Tô Lịch, Kim Ngưu and Nhuệ pins, and the network overview with three monitoring stations." loading="lazy"></div><figcaption class="cap" id="solution-figure-8"><b>Figure 8.</b> P2 version 2 as deployed on 3 December 2026: sign-in, station map and overview, captured without live simulated readings.</figcaption></figure></div>
+        <div class="pt-media reveal"><figure class="prototype-figure"><div class="figframe"><img src="img/app-v3.jpg" width="1560" height="1017" alt="Three phone screens of the deployed WaterWatch app: the sign-in page with an Explore the map option, the station map with Tô Lịch, Kim Ngưu and Nhuệ pins, and the network overview with three monitoring stations." loading="lazy"></div><figcaption class="cap" id="solution-figure-8"><b>Figure 9.</b> P2 version 2 as deployed on 3 December 2026: sign-in, station map and overview, captured without live simulated readings.</figcaption></figure></div>
         <div class="pt-body reveal d1">
           <h3 id="tb2"><span class="pt-tag" data-nocount>P2</span>Map app</h3>
           <p class="pt-lead">Shows residents and authorities what readings mean for them.</p>
-          <dl class="pt-facts"><div><dt>Made</dt><dd>v1 was an AI-generated mock-up; v2 is a bilingual web app on simulated data (Figure 8).</dd></div><div><dt>Works</dt><dd>Map, Overview and Alerts; an administrator page notifies users and tracks follow-up.</dd></div><div><dt>Tested</dt><dd>Team review; resident sessions follow Appendix D.</dd></div></dl>
+          <dl class="pt-facts"><div><dt>Made</dt><dd>v1 was an AI-generated mock-up; v2 is a bilingual web app on simulated data (Figure 9).</dd></div><div><dt>Works</dt><dd>Map, Overview and Alerts; an administrator page notifies users and tracks follow-up.</dd></div><div><dt>Tested</dt><dd>Team review; resident sessions follow Appendix D.</dd></div></dl>
           <p class="pt-result"><b>Result</b>Version 1 had too much single-colour text, and stations were hard to find.</p>
           <div class="prototype-links"><a href="https://hanoi-waterwatch.vercel.app/map" target="_blank" rel="noopener noreferrer">Open the app ↗</a><a href="#appendices-testing">Usability session protocol (Appendix D)</a></div>
         </div>
@@ -163,7 +163,7 @@
       <article class="pt-row" id="solution-p3">
         <div class="pt-media reveal"><figure class="prototype-figure">
             <div class="figframe"><img src="/img/prototype-station.png" width="1184" height="640" alt="The interactive 3D station on a Hanoi river embankment with numbered markers beside the proposed equipment." loading="lazy"></div>
-            <figcaption class="cap">P3 interactive 3D station model on a Hanoi embankment.</figcaption>
+            <figcaption class="cap"><b>Figure 10.</b> P3 interactive 3D station model on a Hanoi embankment.</figcaption>
           </figure></div>
         <div class="pt-body reveal d1">
           <h3 id="tb3"><span class="pt-tag" data-nocount>P3</span>Station model</h3>
@@ -178,8 +178,8 @@
 
   <section class="band" id="solution-testing">
     <div class="wrap">
-      <div class="head reveal"><p class="kicker">Testing</p><h2>Does it catch a discharge, and only a real one?</h2><p class="lede">Ten automated runs per scenario on the simulated station and phone (Figures 6–7), 2 December 2026, with the verified, latched alert rule.</p></div>
-      <p class="cap" style="margin:0 0 12px"><b>Table 3.</b> P1 simulator test results, 2 December 2026 (Appendix D1).</p>
+      <div class="head reveal"><p class="kicker">Testing</p><h2>Does it catch a discharge, and only a real one?</h2><p class="lede">Ten automated runs per scenario on the simulated station and phone (Figures 6–7), 29 November 2026.</p></div>
+      <p class="cap" style="margin:0 0 12px"><b>Table 3.</b> P1 simulator test results, 29 November 2026 (Appendix D1).</p>
       <div class="testing-scenarios">
         <div class="testing-scenario">
           <div><h3>Normal water, 5 minutes</h3><p>Expected: no alert, map stays green.</p></div>
@@ -189,10 +189,10 @@
           </div>
         </div>
         <div class="testing-scenario">
-          <div><h3>Sudden discharge</h3><p>Expected: alert after 3 bad readings, kept on the phone.</p></div>
+          <div><h3>Sudden discharge</h3><p>Expected: alert reaches the phone.</p></div>
           <div class="testing-result">
-            <div class="testing-result-summary"><p>phone warned in 5.3–5.5 s; still on 6 s later</p><strong>10/10 passed</strong></div>
-            <meter value="10" max="10" aria-hidden="true"></meter>
+            <div class="testing-result-summary"><p>phone warned in 5.0–5.9 s (median 5.4 s); in one run the test browser paused the simulator’s timer, so the phone check timed out</p><strong>9/10 passed</strong></div>
+            <meter value="9" max="10" aria-hidden="true"></meter>
           </div>
         </div>
         <div class="testing-scenario">
@@ -203,9 +203,9 @@
           </div>
         </div>
         <div class="testing-scenario">
-          <div><h3>Return to normal</h3><p>Expected: alert held until 3 clean readings, then all clear.</p></div>
+          <div><h3>Return to normal</h3><p>Expected: map turns green again.</p></div>
           <div class="testing-result">
-            <div class="testing-result-summary"><p>all clear 13.9–16 s after the discharge stopped</p><strong>10/10 passed</strong></div>
+            <div class="testing-result-summary"><p>green again after 8.8–14.5 s</p><strong>10/10 passed</strong></div>
             <meter value="10" max="10" aria-hidden="true"></meter>
           </div>
         </div>

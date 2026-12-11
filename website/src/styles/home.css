@@ -47,6 +47,7 @@
 .hm-rivers li[data-s=plan]::before{width:5px;height:5px;background:transparent;border:1.5px solid var(--blue-ink)}
 .hm-runs{display:grid;grid-template-columns:repeat(40,minmax(0,1fr));gap:2px;margin-top:12px;max-width:340px}
 .hm-runs i{height:6px;border-radius:1px;background:var(--blue-ink)}
+.hm-runs i.miss{background:#e0663f}
 
 /* Why it matters */
 .hm-why{position:relative;overflow:hidden}
