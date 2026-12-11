@@ -31,8 +31,9 @@ class PublicNotice(Command):
     station: Optional[str] = None
 
 
-def episodes(db, limit=100):
-    rows = db.scalars(select(Alert).where(Alert.category == 'water_quality', Alert.severity.in_(['warning', 'critical']))
+def episodes(db, limit=100, *, demo=False):
+    provenance = Alert.evidence_class == 'simulated_anomaly' if demo else Alert.evidence_class != 'simulated_anomaly'
+    rows = db.scalars(select(Alert).where(provenance, Alert.category == 'water_quality', Alert.severity.in_(['warning', 'critical']))
                       .order_by(Alert.station, Alert.opened_at, Alert.id)).all()
     groups = []
     for alert in rows:
@@ -45,7 +46,7 @@ def episodes(db, limit=100):
             groups.append(last)
         last['active'] = any(a.cleared_at is None for a in last['alerts'])
         last['ended_at'] = None if last['active'] else max(a.cleared_at for a in last['alerts'])
-    handled = {h.alert_id: h for h in db.scalars(select(AlertHandling))}
+    handled = {} if demo else {h.alert_id: h for h in db.scalars(select(AlertHandling))}
     out = []
     for group in groups:
         alerts, root = group['alerts'], group['alerts'][0]
@@ -63,7 +64,7 @@ def episodes(db, limit=100):
             'alert_ids': [a.id for a in alerts], 'auto_status': auto,
             'status': handling.status if handling else auto,
             'handling': {'status': handling.status, 'note': handling.note, 'actor': handling.actor, 'at': handling.at} if handling else None,
-            'is_simulated': True,
+            'is_simulated': demo,
         })
     out.sort(key=lambda e: (e['started_at'] or '', e['id']), reverse=True)
     return out[:limit]
@@ -80,7 +81,8 @@ def community_routes(app, service, current, payload):
     @app.get('/api/v1/public/feed')
     def feed():
         with service.DB() as db:
-            return {'episodes': episodes(db), 'notices': notices(db), 'is_simulated': True}
+            return {'episodes': episodes(db), 'demo_episodes': episodes(db, demo=True),
+                    'notices': notices(db), 'is_simulated': True}
 
     @app.post('/api/v1/admin/episodes/{alert_id}/handling')
     async def set_handling(alert_id: int, request: Request):
@@ -90,6 +92,8 @@ def community_routes(app, service, current, payload):
             root = db.get(Alert, alert_id)
             if root is None:
                 raise Problem(404, 'not_found')
+            if root.evidence_class == 'simulated_anomaly':
+                raise Problem(409, 'demo_alert', 'Demo alerts cannot enter the operational handling queue.')
             audit, duplicate = receipt(db, actor, 'episode_handling', command, root.station)
             if not duplicate:
                 handling = db.get(AlertHandling, alert_id)

@@ -1,4 +1,12 @@
-﻿## Map dock controls
+﻿## Historical evidence · 6 December 2026
+
+HWE-01 and HWE-02 were implemented on `final-app`. The UTF-8 BOM fixture has 107 rows, 12 columns, zero exact duplicates, seven status disagreements and six default replay records. Forty-four distinct labels remain unresolved. All three source-labelled background TDS rows are flagged. The Tô Lịch registry pin has illustrative precision. The planning `DESIGN.md` file is empty, so this work used the current request, recorded decisions and existing app patterns.
+
+The full backend suite passed 47 tests, including the disposable SQLite checks. The final archive and migration subset passed eight tests. The frontend unit suite passed 23 tests. TypeScript and the Vite build passed. Disposable Chromium checks verified shared playback, ordered reconnect, expired cursor recovery, mode and session isolation, and zero operational notifications attributable to replay or simulation.
+
+Production data was untouched. HWE-03 remains open because Docker and WSL were unavailable. Verify migration `0008_historical`, its RLS policy and the runtime grants on disposable Supabase PostgreSQL before release.
+
+## Map dock controls
 
 M-01 covers the Map Home controls, shared destination links, dock styles and browser checks. The new Chromium regression failed against the local preview because the list trigger and zoom controls took different rows. Next place the controls in the dock and verify the rebuilt application on phone and desktop viewports.
 

@@ -18,6 +18,7 @@ export function useFeedItems() {
   const items = useMemo(() => {
     const out: Item[] = [];
     for (const e of feed.data?.episodes || []) {
+      if (e.is_simulated) continue;
       const name = names[e.station] || e.station;
       out.push({ key: 'ep-' + e.id, at: e.started_at, kind: 'pollution', title: t('pollutionAt', { name }), status: e.status,
         body: e.active ? t('polluting') : t('recovered'), active: e.active, to: admin ? '/notices' : '/alerts' });

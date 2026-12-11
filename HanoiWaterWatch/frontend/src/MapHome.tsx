@@ -2,12 +2,12 @@ import { useEffect, useRef, useState } from 'react';
 import { useQueries } from '@tanstack/react-query';
 import { Link, useLocation, useSearchParams } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
+import { demoMode } from './features';
 import { ArrowUpRight, ChevronDown, ChevronUp, Filter, Layers, List, MapPin, Search, X, BookOpen, SlidersHorizontal, Plus, Minus, LocateFixed, FlaskConical, ArrowLeft, ChartColumn, TriangleAlert, Waves } from 'lucide-react';
 import { api, useAlerts, useHistory } from './api';
 import { useNetworkStations } from './useNetworkStations';
 import { displayCurrent, formatShortTime, formatTime, formatValue, rollingWindow } from './domain';
 import { SENSOR_ICON, Source, StatusBadge, useText } from './common';
-import { demoMode } from './features';
 import { useClock } from './clock';
 import type { Snapshot, Station, Status } from './types';
 import type { Map as LeafletMap } from 'leaflet';
@@ -78,7 +78,7 @@ function Inspector({ station, state, disconnected, loading, close, retry, channe
       <section className="inspect-section"><h3>{label('active')}</h3>
         {alerts.isError || alerts.isPaused ? <p>{t('error')} <button onClick={() => void alerts.refetch()}>{label('retry')}</button></p>
           : alerts.isLoading ? <p>{t('loading')}</p> : alerts.data?.items.length
-            ? alerts.data.items.map(alert => <Link className="inspect-alert" to={'/alerts' + stationQuery} key={alert.id}>{text(alert.rule_name)} · {alert.severity}<ArrowUpRight size={14}/></Link>) : <p>{t('noAlerts')}</p>}
+            ? alerts.data.items.map(alert => <Link className="inspect-alert" to={'/alerts' + stationQuery} key={alert.id}>{t('demoAlert')} · {text(alert.rule_name)} · {alert.severity}<ArrowUpRight size={14}/></Link>) : <p>{t('noAlerts')}</p>}
         <nav className="inspect-links" aria-label={label('stationLinks')}>
           <Link className="inspect-dashboard-link" to={'/stations/' + station.code + '/dashboard'}>
             <ChartColumn size={20} aria-hidden="true"/><span>{t('dashboard')}</span>
@@ -210,7 +210,7 @@ export default function MapHome() {
         <StationMap stations={shown.map(s => s.station)} states={shown.map(s => snapshots[s.i])} network={stations}
           selected={selected?.code} onSelect={showStation} onMap={setMap} streets={streets} markers={pins} counts={counts}/>
         
-        {demoMode && <div className="demo-map-flag"><FlaskConical size={14} aria-hidden="true"/>{t('demoIndicator')}</div>}
+        <div className="demo-map-flag"><FlaskConical size={14} aria-hidden="true"/>{t(demoMode ? 'demoIndicator' : 'simulatedLabel')}</div>
         <div className="map-list-control" ref={searchGroup}>
           <IconButton ref={searchButton} className="station-search-trigger" aria-label={t('stationSearch')} title={label('list')}
             aria-controls="station-search-panel" aria-expanded={searchOpen} onClick={() => searchOpen ? setSearchOpen(false) : openSearch()}>

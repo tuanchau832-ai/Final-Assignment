@@ -1,4 +1,7 @@
 {
+  "demoAlert": "Cảnh báo mô phỏng",
+  "demoAlerts": "Các cảnh báo mô phỏng",
+  "simulatedLabel": "Mô phỏng",
   "notifications": "Thông báo",
   "adminAnnouncement": "Thông báo từ quản trị viên",
   "conditionTransition": "Thay đổi chất lượng nước",

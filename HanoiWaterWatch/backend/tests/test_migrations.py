@@ -28,6 +28,26 @@ def test_postgres_ddl_uses_timezone_and_jsonb():
     assert 'JSONB' in str(CreateTable(Base.metadata.tables['stations']).compile(dialect=postgresql.dialect()))
 
 
+def test_archive_upgrade_from_previous_revision(tmp_path, monkeypatch):
+    url = 'sqlite:///' + (tmp_path / 'pre-archive.db').as_posix()
+    monkeypatch.setenv('DATABASE_URL', url)
+    config = Config(str(Path(__file__).resolve().parents[1] / 'alembic.ini'))
+    command.upgrade(config, '0007_handling')
+    service = Service(url)
+    service.seed()
+    with service.engine.begin() as connection:
+        for name in ('historical_observations', 'historical_imports', 'historical_clock'):
+            Base.metadata.tables[name].drop(connection)
+    command.upgrade(config, 'head')
+    require_migrated_schema(service.engine)
+    create = CreateTable(Base.metadata.tables['historical_observations'])
+    postgres_ddl = str(create.compile(dialect=postgresql.dialect()))
+    assert 'JSONB' in postgres_ddl and 'PRIMARY KEY (file_sha256, row_number)' in postgres_ddl
+    with service.DB() as db:
+        assert db.get(Station, 'HWW-TLH-001') is not None
+    service.engine.dispose()
+
+
 def test_upgrade_from_live_alert_index_preserves_existing_history(tmp_path, monkeypatch):
     url = 'sqlite:///' + str(tmp_path / 'prior-release.db')
     monkeypatch.setenv('DATABASE_URL', url)

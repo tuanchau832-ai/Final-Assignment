@@ -1,5 +1,20 @@
 # HanoiWaterWatch — Decision Log
 
+## Historical evidence · 6 December 2026
+
+**HWE-D01.** Use a separate immutable archive with hash and source row identity. A
+singleton database revision and one transaction publish each file. Signed-in
+workspace views share an archive snapshot and resume ordered polling from a
+session-scoped cursor. Playback is local to the authenticated workspace.
+
+**HWE-D02.** Review only the explicit Tô Lịch aliases for the first release.
+Main-reach and NT3 summaries remain contextual. Changed April 2026 labels and
+other locations stay unresolved for map placement. The existing Tô Lịch registry
+pin is a river reference with illustrative precision.
+
+**HWE-D03.** Use existing rules to retain simulated diagnostics, while excluding
+simulated and historical evidence from operational delivery and review queues.
+
 ## Navigation, notifications and Admin revision · 26 November 2026
 
 This section records the latest product requirements and proposed implementation choices. See [TASKS.md](TASKS.md) for acceptance checks and [PROGRESS.md](PROGRESS.md) for evidence. Earlier entries record the decisions in effect at their original checkpoints.

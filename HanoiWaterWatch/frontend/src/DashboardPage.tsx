@@ -199,7 +199,7 @@ export const HistoryChart = memo(function HistoryChart({ sensor, code, compare, 
   }, [!!data.length, animated, reduced]);
   const csv = () => {
     const url = URL.createObjectURL(new Blob([historyCsv(points, sensor.unit)], {type:'text/csv;charset=utf-8'}));
-    const anchor = document.createElement('a'); anchor.href = url; anchor.download = `${code}-${sensor.channel}-${demoMode ? 'demo' : 'simulated'}.csv`;
+    const anchor = document.createElement('a'); anchor.href = url; anchor.download = `${code}-${sensor.channel}-${demoMode ? 'demo-simulated' : 'simulated'}.csv`;
     anchor.click(); setTimeout(() => URL.revokeObjectURL(url), 0);
   };
   return <section className="dashboard-chart" aria-label={label}>
