@@ -31,35 +31,14 @@
 }
 
 /* ---------- budget: the four-month total card, in the site's navy, blue and lime ---------- */
-.c1{--seg:#4a9fd8;--seg-ink:light-dark(#1d6fa5,#4a9fd8)}
-.c2{--seg:#6fb4e3;--seg-ink:light-dark(#3a86bd,#6fb4e3)}
-.c3{--seg:#93c8ec;--seg-ink:light-dark(#5b9fcf,#93c8ec)}
-.c4{--seg:#b5daf2;--seg-ink:light-dark(#7db6de,#b5daf2)}
-.c5{--seg:#d8ecf8;--seg-ink:light-dark(#a7cfea,#d8ecf8)}
-.c6{--seg:#c8f169;--seg-ink:light-dark(#8cc152,#c8f169)}
-.cb-total{position:relative;overflow:hidden;isolation:isolate;gap:14px;background:linear-gradient(160deg,var(--river) 0%,var(--river-2) 100%);box-shadow:0 30px 60px -42px rgba(8,30,50,.9)}
+.cb-total{position:relative;overflow:hidden;isolation:isolate;background:linear-gradient(160deg,var(--river) 0%,var(--river-2) 100%)}
 .cb-total::after{content:"";position:absolute;inset:auto -10% -38px -10%;height:120px;z-index:-1;opacity:.18;pointer-events:none;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 600 120' preserveAspectRatio='none'%3E%3Cg fill='none' stroke='%237cc0e8' stroke-width='1.4'%3E%3Cpath d='M0 40C100 10 200 70 300 40S500 10 600 40'/%3E%3Cpath d='M0 64C100 34 200 94 300 64S500 34 600 64'/%3E%3Cpath d='M0 88C100 58 200 118 300 88S500 58 600 88'/%3E%3C/g%3E%3C/svg%3E") center/100% 100% no-repeat}
 .cb-lab{color:#7cc0e8}
 .cb-sum{color:#fff}
 .cb-sum .cur{margin-right:.04em;color:#c8f169}
 .cb-total > p:not([class]){color:#b9cddc}
-.cb-bar{gap:3px;height:24px;border-radius:12px}
-.cb-bar i{background:var(--seg)}
-.cb-bar i:first-child{border-radius:12px 0 0 12px}.cb-bar i:last-child{border-radius:0 12px 12px 0}
-.cb-legend{gap:6px 18px}
-.cb-legend li{padding:7px 0;border-bottom:1px solid rgba(255,255,255,.1);color:#c9dae7}
-.cb-legend li::before{width:11px;height:11px;border-radius:3px;background:var(--seg)}
-.cb-legend b{color:#fff;font-variant-numeric:tabular-nums}
 .cb-total .cb-link{color:#c8f169}
-.page .cb-table tbody th{box-shadow:inset 5px 0 0 var(--seg-ink)}
-.cb-table td.share span i{background:var(--seg-ink)}
-.budget-tag.opex{color:var(--teal-ink)}.budget-tag.other{color:var(--ink-2)}.budget-tag.reserve{color:var(--lime-ink)}
-.cost-followup{grid-template-columns:repeat(3,minmax(0,1fr))}
-.cost-reach{list-style:none;margin:0 0 10px;padding:0;display:grid;gap:10px}
-.cost-reach li{padding:10px 14px;border-left:3px solid var(--blue);background:var(--surface-2);border-radius:0 12px 12px 0;font:15px/1.5 var(--serif);color:var(--ink-2)}
-.cost-reach b{display:block;font:700 13px/1.4 var(--sans);color:var(--ink)}
-@media (max-width:900px){.cost-followup{grid-template-columns:minmax(0,1fr)}}
 
 /* ---------- risks: three lenses as cards ---------- */
 .rk-lens{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,24px);margin-bottom:clamp(26px,3.5vw,40px)}
