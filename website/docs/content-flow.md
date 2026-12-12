@@ -161,14 +161,15 @@ The References page lists sources in APA 7 style, including research papers, Vie
 
 ## 7. Appendices
 
-The appendices are supporting evidence outside the 4,000-word report limit. Quick links jump to B, D, E and F.
+The appendices are supporting evidence outside the 4,000-word report limit. Quick links open the corresponding appendix from A to G.
 
-- **Appendix A · Group charter:** working charter, member roles and GitHub workflow; the original signed Week 2 charter is still needed.
-- **Appendix B · Meeting minutes and decision-matrix session:** six criteria/weights and option totals (85/100, 56/100, 55/100), plus dated project decisions from 20 November to 1 December. Original minutes, attendance and the scoring-session record remain pending.
+- **Appendix A · Group charter:** Group One’s ground rules, academic goal, leadership responsibilities and commitments, with supplied signature text for all six members. The original signed Week 2 charter is still needed.
+- **Appendix B · Meeting and attendance records:** three completed meetings on website planning, application architecture and integration review. Attendance is based on the team’s assumptions (18 of 18), and the 30 November 2026 date remains provisional. A dated follow-up connects the reconstructed minutes and actions to project milestones from 18 November to 4 December.
 - **Appendix C · Survey and interviews:** voluntary anonymous survey and 10–15-minute resident interview guide for the three rivers. Response summaries and anonymised quotes are pending.
 - **Appendix D · Prototype test data:** downloadable current P1 CSV and **40/40** results from 2 December; also records 13 software simulator scenarios. An earlier 29 November run scored **39/40** under the previous alert rule. P2 usability and P3 model feedback protocols are present, but their results remain pending.
 - **Appendix E · Four-month cost ledger and evidence:** detailed one-station Tô Lịch pilot ledger totalling **₫64,727,247**, including reserve. It is a proposal, not demo expenditure or a supplier quotation; a former three-year scenario is historical.
-- **Appendix F · Use of generative AI and prompt log:** AI-use statements and supporting evidence for contributors, including prompt/output summaries and screenshots. Some original prompts, screenshots and declarations remain pending.
+- **Appendix F · Use of generative AI and prompt log:** AI-use statements and supporting evidence for contributors, including Tuấn’s original simulator exchange and written pilot-review exchanges. Original conversation screenshots for Ngân’s examples and Đạt’s website examples remain unavailable.
+- **Appendix G · Project decisions and team workflow:** design matrix scores (85/100, 56/100, 55/100), dated project decisions, demo and pilot scope, team contributions and GitHub workflow. The original scoring-session record is still needed.
 
 ## Closing Call to Action and Footer
 

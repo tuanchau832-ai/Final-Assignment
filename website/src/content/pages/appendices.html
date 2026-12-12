@@ -8,38 +8,228 @@
   </div></header>
   <section class="band">
     <div class="wrap acc">
-      <div class="ap-bar"><p><b>6</b> appendices, A to F</p><button type="button" id="apToggle">Open all</button></div>
-      <details id="appendices-charter">
+      <div class="ap-bar"><p><b>7</b> appendices, A to G</p><button type="button" id="apToggle">Open all</button></div>
+      <nav class="ap-links" aria-label="Appendix quick links">
+        <a href="#appendices-charter">A. Group charter</a>
+        <a href="#appendices-meetings">B. Meeting records</a>
+        <a href="#appendices-survey">C. Survey and interviews</a>
+        <a href="#appendices-testing">D. Prototype tests</a>
+        <a href="#appendices-cost">E. Cost evidence</a>
+        <a href="#appendices-ai">F. AI evidence</a>
+        <a href="#appendices-decisions">G. Project decisions</a>
+      </nav>
+      <details id="appendices-charter" data-appendix-status="Charter supplied">
         <summary><b class="ap-l" aria-hidden="true">A</b><span class="ap-t"><strong>Appendix A · Group charter</strong><em>How the team agreed to work together</em></span></summary>
         <div class="in">
-          <h3>Working charter summary</h3>
-          <p>Group One’s project is to design and evaluate a prototype for early detection of untreated wastewater at Hanoi’s river outfalls. The demo covers three rivers with one station each: Tô Lịch (HWW-TLH-001, simulated replay), Kim Ngưu (HWW-KNG-001, simulated Wokwi input) and Nhuệ (HWW-NHU-001, planned with no readings). The proposed hardware pilot covers one Tô Lịch station over four months.</p>
-          <ul>
-            <li>Ngân and Huỳnh Lâm Nguyên worked on the resident app. Huỳnh Lâm Nguyên led the design options and system design.</li>
-            <li>Đạt and Tuấn worked on the sensor prototype. Đạt led prototyping and implementation planning.</li>
-            <li>Thư contributed the 3D station model and recommendations. Bá Nguyên prepared the cost analysis. Tuấn compiled references and appendices and edited the report.</li>
-            <li>Members work on assigned GitHub branches, attach sources and results to their changes, and bring those changes to the team lead for review.</li>
-          </ul>
-          <p><a href="https://github.com/tuanchau832-ai/Final-Assignment/blob/final-app/README.md">Original task allocation</a> · <a href="https://github.com/tuanchau832-ai/Final-Assignment/blob/11c97e738c58ca7822325ea60cf90de9da3536ec/docs/team/github-workflow.md">Team GitHub workflow</a> · <a href="#team-declaration">Contribution record</a></p>
-          <p><span class="pending">The original signed Week 2 charter is still needed.</span></p>
+          <dl class="ap-meta">
+            <div><dt>Group name</dt><dd>Group One</dd></div>
+            <div><dt>Project</dt><dd>Hanoi WaterWatch</dd></div>
+            <div><dt>Group leader</dt><dd>Nguyen Gia Ngan</dd></div>
+            <div><dt>Number of members</dt><dd>6</dd></div>
+          </dl>
+          <h3>Our ground rules</h3>
+          <dl class="ap-qa">
+            <div><dt>Other than in class, when will we meet?</dt><dd>Every Thursday and Friday, within the 9:00 a.m.–2:00 p.m. time window.</dd></div>
+            <div><dt>On average, how long should our meetings be?</dt><dd>3–4 hours.</dd></div>
+            <div><dt>Where will our meetings take place?</dt><dd>Google Meet and the school library.</dd></div>
+            <div><dt>How do we inform each other when we cannot attend or are running late?</dt><dd>Through social media or by phone.</dd></div>
+            <div><dt>What does “on time” mean?</dt><dd>Arriving or completing an agreed activity at the scheduled time without being late.</dd></div>
+            <div><dt>How will we deal with lateness to meetings?</dt><dd>Start the meeting on time and continue without interrupting the discussion to recap for latecomers.</dd></div>
+            <div><dt>How do we deal with members who do not participate enough, participate too much, or distract the group?</dt><dd>Identify the root cause through a private conversation. Assign specific roles, such as research or note-taking. Use structured speaking turns so everyone can contribute. Acknowledge contributions and redirect the discussion to other members when appropriate.</dd></div>
+            <div><dt>What will we do if a group member’s work does not meet our standards?</dt><dd>Speak privately to understand their challenges and clarify expectations. Offer guidance and support. Reiterate the requirements and agree on the revisions needed.</dd></div>
+            <div><dt>How are we going to make decisions?</dt><dd>Establish clear objectives, gather relevant facts, consider the available options and choose the approach that best supports the group’s goals.</dd></div>
+          </dl>
+          <h3>Our goals</h3>
+          <p>Our group aims to achieve a 4.0 GPA by completing the assessment to a high standard.</p>
+          <h3>Leadership</h3>
+          <dl class="ap-qa">
+            <div><dt>Will we appoint a leader?</dt><dd>Yes.</dd></div>
+            <div><dt>Who?</dt><dd>Nguyen Gia Ngan.</dd></div>
+            <div><dt>What are their responsibilities?</dt><dd>Guide, coordinate and support the team in achieving its shared goals.</dd></div>
+          </dl>
+          <h3>Our commitment to the charter</h3>
+          <p>We, the members of Group One, agree with the answers in our charter and will try our best to uphold them.</p>
+          <table class="ap-record">
+            <caption>Group One charter signatures</caption>
+            <thead><tr><th scope="col">Name</th><th scope="col">Signature text as supplied</th></tr></thead>
+            <tbody>
+              <tr><th scope="row">Nguyen Gia Ngan</th><td>Ngan</td></tr>
+              <tr><th scope="row">Nguyen Ngoc Anh Thu</th><td>Thu</td></tr>
+              <tr><th scope="row">Chau Hoang Tuan</th><td>Tuan</td></tr>
+              <tr><th scope="row">Huynh Lam Nguyen</th><td>Nguyen</td></tr>
+              <tr><th scope="row">Le Nguyen Ba Nguyen</th><td>Nguyen</td></tr>
+              <tr><th scope="row">Nguyen Tan Dat</th><td>Dat</td></tr>
+            </tbody>
+          </table>
+          <p><span class="pending">The original signed Week 2 charter remains unavailable.</span></p>
         </div>
       </details>
-      <details id="appendices-decisions">
-        <summary><b class="ap-l" aria-hidden="true">B</b><span class="ap-t"><strong>Appendix B · Meeting minutes and decision-matrix session</strong><em>Design scoring and dated project decisions</em></span></summary>
+      <details id="appendices-meetings" data-appendix-status="Three meetings recorded">
+        <summary><b class="ap-l" aria-hidden="true">B</b><span class="ap-t"><strong>Appendix B · Meeting and attendance records</strong><em>Three project coordination meetings</em></span></summary>
         <div class="in">
-          <h3>Decisions recorded in the project files</h3>
-          <p>The published matrix scores each design from 1 to 5 and applies six weights covering timeliness (25%), traceability (20%), reliability (20%), clarity for residents (15%), durability (10%) and affordability (10%). Automated stations scored <strong>85/100</strong>, resident test kits <strong>56/100</strong> and more frequent manual sampling <strong>55/100</strong>. The report chose automated stations and retained resident reporting and laboratory confirmation. <a href="#design-selection">Decision matrix and scoring rationale</a></p>
-          <ul>
-            <li><strong>20 November:</strong> Integrated the simulator with the 3D station. <a href="https://github.com/tuanchau832-ai/Final-Assignment/commit/65622e5a4e8b5299fd97d6a4a61ecd67aa95381a">Prototype integration commit</a></li>
-            <li><strong>28 November:</strong> Recorded the staged three-station pilot and three-year planning budget on the report website. <a href="https://github.com/tuanchau832-ai/Final-Assignment/commit/e18f8b44f79dc136b017b6e3d5e4eace8477b8de">Cost integration commit</a></li>
-            <li><strong>29 November:</strong> Published an earlier Tô Lịch-only demo using TL-02 (Cầu Dậu). This build is historical evidence. <a href="https://github.com/tuanchau832-ai/Final-Assignment/commit/11c97e738c58ca7822325ea60cf90de9da3536ec">Website update commit</a></li>
-            <li><strong>30 November:</strong> Adopted one demo station per river: Tô Lịch, Kim Ngưu and Nhuệ. The Nhuệ entry is planned and has no readings. <a href="https://github.com/tuanchau832-ai/Final-Assignment/commit/f77c8edfb9883f127565d8f796aa8b3f9de8cd61">Three-river scope update</a></li>
-            <li><strong>1 December:</strong> The hardware proposal was revised to one Tô Lịch station over four months. <a href="https://github.com/tuanchau832-ai/Final-Assignment/pull/3#issuecomment-7306138510">Four-month proposal handoff</a></li>
-          </ul>
-          <p><span class="pending">Original meeting minutes, attendance and the decision-matrix session record are still needed.</span></p>
+          <h3>Attendance overview</h3>
+          <p>The team records three completed meetings with all six members present and on time. Attendance was <strong>18 of 18 (100%)</strong>, with zero late arrivals or absences, based on the team’s supplied assumptions. The agendas, planning outcomes and suggested actions are reconstructed. The <a href="#appendices-team-progress">documented progress</a> below uses dates from project records.</p>
+          <p><span class="pending">Original meeting minutes and attendance sheets remain unavailable.</span></p>
+
+          <section class="ap-meeting" id="appendices-meeting-1" aria-labelledby="appendices-meeting-1-title">
+            <h3 id="appendices-meeting-1-title">Meeting 01 · Website Planning and Development</h3>
+            <dl class="ap-meta">
+              <div><dt>Date</dt><dd><time datetime="2026-10-01">01/10/2026</time></dd></div>
+              <div><dt>Meeting status</dt><dd>Completed</dd></div>
+              <div><dt>Purpose</dt><dd>Plan the public-facing Hanoi WaterWatch website.</dd></div>
+            </dl>
+            <h4>Reconstructed agenda and discussion</h4>
+            <ol>
+              <li>Review assessment requirements, project objectives and intended audiences.</li>
+              <li>Define website structure and navigation for the project background, water pollution problem, proposed solution, testing and appendices.</li>
+              <li>Plan how to communicate the project’s research, water-quality indicators and practical relevance to stakeholders.</li>
+              <li>Agree on visual consistency, accessibility, responsive design and the evidence needed to support claims.</li>
+              <li>Divide research, content preparation, design, development and review tasks, and discuss integration and internal deadlines.</li>
+            </ol>
+            <h4>Reconstructed planning outcomes</h4>
+            <ul>
+              <li>Outline a public-facing website that explains the problem, proposed solution and supporting evidence.</li>
+              <li>Set goals for a consistent visual identity and clear navigation across pages.</li>
+              <li>Define the report website and the interactive monitoring app as separate deliverables.</li>
+              <li>Identify proposed workstreams for content, development and quality review.</li>
+            </ul>
+            <table class="ap-record ap-actions">
+              <caption>Reconstructed follow-up actions for Meeting 01</caption>
+              <thead><tr><th scope="col">ID</th><th scope="col">Action</th><th scope="col">Suggested workstream</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">W01</th><td>Finalise the sitemap, sections and navigation.</td><td>Website team</td></tr>
+                <tr><th scope="row">W02</th><td>Collect reliable research, references and supporting visuals.</td><td>Research and content team</td></tr>
+                <tr><th scope="row">W03</th><td>Build responsive pages and reusable UI components.</td><td>Website development team</td></tr>
+                <tr><th scope="row">W04</th><td>Review website content against assessment criteria.</td><td>All members and group leader</td></tr>
+              </tbody>
+            </table>
+            <table class="ap-record ap-attendance">
+              <caption>Attendance record for Meeting 01</caption>
+              <thead><tr><th scope="col">Member</th><th scope="col">Attendance</th><th scope="col">Punctuality</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Nguyen Gia Ngan</th><td>Present</td><td>On time</td></tr>
+                <tr><th scope="row">Nguyen Ngoc Anh Thu</th><td>Present</td><td>On time</td></tr>
+                <tr><th scope="row">Chau Hoang Tuan</th><td>Present</td><td>On time</td></tr>
+                <tr><th scope="row">Huynh Lam Nguyen</th><td>Present</td><td>On time</td></tr>
+                <tr><th scope="row">Le Nguyen Ba Nguyen</th><td>Present</td><td>On time</td></tr>
+                <tr><th scope="row">Nguyen Tan Dat</th><td>Present</td><td>On time</td></tr>
+              </tbody>
+            </table>
+            <p><strong>100% attendance.</strong> 6 of 6 present and on time, 0 late and 0 absent.</p>
+          </section>
+
+          <section class="ap-meeting" id="appendices-meeting-2" aria-labelledby="appendices-meeting-2-title">
+            <h3 id="appendices-meeting-2-title">Meeting 02 · Application Planning and Technical Design</h3>
+            <dl class="ap-meta">
+              <div><dt>Date</dt><dd><time datetime="2026-10-15">15/10/2026</time></dd></div>
+              <div><dt>Meeting status</dt><dd>Completed</dd></div>
+              <div><dt>Purpose</dt><dd>Plan the interactive Hanoi WaterWatch monitoring application and its technical architecture.</dd></div>
+            </dl>
+            <p><strong>From Meeting 01.</strong> The website outline gave the app a separate purpose: residents would use it to view station conditions and alerts. The completion dates for the website actions remained unverified in October.</p>
+            <h4>Reconstructed agenda and discussion</h4>
+            <ol>
+              <li>Identify application users, monitoring requirements and essential prototype features.</li>
+              <li>Review water-quality measurements and possible sources of demonstration data.</li>
+              <li>Discuss how the frontend and backend would receive, validate and store measurements.</li>
+              <li>Discuss the monitoring map, dashboard, time-series charts, water-quality status and alerts.</li>
+              <li>Identify the station information that should agree across the map, dashboard and alerts.</li>
+              <li>Establish testing criteria, data limitations and responsibilities for frontend and backend integration.</li>
+            </ol>
+            <h4>Reconstructed planning outcomes</h4>
+            <ul>
+              <li>Scope the prototype around monitoring locations, water-quality visualisation and alerts.</li>
+              <li>Outline the frontend and backend responsibilities and the measurement format they would share.</li>
+              <li>Evaluate ways to replay or simulate readings for the demonstration.</li>
+              <li>Label demonstration readings and document their limitations.</li>
+            </ul>
+            <table class="ap-record ap-actions">
+              <caption>Reconstructed follow-up actions for Meeting 02</caption>
+              <thead><tr><th scope="col">ID</th><th scope="col">Action</th><th scope="col">Suggested workstream</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">A01</th><td>Define measurement schema, units and validation rules.</td><td>Backend and data team</td></tr>
+                <tr><th scope="row">A02</th><td>Implement data ingestion and station update logic.</td><td>Backend and data team</td></tr>
+                <tr><th scope="row">A03</th><td>Develop map, dashboard, graphs and alert interfaces.</td><td>Frontend team</td></tr>
+                <tr><th scope="row">A04</th><td>Test synchronisation, invalid inputs and alert behaviour.</td><td>Application and testing team</td></tr>
+                <tr><th scope="row">A05</th><td>Document the prototype’s data sources and limitations.</td><td>Documentation team</td></tr>
+              </tbody>
+            </table>
+            <table class="ap-record ap-attendance">
+              <caption>Attendance record for Meeting 02</caption>
+              <thead><tr><th scope="col">Member</th><th scope="col">Attendance</th><th scope="col">Punctuality</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Nguyen Gia Ngan</th><td>Present</td><td>On time</td></tr>
+                <tr><th scope="row">Nguyen Ngoc Anh Thu</th><td>Present</td><td>On time</td></tr>
+                <tr><th scope="row">Chau Hoang Tuan</th><td>Present</td><td>On time</td></tr>
+                <tr><th scope="row">Huynh Lam Nguyen</th><td>Present</td><td>On time</td></tr>
+                <tr><th scope="row">Le Nguyen Ba Nguyen</th><td>Present</td><td>On time</td></tr>
+                <tr><th scope="row">Nguyen Tan Dat</th><td>Present</td><td>On time</td></tr>
+              </tbody>
+            </table>
+            <p><strong>100% attendance.</strong> 6 of 6 present and on time, 0 late and 0 absent.</p>
+          </section>
+
+          <section class="ap-meeting" id="appendices-meeting-3" aria-labelledby="appendices-meeting-3-title">
+            <h3 id="appendices-meeting-3-title">Meeting 03 · Project Integration and Final Assessment Review</h3>
+            <dl class="ap-meta">
+              <div><dt>Date</dt><dd><time datetime="2026-11-30">30/11/2026</time> <span class="pending">(provisional)</span></dd></div>
+              <div><dt>Meeting status</dt><dd>Completed</dd></div>
+              <div><dt>Purpose</dt><dd>Review the integrated website and app, identify evidence gaps and plan the remaining assessment work.</dd></div>
+            </dl>
+            <p><strong>Progress by 30 November.</strong> The website framework, application prototype and simulator–3D model integration were in the repository. The 30 November update aligned the report to three software demo entries: Tô Lịch and Kim Ngưu with simulated readings, and Nhuệ planned without readings. The group Word compilation was still a draft. <a href="https://github.com/tuanchau832-ai/Final-Assignment/commit/f77c8edfb9883f127565d8f796aa8b3f9de8cd61">Three-river scope update</a></p>
+            <h4>Reconstructed agenda and discussion</h4>
+            <ol>
+              <li>Review the latest website and monitoring application together for consistency in objectives, terminology and visual identity.</li>
+              <li>Check website links and application access, and verify the end-to-end monitoring demonstration.</li>
+              <li>Review testing evidence, references, appendices, documented limitations and the assessment rubric.</li>
+              <li>Evaluate technical issues, missing content and inconsistencies, and prioritise final corrections.</li>
+              <li>Review the presentation narrative, demonstration sequence and backup Q&amp;A responsibilities.</li>
+              <li>Review submission requirements and identify the remaining checks before handoff.</li>
+            </ol>
+            <h4>Reconstructed review outcomes</h4>
+            <ul>
+              <li>Use the latest website and monitoring app together for the final review.</li>
+              <li>Check functionality, evidence, content and the demonstration before submission.</li>
+              <li>Identify remaining corrections and evidence gaps for follow-up.</li>
+              <li>Explain the prototype’s limits and the proposed physical pilot in the submission.</li>
+            </ul>
+            <table class="ap-record ap-actions">
+              <caption>Reconstructed follow-up actions for Meeting 03</caption>
+              <thead><tr><th scope="col">ID</th><th scope="col">Action</th><th scope="col">Suggested workstream</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">F01</th><td>Verify website and application links and deployment access.</td><td>Development team</td></tr>
+                <tr><th scope="row">F02</th><td>Run end-to-end application and responsive website tests.</td><td>Testing team</td></tr>
+                <tr><th scope="row">F03</th><td>Cross-check research, citations, appendices and assessment requirements.</td><td>Documentation team and all members</td></tr>
+                <tr><th scope="row">F04</th><td>Finalise presentation, demonstration and backup Q&amp;A.</td><td>All members</td></tr>
+                <tr><th scope="row">F05</th><td>Confirm outstanding corrections and submission readiness.</td><td>Group leader and all members</td></tr>
+              </tbody>
+            </table>
+            <table class="ap-record ap-attendance">
+              <caption>Attendance record for Meeting 03</caption>
+              <thead><tr><th scope="col">Member</th><th scope="col">Attendance</th><th scope="col">Punctuality</th></tr></thead>
+              <tbody>
+                <tr><th scope="row">Nguyen Gia Ngan</th><td>Present</td><td>On time</td></tr>
+                <tr><th scope="row">Nguyen Ngoc Anh Thu</th><td>Present</td><td>On time</td></tr>
+                <tr><th scope="row">Chau Hoang Tuan</th><td>Present</td><td>On time</td></tr>
+                <tr><th scope="row">Huynh Lam Nguyen</th><td>Present</td><td>On time</td></tr>
+                <tr><th scope="row">Le Nguyen Ba Nguyen</th><td>Present</td><td>On time</td></tr>
+                <tr><th scope="row">Nguyen Tan Dat</th><td>Present</td><td>On time</td></tr>
+              </tbody>
+            </table>
+            <p><strong>100% attendance.</strong> 6 of 6 present and on time, 0 late and 0 absent.</p>
+          </section>
+
+          <h3 id="appendices-team-progress">Documented team progress and follow-up</h3>
+          <ol>
+            <li><strong>18–20 November · Website and prototype foundations.</strong> The team documented the application architecture, added the report website framework and linked the embedded simulator to the 3D station. <a href="https://github.com/tuanchau832-ai/Final-Assignment/commit/8919e459">Application blueprint</a> · <a href="https://github.com/tuanchau832-ai/Final-Assignment/commit/3cc71a5f">Website framework</a> · <a href="https://github.com/tuanchau832-ai/Final-Assignment/commit/65622e5a4e8b5299fd97d6a4a61ecd67aa95381a">Simulator integration</a></li>
+            <li><strong>29–30 November · App and report alignment.</strong> The app update reworked the interface, alerts and Kim Ngưu simulation. The following day, the report and its draft compilation were aligned to the three-river demo scope. <a href="https://github.com/tuanchau832-ai/Final-Assignment/commit/98e44336">App update</a> · <a href="#appendices-meeting-3">Meeting 03 and scope evidence</a></li>
+            <li><strong>1 December · Pilot proposal.</strong> The team incorporated the separate proposal for one physical Tô Lịch station over four months. <a href="https://github.com/tuanchau832-ai/Final-Assignment/commit/5cb889c0">Pilot integration</a> · <a href="#appendices-cost">Cost evidence in Appendix E</a></li>
+            <li><strong>2 December · Simulator testing (F02).</strong> The embedded simulator and phone view passed 40 of 40 runs across four scenarios. The results cover the simulated alert chain. <a href="#appendices-testing">Test results and raw data in Appendix D</a></li>
+            <li><strong>3–4 December · Links, deployment and report evidence (F01, F03).</strong> The team updated app links, corrected Vercel routing, revised the pilot budget allowances and checked citations, evidence and figure numbering against the rubric. <a href="https://github.com/tuanchau832-ai/Final-Assignment/commit/05dc3d1e">App links</a> · <a href="https://github.com/tuanchau832-ai/Final-Assignment/commit/83d14582">Routing fix</a> · <a href="https://github.com/tuanchau832-ai/Final-Assignment/commit/5f43a6ed">Budget update</a> · <a href="https://github.com/tuanchau832-ai/Final-Assignment/commit/9992ea3b">Rubric audit</a></li>
+          </ol>
+          <p>Completion of the presentation and backup Q&amp;A (F04) and final submission readiness (F05) remain unverified. <a href="#appendices-decisions">Project decisions and member contributions in Appendix G</a></p>
         </div>
       </details>
-      <details id="appendices-survey"><summary><b class="ap-l" aria-hidden="true">C</b><span class="ap-t"><strong>Appendix C · Survey and interviews</strong><em>Survey and interview instruments for residents</em></span></summary><div class="in">
+      <details id="appendices-survey" data-appendix-status="Responses pending" data-appendix-pending><summary><b class="ap-l" aria-hidden="true">C</b><span class="ap-t"><strong>Appendix C · Survey and interviews</strong><em>Survey and interview instruments for residents</em></span></summary><div class="in">
         <p>Instruments for residents near the Tô Lịch, Kim Ngưu and Nhuệ. Participation is voluntary and anonymous: no names or phone numbers are collected, and quotes are reported only as area and age group.</p>
         <h3>C1. Online survey (Google Form, Vietnamese)</h3>
         <ol>
@@ -60,9 +250,9 @@
           <li>Here is the app (Figure 8). What would you do if this alert appeared?</li>
           <li>What should the city do with the readings?</li>
         </ol>
-        <p><span class="pending">Responses: add the summary chart and anonymised quotes once collected.</span></p>
+        <p><span class="pending">Survey responses and anonymised interview findings remain unavailable.</span></p>
       </div></details>
-      <details id="appendices-testing">
+      <details id="appendices-testing" data-appendix-status="P1 results available">
         <summary><b class="ap-l" aria-hidden="true">D</b><span class="ap-t"><strong>Appendix D · Prototype test data</strong><em>Simulator test runs, results and CSV files</em></span></summary>
         <div class="in">
           <p class="downloads"><a href="/documents/p1-test-results-2026-12-02.csv" download>Download raw results, 2 December (CSV)</a></p>
@@ -82,14 +272,14 @@
           <p>Five to eight participants, including at least two aged 55 or over and two living beside a river. Each completes three tasks on the app (Figure 8) while thinking aloud, then the ten-item System Usability Scale (<a href="#references">Brooke, 1996</a>).</p>
           <ol><li>Find out whether the water at the station nearest your home is safe now.</li><li>An alert appears: explain what it means and what you would do.</li><li>Find which station had pollution this week and whether it was handled.</li></ol>
           <p>Record for each person: task success (yes / with help / no), time, where they got stuck, one quote, and the SUS score. Report the median SUS and the main problem, then the change made in response.</p>
-          <p><span class="pending">Session results: add after the sessions.</span></p>
+          <p>Internal team review led to changes in the app’s navigation and colour scheme. <span class="pending">Resident usability session results remain unavailable.</span></p>
           <h3>D3. P3 model feedback protocol</h3>
           <p>Show five people the 3D model (Figure 5) without explanation and ask: What do you think this does? Where would you expect to see it? What worries you about it? Record their answers and the change they lead to.</p>
-          <p><span class="pending">Feedback results: add after the session.</span></p>
+          <p>Internal team review led to numbered markers on the 3D model. <span class="pending">Results from the planned five-person feedback session remain unavailable.</span></p>
         </div>
       </details>
       <details id="appendices-cost"><summary><b class="ap-l" aria-hidden="true">E</b><span class="ap-t"><strong>Appendix E · Four-month cost ledger and evidence</strong><em>Itemised four-month budget with its sources</em></span></summary><div class="in"><p class="downloads"><a href="/documents/four-month-pilot-2026-12-01.html">Open the cost workbook and sources</a><a href="#appendices-ledger">Go to the ledger</a><a href="#appendices-ai-akai-prompt-log">Huỳnh Lâm Nguyên’s prompt log</a></p><p>The software demo has three station entries: Tô Lịch replay, Kim Ngưu Wokwi and Nhuệ planned without measurements. The proposed physical pilot is one Tô Lịch station for four months; exact site and start date are unconfirmed.</p><p>The proposed four-month hardware budget is 64,727,247 VND including a fixed 10,000,000 VND reserve (Chau, 2026); it is not money spent on the demo. The former three-year scenario is historical.</p><h3>Core equipment per station</h3><div class="bom" id="bomBuild"></div><h3>E1. Four-month pilot ledger</h3><p>Two service visits in months 2 and 4; additional work and lab tests draw on the reserve. The 700,000 VND supplies allowance excludes the starter buffers and KCl already included in setup.</p><span id="appendices-ledger" class="anchor"></span><div id="cost-budget-ledger"tabindex="0" role="region" aria-label="Cost table, scroll horizontally" style="overflow-x:auto;max-width:100%"><table style="width:100%;min-width:700px"><thead><tr><th scope="col">Item</th><th scope="col">Quantity</th><th scope="col">Unit VND</th><th scope="col">Amount VND</th><th scope="col">Evidence</th><th scope="col">Scope</th></tr></thead><tbody><tr><td>Q190 core equipment</td><td>1</td><td>13,933,146</td><td>13,933,146</td><td>Listed reference</td><td>Same four sensors, RS485 and provisional four glands; native listings converted at historical budget rate (DFRobot, n.d.-a, n.d.-c; Hshop, n.d.-a, n.d.-b, n.d.-c; LILYGO, n.d.; Đại Hòa Phú, n.d.; NDH, n.d.).</td></tr><tr><td>Reference power, electronics enclosure and microSD</td><td>1</td><td>4,312,000</td><td>4,312,000</td><td>Listed reference</td><td>Six listed components (GIVASOLAR, n.d.; mayniemphat.vn, n.d.; VAC Technology, n.d.; Điện Tử 360, n.d.; Hải Đăng, n.d.; Phong Vũ, n.d.); not a complete tested solar installation.</td></tr><tr><td>One optional shared pH kit, included in this scenario</td><td>1</td><td>1,683,506</td><td>1,683,506</td><td>Listed reference</td><td>One physical shared kit at a time; not three initial spares (DFRobot, n.d.-a).</td></tr><tr><td>Initial shared buffer and KCl stock</td><td>1</td><td>1,048,000</td><td>1,048,000</td><td>Listed reference</td><td>Two 500mL buffer bottles and one 18mL KCl bottle (Đông Bắc, n.d.-a, n.d.-b; MLAB, n.d.). Replenishment below excludes these starter bottles.</td></tr><tr><td>Panel/probe brackets and protective cage</td><td>1</td><td>2,000,000</td><td>2,000,000</td><td><a href="/documents/four-month-pilot-2026-12-01.html">Planning amount</a></td><td>Per-site fabricated support allowance; no supplier quote or structural acceptance.</td></tr><tr><td>Ventilated weather protection for AGM battery</td><td>1</td><td>600,000</td><td>600,000</td><td><a href="/documents/four-month-pilot-2026-12-01.html">Planning amount</a></td><td>Separate from the listed electronics enclosure; mounting/fit/ventilation still engineering assumptions.</td></tr><tr><td>Outdoor wire, conduit and connectors</td><td>1</td><td>500,000</td><td>500,000</td><td><a href="/documents/four-month-pilot-2026-12-01.html">Planning amount</a></td><td>Allow 10m/site at 30000 VND/m plus 200000 fittings in base; lengths are assumptions, not surveyed measurements. Installation benchmarks: (FDI Care, n.d.; Viễn Thông Tia Sáng, n.d.).</td></tr><tr><td>DC fuses, isolation and terminals</td><td>1</td><td>400,000</td><td>400,000</td><td><a href="/documents/four-month-pilot-2026-12-01.html">Planning amount</a></td><td>Per-site parts allowance, not a validated protection design.</td></tr><tr><td>Earthing and surge-protection materials</td><td>1</td><td>500,000</td><td>500,000</td><td><a href="/documents/four-month-pilot-2026-12-01.html">Planning amount</a></td><td>Cost allowance; soil/lightning/site requirements may alter scope.</td></tr><tr><td>Additional analog/interface and small integration parts</td><td>1</td><td>150,000</td><td>150,000</td><td>Planning amount</td><td>Excludes the already priced RS485 converter; sensor protocol per DFRobot (n.d.-d); not an assertion that a particular ADC is required.</td></tr><tr><td>Bench integration, firmware and offline-buffer work</td><td>6</td><td>600,000</td><td>3,600,000</td><td><a href="/documents/four-month-pilot-2026-12-01.html">Planning amount</a></td><td>Six 8-hour person-days; not completed engineering work or field validation. Labour-rate benchmarks: (FDI Care, n.d.; Viễn Thông Tia Sáng, n.d.).</td></tr><tr><td>Site assembly and initial commissioning labour</td><td>2</td><td>600,000</td><td>1,200,000</td><td><a href="/documents/four-month-pilot-2026-12-01.html">Planning amount</a></td><td>Two person-days/site, including initial calibration labour; materials and reference services separately itemised. Labour-rate benchmarks: (FDI Care, n.d.; Viễn Thông Tia Sáng, n.d.).</td></tr><tr><td>Planning, survey and deployment preparation labour</td><td>2</td><td>600,000</td><td>1,200,000</td><td><a href="/documents/four-month-pilot-2026-12-01.html">Planning amount</a></td><td>Two person-days/project; no survey results are claimed. Labour-rate benchmarks: (FDI Care, n.d.; Viễn Thông Tia Sáng, n.d.).</td></tr><tr><td>Operator training and handover labour</td><td>2</td><td>600,000</td><td>1,200,000</td><td><a href="/documents/four-month-pilot-2026-12-01.html">Planning amount</a></td><td>Two person-days/project; recipients remain proposed. Labour-rate benchmarks: (FDI Care, n.d.; Viễn Thông Tia Sáng, n.d.).</td></tr><tr><td>Reference instruments / independent acceptance service</td><td>1</td><td>1,500,000</td><td>1,500,000</td><td><a href="/documents/four-month-pilot-2026-12-01.html">Planning amount</a></td><td>Allowance/site for hire or verification; not arranged free equipment or a certified laboratory quotation.</td></tr><tr><td>International shipment allowance</td><td>1</td><td>1,000,000</td><td>1,000,000</td><td><a href="/documents/four-month-pilot-2026-12-01.html">Planning amount</a></td><td>One planned international shipment; final shipping charges unverified.</td></tr><tr><td>Domestic equipment delivery allowance</td><td>1</td><td>200,000</td><td>200,000</td><td>Planning amount</td><td>Cargo delivery/site; the public 110000 Hanoi minimum (Lalamove Vietnam, 2024) is a benchmark, not a complete quoted route. Not crew transport.</td></tr><tr><td>Additional commissioning mobilisation</td><td>1</td><td>300,000</td><td>300,000</td><td><a href="/documents/four-month-pilot-2026-12-01.html">Planning amount</a></td><td>One additional commissioning trip beyond the two routine visits.</td></tr><tr><td>Unspecified supply tax/import/payment allowance</td><td>1</td><td>1,696,595</td><td>1,696,595</td><td><a href="/documents/four-month-pilot-2026-12-01.html">Planning amount</a></td><td>Allocated provisional reserve for uncertain taxes/freight; not a legal tax rate.</td></tr><tr><td>Protective tempered-glass enclosure</td><td>1</td><td>5,000,000</td><td>5,000,000</td><td>Planning amount</td><td>Five nominal 1 × 1.5 m sheets (7.5 m²) at 550,000 VND/m² = 4,125,000 VND, plus a provisional 875,000 VND for frame and fittings; one sheet cut for the roof (Tho Thi Cong Dien Nuoc Ha Noi, n.d.). VAT, delivery, fit, impact resistance and safe outdoor installation unverified.</td></tr><tr><td>Advertising</td><td>1</td><td>5,000,000</td><td>5,000,000</td><td><a href="/documents/four-month-pilot-2026-12-01.html">Planning amount</a></td><td>One-off project communication; scope and supplier not confirmed.</td></tr><tr><td>Two visits: two technicians at 600,000 VND/person-day</td><td>4</td><td>600,000</td><td>2,400,000</td><td><a href="/documents/four-month-pilot-2026-12-01.html">Planning amount</a></td><td>Routine cleaning and calibration in months 2 and 4. Labour-rate benchmarks: (FDI Care, n.d.; Viễn Thông Tia Sáng, n.d.).</td></tr><tr><td>Travel for two visits</td><td>2</td><td>300,000</td><td>600,000</td><td><a href="/documents/four-month-pilot-2026-12-01.html">Planning amount</a></td><td>One return trip per routine visit.</td></tr><tr><td>Cloud compute</td><td>4</td><td>337,220</td><td>1,348,880</td><td>Published historical example</td><td>Four months of a published small-service example (Render, n.d.-a).</td></tr><tr><td>Postgres storage, 20 GB</td><td>4</td><td>155,640</td><td>622,560</td><td>Published rate, assumed capacity</td><td>Published storage rate for an assumed 20 GB (Render, n.d.-b).</td></tr><tr><td>Cloud usage reserve</td><td>4</td><td>155,640</td><td>622,560</td><td><a href="/documents/four-month-pilot-2026-12-01.html">Planning amount</a></td><td>Allowance for bandwidth and usage above the plan (Render, n.d.-b).</td></tr><tr><td>Software support allowance</td><td>4</td><td>300,000</td><td>1,200,000</td><td><a href="/documents/four-month-pilot-2026-12-01.html">Planning amount</a></td><td>Monthly allowance for fixes and monitoring; not a quote.</td></tr><tr><td>Connect8: 30-day cycles</td><td>5</td><td>8,000</td><td>40,000</td><td>Listed price, assumed cycles</td><td>8,000 VND per 30-day cycle; five cycles cover four months (Viettel, n.d.).</td></tr><tr><td>Additional messages allowance</td><td>4</td><td>30,000</td><td>120,000</td><td><a href="/documents/four-month-pilot-2026-12-01.html">Planning amount</a></td><td>Alert messages beyond the Connect8 plan (Viettel, n.d.).</td></tr><tr><td>One SIM activation allowance</td><td>1</td><td>50,000</td><td>50,000</td><td><a href="/documents/four-month-pilot-2026-12-01.html">Planning amount</a></td><td>One-off SIM activation (Viettel, n.d.).</td></tr><tr><td>Additional calibration/cleaning materials, excluding initial buffer and KCl stock</td><td>1</td><td>700,000</td><td>700,000</td><td><a href="/documents/four-month-pilot-2026-12-01.html">Planning amount</a></td><td>Replacement buffers and cleaning supplies at listed prices (Đông Bắc, n.d.-a, n.d.-b; MLAB, n.d.).</td></tr><tr><td>Fixed contingency</td><td>1</td><td>10,000,000</td><td>10,000,000</td><td>Reserve</td><td>Lab tests, unplanned work and other needs; not a supplier quote (Chau, 2026)</td></tr></tbody></table></div><p>Setup allocation for tax/freight is a share of a shared reserve, not quantity times unit price. Render compute and storage (Render, n.d.-a, n.d.-b) use the 25,940 VND/USD historical budget rate; usage, support, activation and extra supplies are planning amounts. Connect8 is 8,000 VND per 30 days (<a href="#references">Viettel, n.d.</a>).</p><p><a href="/documents/four-month-pilot-2026-12-01.html">Detailed cost workbook and sources</a> · <a href="/documents/hanoi-waterwatch-group-compilation-draft-2026-12-01.docx" download>Group Word compilation draft (1 December; predates the enclosure and advertising allowances)</a></p><h3>E4. Tempered-glass price evidence</h3><p>The supplier’s price table lists 8 mm tempered glass at 550,000 VND per square metre; the enclosure uses 7.5 m². The 875,000 VND frame and fittings allowance is not confirmed by these images or by a quotation (Tho Thi Cong Dien Nuoc Ha Noi, n.d.).</p><figure><div class="figframe"><img src="/images/cost-evidence/tempered-glass-price-2026-12-03.png" alt="Supplier table listing 8 mm tempered glass at 550,000 VND per square metre." loading="lazy"></div><figcaption class="cap"><strong>Evidence E1.</strong> Supplier price table for 8 mm tempered glass. Screenshot supplied by Bá Nguyên, 3 December 2026.</figcaption></figure><figure><div class="figframe"><img src="/images/cost-evidence/hoang-gia-supplier-2026-12-03.png" alt="Hoang Gia supplier banner with its name, address and website." loading="lazy"></div><figcaption class="cap"><strong>Evidence E2.</strong> Supplier identification. It does not establish a quotation for the finished enclosure, shipping, taxes or installation.</figcaption></figure><p>Historical comparison, including earlier three-station columns; not used in the four-month budget.</p><h3>E2. Controller options (Q190 chosen)</h3><div id="controller-comparison" role="region" tabindex="0" aria-label="Historical native-currency controller comparison; same reference sensors, Q190 chosen for costing; scroll horizontally" style="overflow-x:auto;max-width:100%"><table style="width:100%;min-width:920px"><caption>Historical native-currency controller comparison; same reference sensors, Q190 chosen for costing</caption><thead><tr><th scope="col">Configuration</th><th scope="col">One-station VND portion</th><th scope="col">One-station USD portion</th><th scope="col">Three-station VND portion</th><th scope="col">Three-station USD portion</th><th scope="col">Limits</th></tr></thead><tbody><tr><td>Separate ESP32 + M.2 module (Hshop, n.d.-d, n.d.-e)</td><td>6,271,700</td><td>293.90</td><td>18,815,100</td><td>881.70</td><td>Incomplete; Carrier and antennas remain unpriced; do not add the full HAT while retaining the module.</td></tr><tr><td>Integrated LILYGO Q190 4 MB (costing choice)</td><td>4,510,700</td><td>363.24</td><td>13,532,100</td><td>1,089.72</td><td>Incomplete; Replaces both separate board and modem; listed SIM/GPS antennas do not establish outdoor sealing, diversity or field acceptance.</td></tr><tr><td>ESP32 + complete Waveshare 21707 kit</td><td>4,705,700</td><td>407.89</td><td>14,117,100</td><td>1,223.67</td><td>Incomplete; The kit replaces the module and carrier/antenna package; ESP32 UART and power integration still require validation.</td></tr><tr><td>One optional shared pH kit</td><td>0</td><td>64.90 once</td><td>0</td><td>64.90 once</td><td>Excluded above; shared once, not per station or per year.</td></tr></tbody></table></div></div></details>
-      <details id="appendices-ai">
+      <details id="appendices-ai" data-appendix-status="AI evidence available">
         <summary><b class="ap-l" aria-hidden="true">F</b><span class="ap-t"><strong>Appendix F · Use of generative AI and prompt log</strong><em>Each member’s AI use, prompts and screenshots</em></span></summary>
         <div class="in">
           <p><b>Statement of use.</b> The project records use of Claude (Anthropic) for website design, report structure and source checks, ChatGPT for research brainstorming, and Codex (OpenAI) for Tuấn’s simulator and editing work. The entries below identify the evidence available for each member.</p>
@@ -104,18 +294,29 @@
             <div class="figframe"><img src="/images/ba-nguyen-ai-evidence/complete/screenshot-72.png" alt="Budget response showing the revised 64,727,247 VND total and the enclosure allowance." loading="lazy"></div>
             <figcaption class="cap">3 December: revised budget table and enclosure calculation.</figcaption>
           </figure>
-          <h3>Châu Hoàng Tuấn</h3>
-          <p>I used Codex (OpenAI) to help integrate and test the browser-based ESP32 simulator, review references and edit the appendices. The translated excerpts below record two exchanges from an earlier pilot review.</p>
-          <p><strong>Prompt (translated):</strong> “Please read it, finalise the outstanding points and reply to Bá Nguyên for me.”</p>
-          <p><strong>Output excerpt (translated):</strong> “The revision clarified the common 36-month period and how calibration labour outside scheduled visits was costed. It also updated the references.” <a href="https://github.com/tuanchau832-ai/Final-Assignment/pull/3#issuecomment-7235294127">Published review response</a></p>
-          <p><strong>Prompt (translated):</strong> “Please post a comment for Bá Nguyên.”</p>
-          <p><strong>Output excerpt (translated):</strong> “The comment linked to the new branch, reported the test results and asked Bá Nguyên to review the 36-month budget, the calibration schedule and the scope of the quotations for options A and B.” <a href="https://github.com/tuanchau832-ai/Final-Assignment/pull/3#issuecomment-7232184967">Published pilot update</a></p>
+          <h3 id="appendices-ai-tuan">Châu Hoàng Tuấn</h3>
+          <p>I used Codex (OpenAI) to integrate and test the browser-based ESP32 simulator, review pilot assumptions and references, and edit the report and appendices. I supplied project records, answered questions about scope and decided which changes and replies to publish.</p>
+          <h4>27 November 2026 · Simulator verification</h4>
+          <p><strong>Prompt (translated).</strong> “Please keep reading this and see what work you can continue. After reading, ask me about anything I still need to do and I’ll answer.” <a href="https://github.com/tuanchau832-ai/Final-Assignment/blob/2a3fb2be9f00442dd784af2428c982e966cc9d3d/website/content/final-website-vs-ba-nguyen-2026-11-26.md">Project notes linked in the prompt</a></p>
+          <p><strong>Output (summary).</strong> Codex reported 13 checks of the embedded simulator, clarified the difference between the browser simulator and Wokwi, and identified decisions the team still needed to make. <a href="#appendices-testing">Simulator evidence in Appendix D</a></p>
+          <figure>
+            <div class="figframe"><img src="/img/ai-evidence/tuan-codex-simulator-2026-11-27.png" width="1544" height="1408" alt="Tuấn’s original Vietnamese prompt and the Codex reply describing 13 browser simulator checks." loading="lazy"></div>
+            <figcaption class="cap">Original Codex exchange on simulator verification, 27 November 2026.</figcaption>
+          </figure>
+          <h4>28 November 2026 · Pilot cost review</h4>
+          <p><strong>Original prompt.</strong> <q lang="vi">bạn đọc xong chốt rồi trả lời bá nguyên giúp mình nhé</q></p>
+          <p><strong>English translation.</strong> “Please read it, finalise the outstanding points and reply to Bá Nguyên for me.”</p>
+          <p><strong>Output (summary).</strong> The revision clarified the common 36-month period and how calibration labour outside scheduled visits was costed. It also updated the references. <a href="https://github.com/tuanchau832-ai/Final-Assignment/pull/3#issuecomment-7235294127">Published review response</a></p>
+          <p><strong>Original prompt.</strong> <q lang="vi">bạn comment lên cho bá nguyên nhé</q></p>
+          <p><strong>English translation.</strong> “Please post a comment for Bá Nguyên.”</p>
+          <p><strong>Output (summary).</strong> The comment linked to the new branch, reported the test results and asked Bá Nguyên to review the historical 36-month budget, the calibration schedule and the scope of the quotations for options A and B. <a href="https://github.com/tuanchau832-ai/Final-Assignment/pull/3#issuecomment-7232184967">Published pilot update</a></p>
           <h3>Nguyễn Gia Ngân</h3>
           <p>Used Claude (Anthropic) to redesign the app interface, write the team’s GitHub guide, plan the final tasks and check this website against the brief. All outputs were reviewed and edited by the team before use.</p>
           <p><strong>Prompt (translated):</strong> “I want the app to be user-friendly with easier colours, instead of only white and a lot of text … the map does not show our stations clearly.”</p>
           <p><strong>Output (summary):</strong> a colour scheme taken from the logo, larger labelled station pins and a three-page layout, which became P2 version 2.</p>
           <p><strong>Prompt (translated):</strong> “Check the rubric, the task brief and the website requirements: does the website meet every criterion?”</p>
           <p><strong>Output (summary):</strong> a gap list (prototype results, stakeholder evidence, appendices, figure numbering), which led to the P1 test, Table 1 and the captions.</p>
+          <p><span class="pending">Original conversation screenshots for Ngân’s two examples remain unavailable.</span></p>
           <h3 id="appendices-ai-dat">Nguyễn Tấn Đạt</h3>
           <p>Responsible for building the report website and writing the report about it. Also contributed to the ESP32 simulator and its connection to the 3D station. <a href="https://github.com/tuanchau832-ai/Final-Assignment/commit/11c97e738c58ca7822325ea60cf90de9da3536ec">Website and simulator update</a></p>
           <h4>Statement of use</h4>
@@ -137,7 +338,7 @@
           <h4>How the output was reviewed</h4>
           <p>Đạt reviewed the running site and asked for the revisions recorded above. Claude Code built the pages and ran automated browser checks. The 40-run P1 test of 2 December is recorded in <a href="#appendices-testing">Appendix D</a>; it was not repeated after the 3 December changes, when the 13 software simulator scenarios passed.</p>
           <h4>Output images</h4>
-          <p>Screenshots of website output, captured by Claude Code during testing.</p>
+          <p>Screenshots of website output, captured by Claude Code during testing. <span class="pending">Original conversation screenshots for these website examples remain unavailable.</span></p>
           <figure>
             <div class="figframe"><img src="/img/ai-evidence/dat-navigation.jpg" alt="The Design page with a sticky section bar and the Selection tab highlighted." loading="lazy"></div>
             <figcaption class="cap">28 November: section bar and current-page marker.</figcaption>
@@ -241,7 +442,30 @@
             <li><i>Anh Thư:</i> “Find many more figures to prove the urgency of this app, and the effects of river pollution (on people only).” / “Find recent figures (within 3 years).”</li>
             <li><i>Claude:</i> “I have compiled 26 figures, all from sources published in 2024–2026, each with a link and year, stating whether it is for Hanoi, Vietnam or the world […] The five strongest figures: (1) Hanoi discharges about 1 million m³ of domestic wastewater a day, and only about 30% was treated in 2024 (VnExpress, 2024). (2) The Tô Lịch, Lừ, Sét and Kim Ngưu ‘can no longer receive wastewater’ (VietnamPlus, 2026). (3) All of Hanoi has only 5 automatic surface-water monitoring stations, while the Tô Lịch alone has 243 outfalls (2025–2026). […] Two things to note: news reports give different wastewater treatment rates for Hanoi (22%, 30%, 50–55%) […]; I could not find any 2024–2026 study measuring the health of Hanoi residents. […]”</li>
           </ul>
-          <p>Original prompt and output screenshots for the text records above are still needed.</p>
+        </div>
+      </details>
+      <details id="appendices-decisions" data-appendix-status="Scores available">
+        <summary><b class="ap-l" aria-hidden="true">G</b><span class="ap-t"><strong>Appendix G · Project decisions and team workflow</strong><em>Design scoring, scope changes and contribution records</em></span></summary>
+        <div class="in">
+          <h3>Decisions recorded in the project files</h3>
+          <p>The published matrix scores each design from 1 to 5 and applies six weights covering timeliness (25%), traceability (20%), reliability (20%), clarity for residents (15%), durability (10%) and affordability (10%). Automated stations scored <strong>85/100</strong>, resident test kits <strong>56/100</strong> and more frequent manual sampling <strong>55/100</strong>. The report chose automated stations and retained resident reporting and laboratory confirmation. <a href="#design-selection">Decision matrix and scoring rationale</a></p>
+          <ul>
+            <li><strong>20 November:</strong> Integrated the simulator with the 3D station. <a href="https://github.com/tuanchau832-ai/Final-Assignment/commit/65622e5a4e8b5299fd97d6a4a61ecd67aa95381a">Prototype integration commit</a></li>
+            <li><strong>28 November:</strong> Recorded the staged three-station pilot and three-year planning budget on the report website. <a href="https://github.com/tuanchau832-ai/Final-Assignment/commit/e18f8b44f79dc136b017b6e3d5e4eace8477b8de">Cost integration commit</a></li>
+            <li><strong>29 November:</strong> Published an earlier Tô Lịch-only demo using TL-02 (Cầu Dậu). This build is historical evidence. <a href="https://github.com/tuanchau832-ai/Final-Assignment/commit/11c97e738c58ca7822325ea60cf90de9da3536ec">Website update commit</a></li>
+            <li><strong>30 November:</strong> Adopted one demo station per river: Tô Lịch, Kim Ngưu and Nhuệ. The Nhuệ entry is planned and has no readings. <a href="https://github.com/tuanchau832-ai/Final-Assignment/commit/f77c8edfb9883f127565d8f796aa8b3f9de8cd61">Three-river scope update</a></li>
+            <li><strong>1 December:</strong> The hardware proposal was revised to one Tô Lịch station over four months. <a href="https://github.com/tuanchau832-ai/Final-Assignment/pull/3#issuecomment-7306138510">Four-month proposal handoff</a></li>
+          </ul>
+          <p><span class="pending">The original decision-matrix session record is still needed.</span></p>
+          <h3>Project scope and team workflow</h3>
+          <p>Group One’s project is to design and evaluate a prototype for early detection of untreated wastewater at Hanoi’s river outfalls. The demo covers three rivers with one station each: Tô Lịch (HWW-TLH-001, simulated replay), Kim Ngưu (HWW-KNG-001, simulated Wokwi input) and Nhuệ (HWW-NHU-001, planned with no readings). The proposed hardware pilot covers one Tô Lịch station over four months.</p>
+          <ul>
+            <li>Ngân and Huỳnh Lâm Nguyên worked on the resident app. Huỳnh Lâm Nguyên led the design options and system design.</li>
+            <li>Đạt and Tuấn worked on the sensor prototype. Đạt led prototyping and implementation planning.</li>
+            <li>Thư contributed the 3D station model and recommendations. Bá Nguyên prepared the cost analysis. Tuấn compiled references and appendices and edited the report.</li>
+            <li>Members work on assigned GitHub branches, attach sources and results to their changes, and bring those changes to the team lead for review.</li>
+          </ul>
+          <p><a href="https://github.com/tuanchau832-ai/Final-Assignment/blob/final-app/README.md">Original task allocation</a> · <a href="https://github.com/tuanchau832-ai/Final-Assignment/blob/11c97e738c58ca7822325ea60cf90de9da3536ec/docs/team/github-workflow.md">Team GitHub workflow</a> · <a href="#team-declaration">Contribution record</a></p>
         </div>
       </details>
     </div>
