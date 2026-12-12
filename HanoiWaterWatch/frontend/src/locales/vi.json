@@ -44,6 +44,8 @@
   "time": "Thời điểm đo",
   "status": "Trạng thái",
   "history": "Lịch sử số đo",
+  "combinedHistory": "Bốn thông số trên cùng biểu đồ",
+  "combinedHistoryScales": "Mỗi đường có thang đo riêng. Chọn nhãn để hiện hoặc ẩn đường.",
   "timeline": "Dòng thời gian",
   "noHistory": "Không có số đo trong khoảng này.",
   "modelMissing": "Chưa cung cấp mô hình 3D. Sơ đồ 2D tương tác có sẵn bên dưới.",

@@ -7,17 +7,17 @@ import { Download, MapPin } from 'lucide-react';
 import { useAlerts, useHistory, useOnline, useResource, useStation, useStationState } from './api';
 import { Empty, QueryState, SensorCard, Source, StatusBadge, useText } from './common';
 import { useClock } from './clock';
-import { formatShortTime, formatTime, formatValue, historyCsv, mergeHistoryTail, rollingWindow, withGaps } from './domain';
+import { formatHistoryTick, formatTime, formatValue, historyBucket, historyCsv, historyInterval, mergeHistorySeries, mergeHistoryTail, rollingWindow, withGaps } from './domain';
 import { demoMode } from './features';
 import { useNetworkStations } from './useNetworkStations';
 import { useReducedMotion } from './useMotion';
 import type { Sensor } from './types';
+import CombinedHistoryChart from './CombinedHistoryChart';
 import sensorTypes from '../../shared/registry/sensor_types.json';
 import './dashboard.css';
 
 const ranges = [['0.25','minutes15'],['1','hour1'],['6','hours6'],['24','hours24'],['168','days7']] as const;
 const availableRanges = demoMode ? [...ranges, ['720','days30'] as const] : ranges;
-const intervals: Record<string, number> = { raw:2000, '10s':10000, '1m':60000, '5m':300000, '1h':3600000 };
 type Window = { from: string; to: string };
 type Timeline = {
   availability: { pct: number | null };
@@ -148,6 +148,8 @@ export default function DashboardPage() {
       <div className="section-heading"><div><h2>{t('history')}</h2><p>{t('gapsVisible')}</p></div></div>
       {!window ? <p role="status">{t('invalidRange')}</p> : <>
         <p className="range-summary">{formatTime(window.from, i18n.language)} – {formatTime(window.to, i18n.language)}</p>
+        {!!q.data?.sensors.length && <CombinedHistoryChart key={code} code={code} sensors={q.data.sensors} window={window}
+          bucket={historyBucket(window.from, window.to, comparison)} disconnected={disconnected}/>}
         <div className="chart-grid">{sensors.map(sensor => <HistoryChart key={sensor.uid + range + comparison + custom + customEnd}
           sensor={sensor} code={code} compare={comparison} window={window} disconnected={disconnected}/>)}</div>
       </>}
@@ -173,21 +175,16 @@ export default function DashboardPage() {
 export const HistoryChart = memo(function HistoryChart({ sensor, code, compare, window, disconnected }: { sensor: Sensor; code: string; compare?: string; window: Window; disconnected: boolean }) {
   const { t, i18n } = useTranslation(), text = useText(), reduced = useReducedMotion();
   const [table, setTable] = useState(false), [hidden, setHidden] = useState<string[]>([]), [animated, setAnimated] = useState(false);
-  const bucket = compare && Date.parse(window.to) - Date.parse(window.from) <= 3600000 ? '10s' : 'auto';
+  const bucket = historyBucket(window.from, window.to, compare);
   const history = useHistory(code, sensor.channel, window.from, window.to, true, bucket);
   const other = useHistory(compare || code, sensor.channel, window.from, window.to, !!compare, bucket);
-  const interval = intervals[history.data?.bucket || other.data?.bucket || 'raw'] ?? 2000;
+  const interval = historyInterval(history.data?.bucket ?? other.data?.bucket);
   const points = history.data?.points || [];
   const withinRange = sensor.measured_at && Date.parse(sensor.measured_at) <= Date.parse(window.to);
   const primary = withGaps(disconnected || compare || !withinRange ? points : mergeHistoryTail(points, sensor, window.from), interval);
-  const timeAxis = (time: number) => Date.parse(window.to) - Date.parse(window.from) > 86400000
-    ? new Intl.DateTimeFormat(i18n.language,{day:'numeric',month:'short',timeZone:'Asia/Ho_Chi_Minh'}).format(time)
-    : formatShortTime(new Date(time).toISOString(),i18n.language);
+  const timeAxis = (time: number) => formatHistoryTick(time, window.from, window.to, i18n.language);
   const secondary = withGaps(compare ? other.data?.points || [] : [], interval);
-  const rows = new Map<number, { time: number; primary?: number | null; secondary?: number | null }>();
-  for (const point of primary) { const time = Date.parse(point.t); rows.set(time, {time, primary: point.v}); }
-  for (const point of secondary) { const time = Date.parse(point.t); rows.set(time, {...rows.get(time), time, secondary: point.v}); }
-  const data = Array.from(rows.values()).sort((a,b) => a.time - b.time);
+  const data = mergeHistorySeries([{ channel: 'primary', points: primary }, { channel: 'secondary', points: secondary }]);
   const series = [{ key: 'primary', name:code, color:'#007982' }, ...(compare ? [{ key:'secondary', name:compare, color:'#7648a9' }] : [])];
   const catalog = sensorTypes.types as Record<string,{ label: { en:string; vi:string }; unit_display:string }>;
   const label = text(catalog[sensor.channel]?.label), unit = catalog[sensor.channel]?.unit_display || sensor.unit;
