@@ -1,5 +1,9 @@
 # HanoiWaterWatch — Implementation Tasks
 
+## G-01 — Combined monitoring chart · 7 December 2026
+
+- [x] DONE. Add pH, dissolved oxygen, turbidity and temperature to one additional station chart. Share existing history queries and verify per-series units, gaps and live updates.
+
 ## HWE — Historical evidence integration · 6 December 2026
 
 - [x] HWE-01. Verify the attached fixture and atomic dry-run and commit workflow, migrations and ordered polling in disposable SQLite.

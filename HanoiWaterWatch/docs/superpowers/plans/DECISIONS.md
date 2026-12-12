@@ -15,6 +15,10 @@ pin is a river reference with illustrative precision.
 **HWE-D03.** Use existing rules to retain simulated diagnostics, while excluding
 simulated and historical evidence from operational delivery and review queues.
 
+**G-01.** Add one chart for the selected station's four monitoring series on a
+shared time axis. Use separate vertical scales, keep the native units in the
+tooltip, and retain the individual charts for detailed views and comparisons.
+
 ## Navigation, notifications and Admin revision · 26 November 2026
 
 This section records the latest product requirements and proposed implementation choices. See [TASKS.md](TASKS.md) for acceptance checks and [PROGRESS.md](PROGRESS.md) for evidence. Earlier entries record the decisions in effect at their original checkpoints.

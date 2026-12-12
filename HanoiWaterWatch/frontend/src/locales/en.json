@@ -44,6 +44,8 @@
   "time": "Measured at",
   "status": "Status",
   "history": "Measurement history",
+  "combinedHistory": "All four measurements",
+  "combinedHistoryScales": "Each line has its own scale. Select a line label to show or hide it.",
   "timeline": "Event timeline",
   "noHistory": "No measurements in this time range.",
   "modelMissing": "3D model has not been supplied. The interactive 2D schematic is available below.",

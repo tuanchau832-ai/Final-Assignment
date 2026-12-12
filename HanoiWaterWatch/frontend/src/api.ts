@@ -45,7 +45,15 @@ export function useStationState(code: string) {
 export const useAlerts=(filters='')=>useQuery({queryKey:['alerts',filters],queryFn:()=>api<{items:Alert[];next_cursor:string|null;total:number}>('/alerts?'+filters),refetchInterval:5000});
 export const useUser=()=>useQuery({queryKey:['user'],queryFn:async()=>{try{return await api<{user:User}>('/auth/me')}catch(error){if(error instanceof ApiError&&error.status===401)return null;throw error}},retry:false,staleTime:15000,refetchInterval:30000});
 export function useAlert(id:string){const user=useUser();return useQuery({queryKey:['alert',id,user.data?.user.username??'anonymous'],queryFn:()=>api<Alert>('/alerts/'+id),refetchInterval:5000})}
-export const useHistory=(code:string,channel:string,from:string,to:string,enabled=true,bucket='auto')=>useQuery({queryKey:['history',code,channel,from,to,bucket],queryFn:()=>api<History>(`/stations/${code}/measurements?channel=${channel}&from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}&bucket=${bucket}`),refetchInterval:10000,enabled});
+export function historyOptions(code: string, channel: string, from: string, to: string, bucket = 'auto') {
+  return {
+    queryKey: ['history', code, channel, from, to, bucket],
+    queryFn: () => api<History>(`/stations/${code}/measurements?channel=${channel}&from=${encodeURIComponent(from)}&to=${encodeURIComponent(to)}&bucket=${bucket}`),
+    refetchInterval: 10000,
+  };
+}
+export const useHistory = (code: string, channel: string, from: string, to: string, enabled = true, bucket = 'auto') =>
+  useQuery({ ...historyOptions(code, channel, from, to, bucket), enabled });
 export function useAction() {
   const client = useQueryClient();
   return useMutation({
