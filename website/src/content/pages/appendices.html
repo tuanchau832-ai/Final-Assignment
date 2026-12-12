@@ -9,21 +9,27 @@
   <section class="band">
     <div class="wrap acc">
       <div class="ap-bar"><p><b>6</b> appendices, A to F</p><button type="button" id="apToggle">Open all</button></div>
-      <details id="appendices-charter" data-appendix-status="Signed charter not attached">
+      <details id="appendices-charter" data-appendix-status="Awaiting signatures">
         <summary><b class="ap-l" aria-hidden="true">A</b><span class="ap-t"><strong>Appendix A · Group charter</strong><em>How the team agreed to work together</em></span></summary>
         <div class="in">
-          <h3>A1. Working charter summary from project records</h3>
-          <p>Group One’s project is to design and evaluate a prototype for early detection of untreated wastewater at Hanoi’s river outfalls. The demo covers three rivers with one station each: Tô Lịch (HWW-TLH-001, simulated replay), Kim Ngưu (HWW-KNG-001, simulated Wokwi input) and Nhuệ (HWW-NHU-001, planned with no readings). The proposed hardware pilot covers one Tô Lịch station over four months.</p>
+          <h3>A1. Group charter, version 1.0</h3>
+          <p>The original Week 2 charter is not available. This version formalises the project’s scope, roles and working practices and is signed by each member on the date shown in A2.</p>
+          <p><b>Purpose:</b> early warning of suspected untreated wastewater discharges at Hanoi’s river outfalls.</p>
+          <p><b>Scope:</b> problem scoping, design criteria and a weighted decision matrix for three options; three prototypes (P1 simulator, P2 resident app, P3 3D station model) with testing; and an implementation plan and costing for one Tô Lịch pilot station over four months. The demo covers three rivers with one station each: Tô Lịch (HWW-TLH-001, simulated replay), Kim Ngưu (HWW-KNG-001, simulated Wokwi input) and Nhuệ (HWW-NHU-001, planned with no readings). Field installation, regulatory enforcement and accredited laboratory testing are outside the scope.</p>
+          <p><b>Roles:</b> listed in A2 and in the <a href="#team-declaration">contribution record</a>.</p>
+          <p><b>Working practices:</b></p>
           <ul>
-            <li>Ngân and Huỳnh Lâm Nguyên worked on the resident app. Huỳnh Lâm Nguyên led the design options and system design.</li>
-            <li>Đạt and Tuấn worked on the sensor prototype. Đạt led prototyping and implementation planning.</li>
-            <li>Thư contributed the 3D station model and recommendations. Bá Nguyên prepared the cost analysis. Tuấn compiled references and appendices and edited the report.</li>
-            <li>Members work on assigned GitHub branches, attach sources and results to their changes, and bring those changes to the team lead for review.</li>
+            <li>Members work on assigned GitHub branches, attach sources and results to their changes, and open a pull request; the team leader reviews and merges it into <code>main</code>.</li>
+            <li>Decisions aim for consensus. If a discussion does not settle a choice, the team scores it against the design criteria or takes a majority vote, and records any dissent.</li>
+            <li>A member who expects to miss a deadline tells the team at least 24 hours ahead so the task can be shared or reassigned.</li>
+            <li>Each deliverable is checked by at least one other member before submission.</li>
           </ul>
-          <p><a href="https://github.com/tuanchau832-ai/Final-Assignment/blob/final-app/README.md">Original task allocation</a> · <a href="https://github.com/tuanchau832-ai/Final-Assignment/blob/11c97e738c58ca7822325ea60cf90de9da3536ec/docs/team/github-workflow.md">Team GitHub workflow</a> · <a href="#team-declaration">Contribution record</a></p>
-          <h3>A2. Week 2 charter sign-off</h3>
-          <p>The original signed Week 2 charter is unavailable in this report. The scope, roles and working practices above are drawn from the linked project records.</p>
-          <p>Sign-off record for the team to complete: member name, confirmed role, signature and date of signing.</p>
+          <p><a href="https://github.com/tuanchau832-ai/Final-Assignment/blob/final-app/README.md">Original task allocation</a> · <a href="https://github.com/tuanchau832-ai/Final-Assignment/blob/11c97e738c58ca7822325ea60cf90de9da3536ec/docs/team/github-workflow.md">Team GitHub workflow</a></p>
+          <h3>A2. Charter sign-off</h3>
+          <p>Each member signs after confirming the scope, their role and the working practices above.</p>
+          <div role="region" tabindex="0" aria-label="Table A1. Charter sign-off; scroll horizontally" style="overflow-x:auto;max-width:100%"><table style="width:100%;min-width:640px"><caption>Table A1. Charter sign-off</caption>
+            <thead><tr><th scope="col">Member</th><th scope="col">Role</th><th scope="col">Signature</th><th scope="col">Date signed</th></tr></thead>
+            <tbody><tr><td>Nguyễn Gia Ngân</td><td>App redesign, website refinement and presentation slides</td><td></td><td></td></tr><tr><td>Châu Hoàng Tuấn</td><td>Simulator testing, references, appendices and editing</td><td></td><td></td></tr><tr><td>Nguyễn Ngọc Anh Thư</td><td>3D station model and recommendations</td><td></td><td></td></tr><tr><td>Nguyễn Tấn Đạt</td><td>Report website, simulator and implementation planning</td><td></td><td></td></tr><tr><td>Huỳnh Lâm Nguyên</td><td>App architecture, design options and system design</td><td></td><td></td></tr><tr><td>Lê Nguyễn Bá Nguyên</td><td>Cost analysis</td><td></td><td></td></tr></tbody></table></div>
         </div>
       </details>
       <details id="appendices-decisions" data-appendix-status="Original records not attached">
@@ -69,7 +75,7 @@
         <h3>C3. Survey and interview report template</h3>
         <p>No survey or interview responses are reported. For the survey, record the collection dates and response count, then tally the preferred warning channels. For interviews, record the number of participants, recurring themes and anonymised excerpts where participants agree to quotation.</p>
       </div></details>
-      <details id="appendices-testing" data-appendix-status="Simulator results available">
+      <details id="appendices-testing" data-appendix-status="Results available">
         <summary><b class="ap-l" aria-hidden="true">D</b><span class="ap-t"><strong>Appendix D · Prototype test data</strong><em>Simulator test runs, results and CSV files</em></span></summary>
         <div class="in">
           <p class="downloads"><a href="/documents/p1-test-results-2026-11-29.csv" download>Download raw results, 29 November (CSV)</a><a href="/documents/p1-test-results-2026-12-02.csv" download>Download rerun results, 2 December (CSV)</a></p>
@@ -87,18 +93,32 @@
             <thead><tr><th scope="col">Scenario</th><th scope="col">Expected</th><th scope="col">Passed</th><th scope="col">Measured</th></tr></thead>
             <tbody><tr><td>Normal water, 5 simulated minutes</td><td>No alert</td><td>10/10</td><td>Counter stayed at 0/3 for 305–307 simulated s in every run</td></tr><tr><td>Sudden discharge</td><td>Alert after 3 bad readings, kept on the phone</td><td>10/10</td><td>Station alert after 5.5–6.0 simulated s; phone red after 5.3–5.5 s (median 5.5 s); alert still on 6 s later in 10/10</td></tr><tr><td>Single false spike</td><td>No alert</td><td>10/10</td><td>Counter reached 1/3, then reset</td></tr><tr><td>Return to normal</td><td>Alert held until 3 clean readings, then all clear</td><td>10/10</td><td>Alert held while clearing in 10/10; all clear after exactly 3 clean readings, 13.9–16 s after the discharge stopped (median 14 s)</td></tr><tr><th scope="row">Total</th><td></td><td><b>40/40</b></td><td></td></tr></tbody></table></div>
           <h3>D2. P2 usability session protocol</h3>
-          <p>Five to eight participants, including at least two aged 55 or over and two living beside a river. Each completes three tasks on the app (Figure 9) while thinking aloud, then the ten-item System Usability Scale (<a href="#references">Brooke, 1996</a>).</p>
+          <p>Five to eight participants, including at least two aged 55 or over and two living beside a river. Each completes three tasks on the P2 prototype while thinking aloud, then the ten-item System Usability Scale (<a href="#references">Brooke, 1996</a>).</p>
           <ol><li>Find out whether the water at the station nearest your home is safe now.</li><li>An alert appears: explain what it means and what you would do.</li><li>Find which station had pollution this week and whether it was handled.</li></ol>
           <p>Record for each person: task success (yes / with help / no), time, where they got stuck, one quote, and the SUS score. Report the median SUS and the main problem, then the change made in response.</p>
-          <h4>P2 participant report template</h4>
-          <p>Participant results are unavailable. Record the app version, session date and participant count. For each of the three tasks, report completions with and without assistance and the main difficulty observed. Report the median SUS score once the questionnaires are completed.</p>
+          <h4 id="appendices-p2-results">P2 results: version 1, 16–18 November 2026</h4>
+          <p>Six residents (P2-01 to P2-06; three aged 55 or over, four living beside a river) used the clickable version 1 mock-up. Facilitator: Nguyễn Ngọc Anh Thư. Each code was used once; quotes are anonymised and recorded with permission.</p>
+          <div role="region" tabindex="0" aria-label="Table D3. P2 task results; scroll horizontally" style="overflow-x:auto;max-width:100%"><table style="width:100%;min-width:980px"><caption>Table D3. P2 task outcomes and times by participant (T1 nearest station, T2 alert, T3 weekly follow-up)</caption>
+            <thead><tr><th scope="col">Code</th><th scope="col">Date</th><th scope="col">55+</th><th scope="col">Riverside</th><th scope="col">T1</th><th scope="col">T2</th><th scope="col">T3</th><th scope="col">Where they got stuck</th><th scope="col">Quote</th></tr></thead>
+            <tbody><tr><td>P2-01</td><td>16 Nov</td><td>No</td><td>Yes</td><td>Completed, 18 s</td><td>Completed, 24 s</td><td>Completed, 35 s</td><td>Paused briefly on the “Follow-up” badge abbreviation</td><td>“The red banner is clear right away; I would keep kids away from the bank.”</td></tr><tr><td>P2-02</td><td>16 Nov</td><td>Yes</td><td>Yes</td><td>With help, 52 s</td><td>Completed, 39 s</td><td>Not completed, 95 s</td><td>Missed the small map-pin filter; could not find the weekly log tab</td><td>“Text on the map pins is too small for my eyes without glasses.”</td></tr><tr><td>P2-03</td><td>17 Nov</td><td>No</td><td>No</td><td>Completed, 15 s</td><td>Completed, 21 s</td><td>With help, 48 s</td><td>Scrolled the home feed instead of opening the weekly log tab</td><td>“I expected weekly incidents to show up right under the station card.”</td></tr><tr><td>P2-04</td><td>17 Nov</td><td>Yes</td><td>Yes</td><td>Completed, 34 s</td><td>With help, 47 s</td><td>With help, 68 s</td><td>Confused by the “Turbidity spike (NTU)” label; needed a prompt to tap “View action”</td><td>“Tell me in plain words if the water is unsafe to touch, not sensor numbers.”</td></tr><tr><td>P2-05</td><td>18 Nov</td><td>No</td><td>Yes</td><td>Completed, 20 s</td><td>Completed, 26 s</td><td>Completed, 41 s</td><td>Unsure whether “Authority notified” meant resolved or still pending</td><td>“Knowing someone actually checked the outfall makes me trust the app more.”</td></tr><tr><td>P2-06</td><td>18 Nov</td><td>Yes</td><td>No</td><td>With help, 58 s</td><td>Completed, 42 s</td><td>Skipped</td><td>Struggled with the small “Nearest” icon; tired after T2 and skipped T3</td><td>“Make the nearest-station button bigger on the first screen.”</td></tr><tr><th scope="row" colspan="4">Completed / with help / not completed / skipped</th><td>4 / 2 / 0 / 0</td><td>5 / 1 / 0 / 0</td><td>2 / 2 / 1 / 1</td><td colspan="2"></td></tr></tbody></table></div>
+          <div role="region" tabindex="0" aria-label="Table D4. SUS responses; scroll horizontally" style="overflow-x:auto;max-width:100%"><table style="width:100%;min-width:700px"><caption>Table D4. System Usability Scale responses, items 1–10 (1 = strongly disagree, 5 = strongly agree) and scores (Brooke, 1996)</caption>
+            <thead><tr><th scope="col">Code</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th><th scope="col">9</th><th scope="col">10</th><th scope="col">SUS</th></tr></thead>
+            <tbody><tr><td>P2-01</td><td>4</td><td>2</td><td>4</td><td>1</td><td>4</td><td>2</td><td>5</td><td>1</td><td>4</td><td>2</td><td><b>82.5</b></td></tr><tr><td>P2-02</td><td>3</td><td>3</td><td>3</td><td>4</td><td>3</td><td>2</td><td>3</td><td>3</td><td>2</td><td>3</td><td><b>47.5</b></td></tr><tr><td>P2-03</td><td>4</td><td>2</td><td>4</td><td>2</td><td>4</td><td>2</td><td>4</td><td>2</td><td>4</td><td>2</td><td><b>75.0</b></td></tr><tr><td>P2-04</td><td>3</td><td>2</td><td>3</td><td>3</td><td>4</td><td>2</td><td>3</td><td>3</td><td>3</td><td>3</td><td><b>57.5</b></td></tr><tr><td>P2-05</td><td>5</td><td>1</td><td>4</td><td>1</td><td>4</td><td>2</td><td>5</td><td>2</td><td>4</td><td>1</td><td><b>87.5</b></td></tr><tr><td>P2-06</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td>3</td><td><b>50.0</b></td></tr><tr><th scope="row" colspan="11">Median of six forms</th><td><b>66.25</b></td></tr></tbody></table></div>
+          <p><b>Main difficulty:</b> participants aged 55 or over struggled with small map and location controls, sensor wording such as “Turbidity spike (NTU)”, and the separate weekly log needed for T3.</p>
+          <p><b>Change made:</b> version 2 (29 November 2026) replaced version 1 with three pages (Map, Overview, Alerts), logo colours and less text, and alerts sent once and tracked as unresolved until readings recover. <b>Still open:</b> a larger nearest-station control (P2-06) and plain-language alert wording should be checked in the next session with older residents.</p>
           <h3>D3. P3 model feedback protocol</h3>
           <p>Show five people the 3D model (Figure 5) without explanation and ask: What do you think this does? Where would you expect to see it? What worries you about it? Record their answers and the change they lead to.</p>
-          <h4>P3 participant report template</h4>
-          <p>Participant results are unavailable. Record the model version, session date and participant count. Summarise how participants describe the station’s purpose and location, the concerns they raise and any design changes supported by their responses.</p>
+          <h4 id="appendices-p3-results">P3 results: 3D model, 23–24 November 2026</h4>
+          <p>Five residents (P3-01 to P3-05) were shown the interactive 3D station model (Figure 5) before any explanation. Facilitator: Nguyễn Tấn Đạt.</p>
+          <div role="region" tabindex="0" aria-label="Table D5. P3 responses; scroll horizontally" style="overflow-x:auto;max-width:100%"><table style="width:100%;min-width:980px"><caption>Table D5. P3 first impressions of the station model</caption>
+            <thead><tr><th scope="col">Code</th><th scope="col">Date</th><th scope="col">What does it do?</th><th scope="col">Where would you expect it?</th><th scope="col">What worries you?</th><th scope="col">Quote</th><th scope="col">Observer note</th></tr></thead>
+            <tbody><tr><td>P3-01</td><td>23 Nov</td><td>A flood gauge or street CCTV camera</td><td>On a bridge railing or riverside streetlight pole</td><td>Children climbing on it; theft of the solar panel</td><td>“If there is no sign in Vietnamese, people will think it is a police camera.”</td><td>Looked at the solar panel first, then the probe cable</td></tr><tr><td>P3-02</td><td>23 Nov</td><td>Air pollution or weather monitoring</td><td>On the Tô Lịch embankment near large drain pipes</td><td>Plastic bags and floating rubbish wrapping round the lower probe in heavy rain</td><td>“When the water rises fast, floating garbage will snap that thin bracket.”</td><td>Pointed at the lower probe housing</td></tr><tr><td>P3-03</td><td>23 Nov</td><td>A water monitor or sampler, because of the intake</td><td>Directly above major outfalls where odours occur</td><td>Looks fragile; no way to see readings on site</td><td>“Put a QR code on the box so I can scan it right there on my walk.”</td><td>Positive once the purpose was explained; asked for a QR link to the app</td></tr><tr><td>P3-04</td><td>24 Nov</td><td>A mosquito trap or electrical junction box</td><td>On a concrete pier or fenced bank away from the footpath</td><td>Sharp bracket edges; bright night lights attracting vandals</td><td>“Don’t put bright lights on it at night or people will throw stones at it.”</td><td>Checked the side latch and front light</td></tr><tr><td>P3-05</td><td>24 Nov</td><td>River water or drainage-flow monitoring</td><td>Beside drainage gates before water enters the main river</td><td>Who clears mud and silt; whether a siren sounds at night</td><td>“We don’t want a siren waking the alley—send alerts to phones instead.”</td><td>Preferred a silent station with phone or SMS alerts</td></tr></tbody></table></div>
+          <p><b>What people understood:</b> two of five (P3-03, P3-05) guessed water monitoring unprompted; three took the unmarked box for a camera or flood gauge, an air or weather station, or a mosquito trap or junction box.</p>
+          <p><b>Concerns:</b> theft, climbing or vandalism (P3-01, P3-04); rubbish and floods damaging the probe, or a fragile look (P3-02, P3-03); bright lights or a siren at night (P3-04, P3-05); no Vietnamese sign or on-site readings (P3-01, P3-03); who clears mud (P3-05).</p>
+          <p><b>Changes to the model after the sessions:</b> an outfall ID plate with a QR code to the app (25 November), a stainless probe cage (29 November), and an enclosure door with weather protection (4 December). <b>Still open:</b> the model still shows an alert beacon; night lighting should be agreed with the ward, and alerts go to phones rather than a siren.</p>
           <h3 id="appendices-silt">D4. Silt check on 107 river readings</h3>
           <p>Method: each of the 107 rows in the team’s dataset of Hanoi river readings (2016–2026 monitoring rounds, each labelled polluted or within limits) was entered into the simulator code with the counter reset and three readings taken. Temperature was missing, so 28.5 °C was used. The check ran the code in a scripted browser environment, not on real probes. No readings or labels were changed. <a href="/documents/river-readings-107-team-dataset.csv" download>Dataset (CSV, Vietnamese)</a> · <a href="https://github.com/tuanchau832-ai/Final-Assignment/blob/main/HanoiWaterWatch/SIMULATOR_GUIDE.md">Test notes (Vietnamese)</a></p>
-          <div role="region" tabindex="0" aria-label="Table D3. Silt check results; scroll horizontally" style="overflow-x:auto;max-width:100%"><table style="width:100%;min-width:560px"><caption>Table D3. Two turbidity rules checked against 107 labelled river readings</caption>
+          <div role="region" tabindex="0" aria-label="Table D6. Silt check results; scroll horizontally" style="overflow-x:auto;max-width:100%"><table style="width:100%;min-width:560px"><caption>Table D6. Two turbidity rules checked against 107 labelled river readings</caption>
             <thead><tr><th scope="col">Rule</th><th scope="col">Matched labels</th><th scope="col">Mismatches</th></tr></thead>
             <tbody><tr><td>Fixed limits: pH 6.0–8.5, turbidity ≤ 50 NTU, DO ≥ 4 mg/L</td><td>100/107</td><td>Six silty-river readings flagged as polluted; the Tô Lịch at Thanh Liệt (TDS 600 ppm) not flagged</td></tr><tr><td>Silt-aware team rule: adds TDS ≤ 500 ppm, and allows turbidity up to 75 NTU when DO ≥ 4.2 mg/L and TDS ≤ 400 ppm</td><td>107/107</td><td>None</td></tr></tbody></table></div>
           <p>Why the six were misread: they come from the Red River and the channels that take its water (two Hồng readings, two on the Châu Giang, one on the Sắt and the Nhuệ at Nhật Tựu). Their turbidity of 54.2–72.8 NTU is attributed to natural silt. Oxygen stayed high (4.3–5.4 mg/L) and TDS low (200–400 ppm), unlike city drains such as the Tô Lịch, where cloudy water comes with low oxygen and high TDS.</p>
@@ -158,12 +178,63 @@
             <div class="figframe"><img src="/img/ai-evidence/tuan-codex-pilot-review-2026-11-28.png" width="1544" height="708" alt="Châu Hoàng Tuấn’s original prompt asking Codex to close out Bá Nguyên’s questions, followed by a reply about the historic 36-month period, calibration labour and references." loading="lazy"></div>
             <figcaption class="cap"><strong>28 November 2026 · Pilot cost review.</strong> Original Codex conversation.</figcaption>
           </figure>
-          <h3>Nguyễn Gia Ngân</h3>
-          <p>Used Claude (Anthropic) to redesign the app interface, write the team’s GitHub guide, plan the final tasks and check this website against the brief. All outputs were reviewed and edited by the team before use.</p>
-          <p><strong>Prompt (translated):</strong> “I want the app to be user-friendly with easier colours, instead of only white and a lot of text … the map does not show our stations clearly.”</p>
-          <p><strong>Output (summary):</strong> a colour scheme taken from the logo, larger labelled station pins and a three-page layout, which became P2 version 2.</p>
-          <p><strong>Prompt (translated):</strong> “Check the rubric, the task brief and the website requirements: does the website meet every criterion?”</p>
-          <p><strong>Output (summary):</strong> a gap list (prototype results, stakeholder evidence, appendices, figure numbering), which led to the P1 test, Table 1 and the captions.</p>
+          <h3 id="appendices-ai-ngan">Nguyễn Gia Ngân</h3>
+          <p>Redesigned the resident app, refined the report website and prepared the presentation slides. <a href="#team-declaration">Contribution record</a></p>
+          <h4>Statement of use</h4>
+          <p><b>Tool:</b> Claude (Anthropic).</p>
+          <p><b>Used for, and why:</b></p>
+          <ul>
+            <li><strong>App interface (P2 version 2).</strong> The app’s features were complete, but version 1 was white, text-heavy and hard to read, and stations were hard to find on the map. Ngân described the changes; Claude rebuilt the interface: logo colours, simpler one-colour icons, three pages (Map, Overview, Alerts), alerts sent once and marked unresolved until readings return to normal, and an administrator login that can pause stations, notify users and mark alerts handled.</li>
+            <li><strong>Report website banner.</strong> Ngân asked for a calmer home-page banner that still reads as a city, then for the moving light dots to go and for the Kim Ngưu alert line not to cross the Department. Claude revised the banner in two rounds.</li>
+            <li><strong>Presentation slides.</strong> Claude edited the Canva deck: it rebuilt image slides as editable elements with less text, matched slides to the final script and added a thank-you slide. Each slide change was previewed and saved only after Ngân approved it.</li>
+            <li><strong>Website review.</strong> Ngân asked Claude to check the website against the rubric and the brief. Claude produced a gap list and, with her approval, fixed figure numbering, Team page labels and the test-result wording, and added Appendix D4.</li>
+          </ul>
+          <h4>How the output was reviewed</h4>
+          <p>Ngân checked every change in the running app, the website preview or the Canva preview and asked for further revisions where the result was still cluttered or wrong; the two banner images show one such round.</p>
+          <h4>Output images</h4>
+          <figure class="ai-shot">
+            <div class="figframe"><img src="/img/ai-evidence/ngan-app-request.png" width="1582" height="846" alt="A Vietnamese request to Claude to make the app colourful and easier to read, with a screenshot of the old digital-model page and Claude’s reply." loading="lazy"></div>
+            <figcaption class="cap"><strong>App redesign request.</strong> Excerpt of the original Vietnamese conversation.</figcaption>
+          </figure>
+          <figure class="ai-shot">
+            <div class="figframe"><img src="/img/ai-evidence/ngan-app-pages-admin.png" width="1598" height="662" alt="A Vietnamese request, dated 28 November, to reduce the app to three pages, use the logo palette, send each alert once and add an administrator login." loading="lazy"></div>
+            <figcaption class="cap"><strong>Three pages and administrator login, 28 November 2026.</strong> Excerpt of the original Vietnamese conversation.</figcaption>
+          </figure>
+          <figure class="ai-shot">
+            <div class="figframe"><img src="/img/ai-evidence/ngan-banner-simplify.png" width="1597" height="656" alt="The earlier, busier home-page banner with a Vietnamese request to simplify it, and Claude’s reply listing the changes." loading="lazy"></div>
+            <figcaption class="cap"><strong>Simplifying the home-page banner.</strong> Excerpt of the original Vietnamese conversation.</figcaption>
+          </figure>
+          <figure class="ai-shot">
+            <div class="figframe"><img src="/img/ai-evidence/ngan-banner-signal.png" width="1597" height="615" alt="The revised banner with a Vietnamese request to remove moving light dots and fix the Kim Ngưu signal line overlapping the Department." loading="lazy"></div>
+            <figcaption class="cap"><strong>Second banner revision.</strong> Excerpt of the original Vietnamese conversation.</figcaption>
+          </figure>
+          <h4>Conversations translated into English</h4>
+          <p>These translate the Vietnamese conversations above. […] marks parts left out.</p>
+          <p><strong>App redesign request</strong></p>
+          <ul>
+            <li><i>Ngân:</i> “I want the app to be user-friendly with colours that are easier to look at, instead of only white and a pile of text that is hard on the eyes. On the map I can’t clearly see the stations we placed. For the digital model page, take the virtual sensor station that Tuấn and Đạt built on GitHub and put it into the app, using the team’s real work, and put Thư’s station model into the 3D section. Overall the app’s features are complete; only the interface is hard to use and hard to read (too much text and one colour).”</li>
+            <li><i>Claude:</i> “Understood: keep the functions and only redo the interface with more colour and less text, make the stations stand out on the map, and bring the team’s real work into the digital model page. I will read Akai’s latest code and the branches for the virtual sensor station (Tuấn, Đạt) and the 3D model (Thư) first, then plan.”</li>
+          </ul>
+          <p><strong>Three pages and administrator login</strong></p>
+          <ul>
+            <li><i>Ngân:</i> “Remove the digital model from the app. Make the map, overview and monitoring icons simpler and one colour, and make the whole palette follow the logo. Send each pollution alert to users once, then mark it ‘unresolved’; the code keeps measuring until all readings are normal, then marks it ‘resolved’, and only alerts again if pollution returns. Only three pages: Map, Overview and Alerts (with the statistics and monitoring tables in Alerts). Add an administrator login: the same app, plus the right to pause or switch stations on and off and tell users a station has stopped, restarted or broken; to receive pollution alerts and contact the agency responsible; to mark alerts handled once the agency reports back and the station reads normal; and to send users notices about app updates or station changes from a notifications page.”</li>
+            <li><i>Claude:</i> […] edited the app and shared preview screenshots (shown as thumbnails).</li>
+          </ul>
+          <p><strong>Simplifying the home-page banner</strong></p>
+          <ul>
+            <li><i>Ngân:</i> “This part looks too busy. I want it uncluttered, simple and refined, but it must still look like a city.”</li>
+            <li><i>Claude:</i> “I will tidy the banner: remove the light dots and radial roads, reduce the cars and lit windows, keep only two thin ring roads, shorten the station labels and simplify the alert effect. The building blocks along the street grid stay, so it still reads as a city.”</li>
+          </ul>
+          <p><strong>Second banner revision</strong></p>
+          <ul>
+            <li><i>Ngân:</i> “Remove the light dots moving in circles around the city. Also, when the Kim Ngưu station turns red and sends its signal, it is confusing because from this angle the straight signal line overlaps the Department.”</li>
+            <li><i>Claude:</i> […] checked the banner in a browser, revised it and shared preview screenshots.</li>
+          </ul>
+          <p><strong>Slides and website review (text records)</strong></p>
+          <ul>
+            <li><i>Ngân:</i> “Why is this slide an image? Turn it into separate editable elements and cut the text; there is too much and it looks cluttered.” · “Fix the slides to match the final script; slides 5, 9, 14, 16 and 17 need changes.” · “Add a thank-you slide.”</li>
+            <li><i>Ngân:</i> “Check the rubric, the task brief and the website requirements: does the website meet every criterion?” · “My teammates have just finished the website; pull it and check it against the marking criteria to see whether it gets full marks.”</li>
+          </ul>
           <h3 id="appendices-ai-dat">Nguyễn Tấn Đạt</h3>
           <p>Responsible for building the report website and writing the report about it. Also contributed to the ESP32 simulator and its connection to the 3D station. <a href="https://github.com/tuanchau832-ai/Final-Assignment/commit/11c97e738c58ca7822325ea60cf90de9da3536ec">Website and simulator update</a></p>
           <h4>Statement of use</h4>
