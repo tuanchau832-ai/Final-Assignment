@@ -284,8 +284,8 @@ function initAppendices() {
   if (!wrap) return;
   const all = $$<HTMLDetailsElement>(':scope > details', wrap);
   for (const d of all) {
-    const status = d.dataset.appendixStatus;
-    $('summary', d)!.append(el('span', status ? 'ap-state open' : 'ap-state', status ?? 'Recorded'));
+    const status = d.dataset.appendixStatus ?? 'Recorded';
+    $('summary', d)!.append(el('span', d.hasAttribute('data-appendix-pending') ? 'ap-state open' : 'ap-state', status));
   }
   const toggle = $<HTMLButtonElement>('#apToggle', wrap);
   if (!toggle) return;
