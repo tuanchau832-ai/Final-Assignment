@@ -296,7 +296,7 @@ const countWords = () => {
   return words;
 };
 const wc = countWords();
-$('#wc').textContent = `Main report length: about ${fmt(wc)} words (limit 4,000, up to 10% over)`;
+$('#wc').textContent = `Main report length: about ${fmt(wc)} words (limit 4,000, excluding references and appendices)`;
 window.__wc = wc;
 
 route();
