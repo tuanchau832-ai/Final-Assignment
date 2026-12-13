@@ -1,5 +1,15 @@
 # HanoiWaterWatch — Implementation Tasks
 
+## G-01 — Combined monitoring chart · 7 December 2026
+
+- [x] DONE. Add pH, dissolved oxygen, turbidity and temperature to one additional station chart. Share existing history queries and verify per-series units, gaps and live updates.
+
+## HWE — Historical evidence integration · 6 December 2026
+
+- [x] HWE-01. Verify the attached fixture and atomic dry-run and commit workflow, migrations and ordered polling in disposable SQLite.
+- [x] HWE-02. Verify shared replay in Chromium, including cursor expiry, source and session isolation and zero operational delivery.
+- [ ] HWE-03. Verify PostgreSQL migration and runtime access against disposable Supabase. Local Docker and WSL were unavailable.
+
 ## Current revision · 26 November 2026
 
 Requirements and decision status are in [DECISIONS.md](DECISIONS.md), D-037–D-044. See [PROGRESS.md](PROGRESS.md) for verification evidence. NW-01 through NW-04 are verified. NW-05 through NW-07 remain in progress.

@@ -101,7 +101,7 @@ def test_hold_blocks_freshness_ingest_and_resets_baseline(client):
     early = datetime.now(timezone.utc) - timedelta(seconds=5)
     for i, value in enumerate((7, 5, 5, 5)):
         assert ingest(client, batch(i, value, early + timedelta(seconds=i))).status_code == 200
-    assert len(poll()) == 1
+    assert not poll()
     assert change(client, KNG, 'active', 'maintenance').status_code == 200
     assert ingest(client, batch(4)).status_code == 409
     client.app.state.service.freshness(datetime.now(timezone.utc) + timedelta(days=1))
@@ -115,8 +115,7 @@ def test_hold_blocks_freshness_ingest_and_resets_baseline(client):
         assert ingest(client, batch(10 + i, value, after + timedelta(milliseconds=i))).status_code == 200
         if i < 3:
             assert not poll()
-    events = poll()
-    assert len(events) == 1 and events[0]['condition'] == 'critical'
+    assert not poll()
     assert change(client, KNG, 'active', 'archived').status_code == 200
     client.app.state.service.seed()
     assert client.get(API + '/stations/' + KNG).json()['lifecycle'] == 'archived'

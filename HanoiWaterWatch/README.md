@@ -2,7 +2,7 @@
 
 A simulated water-monitoring platform for the CITP final assignment. React presents the station map, monitoring dashboards, digital station models, Overview with alerts and staff review, and an administration workspace. FastAPI validates device frames, stores measurements, evaluates rules, and records confirmed station water-quality transitions.
 
-**Simulated data.** All readings on this site come from a Wokwi electronics simulation or a recorded replay. They are not measurements of water in Hanoi. Station locations are illustrative.
+**Monitoring simulation.** The monitoring views use Wokwi simulation or a recorded demo, and their station locations are illustrative. Signed-in users can separately explore imported Hanoi river evidence in Historical archive and Historical replay.
 
 ## Run locally on Windows
 
@@ -47,6 +47,30 @@ The public entry uses a local eight-second underwater MP4 loop, a matching stati
 ## Synthetic demonstration mode
 
 Use the explicitly enabled, local-only demo provider to explore sample histories, alert reviews and Admin workflows. The demo uses the existing sign-in service and stores demonstration actions in browser memory. [Demo setup and removal](frontend/src/demo/README.md).
+
+## Historical river evidence
+
+In **Notifications** as an administrator, choose **Import historical evidence**, select
+`backend/data/du_lieu_nuoc_song_ha_noi.csv`, and run **Dry run**. Review the hash,
+row counts, source-status disagreements and unresolved labels, then choose
+**Commit reviewed import**. Publishing the same byte-for-byte file returns its
+existing revision. The CSV remains the source of record.
+
+Signed-in staff can choose **Historical archive** or **Historical replay** from the
+workspace. Replay offers the three reviewed Tô Lịch campaigns and the two site
+labels, with the source window and playback time shown separately. The main-reach
+and NT3 summaries are context in the archive. April 2026 remains archive-only and
+its TDS is flagged as background. Map pins show illustrative station registry
+references. They do not establish sampling coordinates.
+
+Apply Alembic head against the deployment database before starting the new API.
+Migration `0008_historical` enables PostgreSQL row-level security on the archive
+tables. It authorizes the documented FastAPI runtime role, which also needs
+the table grants in the deployment guide. An alternate non-owner runtime role
+needs equivalent archive policies. Archive and replay use authenticated, session-scoped
+polling with a snapshot fallback when a revision cursor expires. Demo alerts
+remain available for diagnostics. Operational inboxes, notification delivery,
+freshness and review queues exclude simulated and historical evidence.
 
 ## Verify
 

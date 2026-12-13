@@ -45,7 +45,7 @@ test('keeps Dashboard sensor selection keyboard-accessible', async ({ page }) =>
   expect(serious.flatMap(violation => violation.nodes.map(node => `${violation.id}: ${node.target.join(' ')}`))).toEqual([]);
 });
 
-test('Alerts displays replay evidence and review access follows staff roles', async ({ page }) => {
+test('Alerts displays simulated replay evidence outside the operational queue', async ({ page }) => {
   test.setTimeout(120_000);
   const stationCode = 'HWW-KNG-001';
   const alertsPath = '/alerts?station=' + stationCode;
@@ -65,7 +65,7 @@ test('Alerts displays replay evidence and review access follows staff roles', as
   });
   expect(run.status()).toBe(202);
   const { session_id, started_at } = await run.json();
-  const episodes = page.locator('.episode-list');
+  const episodes = page.getByRole('region', { name: 'Demo alerts' });
   await expect(episodes).toContainText('Turbidity', { timeout: 45_000 });
 
   const query = new URLSearchParams({ station: stationCode, category: 'water_quality', from: started_at });
@@ -87,22 +87,15 @@ test('Alerts displays replay evidence and review access follows staff roles', as
   const review = await page.request.post('/api/v1/incident-reviews', {
     headers, data: { alert_ids: [replayAlert.id], note: privateNote },
   });
-  expect(review.status()).toBe(201);
-  const reviewPath = '/api/v1/incident-reviews/' + (await review.json()).id;
-
-  const outcome = { outcome: 'confirmed_simulated_anomaly', note: privateNote };
+  expect(review.status()).toBe(409);
+  expect(await review.json()).toMatchObject({ code: 'demo_alert' });
   await signInAs('HWW_E2E_OPERATOR_');
-  const forbidden = await page.request.post(reviewPath + '/submit', { headers, data: outcome });
+  const forbidden = await page.request.post('/api/v1/incident-reviews', { headers, data: { alert_ids: [replayAlert.id] } });
   expect(forbidden.status()).toBe(403);
 
   await signInAs('HWW_E2E_ADMIN_');
-  const adminEdit = await page.request.patch(reviewPath, { headers, data: { note: privateNote } });
-  expect(adminEdit.ok()).toBeTruthy();
-
-  await signInAs('HWW_E2E_');
-  const submitted = await page.request.post(reviewPath + '/submit', { headers, data: outcome });
-  expect(submitted.ok()).toBeTruthy();
-  expect(await submitted.json()).toMatchObject({ status: 'submitted', outcome: outcome.outcome });
+  expect((await page.request.post('/api/v1/incident-reviews', { headers, data: { alert_ids: [replayAlert.id] } })).status()).toBe(409);
+  expect((await (await page.request.get('/api/v1/incident-reviews')).json()).items).toEqual([]);
 
   const signOut = await page.request.post('/api/v1/auth/logout', { headers, data: {} });
   expect(signOut.status()).toBe(204);
@@ -110,11 +103,11 @@ test('Alerts displays replay evidence and review access follows staff roles', as
   expect(publicDetail.ok()).toBeTruthy();
   const detail = await publicDetail.json();
   expect(detail).toMatchObject({
-    review_status: 'closed',
-    events: expect.arrayContaining([expect.objectContaining({ type: 'alert_closed' })]),
+    review_status: 'acknowledged',
+    is_simulated: true,
   });
   expect(JSON.stringify(detail)).not.toContain(privateNote);
-  expect((await page.request.get(reviewPath)).status()).toBe(401);
+  expect((await page.request.get('/api/v1/incident-reviews')).status()).toBe(401);
   await page.reload();
   await expect(episodes).toContainText('Turbidity');
   await expect(page.getByText(privateNote)).toHaveCount(0);

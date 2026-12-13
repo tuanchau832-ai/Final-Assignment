@@ -7,6 +7,7 @@ import { FlaskConical } from 'lucide-react';
 import { useOnline, useResource, useUser } from './api';
 import WorkspaceHeader, { WorkspaceDock } from './WorkspaceHeader';
 import { demoMode } from './features';
+import { HistoricalProvider, HistoricalSurface, HistoricalSwitcher, useHistorical } from './HistoricalWorkspace';
 import './i18n';
 import './styles.css';
 import './workspace.css';
@@ -48,14 +49,24 @@ function AdminRoute() {
   </section>;
   if (!session.data) return <Navigate replace to="/login?returnTo=%2Fnotices"/>;
   if (session.data.user.role !== 'admin') return <Navigate replace to="/overview"/>;
-  return <Notices key={session.data.user.username}/>;
+  return <Notices key={session.data.user.session_scope ?? session.data.user.username}/>;
 }
 
 function Workspace() {
+  const session = useUser();
+  const account = session.data?.user.username ?? '';
+  const scope = demoMode ? '' : session.data?.user.session_scope ?? '';
+  return <HistoricalProvider key={account + ':' + scope} account={account} scope={scope}><WorkspaceContent/></HistoricalProvider>;
+}
+
+function WorkspaceContent() {
   const { t } = useTranslation(), location = useLocation();
+  const { mode } = useHistorical();
+  const adminPage = ['/admin', '/notices'].includes(location.pathname);
+  const historical = !adminPage && mode !== 'monitoring';
   const online = useOnline(), health = useResource<{status: string}>('health', '/health', 5000);
   const main = useRef<HTMLElement>(null), previous = useRef(location.pathname);
-  const isMap = location.pathname.replace(/\/+$/, '').toLowerCase() === '/map';
+  const isMap = !historical && location.pathname.replace(/\/+$/, '').toLowerCase() === '/map';
   useEffect(() => {
     if (previous.current !== location.pathname) {
       const mapContext = new URLSearchParams(location.search);
@@ -69,10 +80,11 @@ function Workspace() {
   return <div className={'workspace-view' + (isMap ? ' map-workspace' : '')}>
     <a href="#main" className="skip">{t('skipToContent')}</a>
     <WorkspaceHeader floating={isMap} health={!online || health.isError ? 'disconnected' : health.isPending ? 'connecting' : 'apiConnected'}/>
-    {!isMap && <div className={demoMode ? "provenance-strip demo-provenance" : "provenance-strip"} role="note"><FlaskConical size={15} aria-hidden="true"/><p>{demoMode ? <><strong className="demo-indicator">{t('demoIndicator')}</strong> {t('demoExplanation')}</> : t('banner')}</p></div>}
-    {!isMap && (!online || health.isError) && <div className="workspace-error" role="alert">{t('error')} <button onClick={() => void health.refetch()}>{t('retry')}</button></div>}
+    {!isMap && !historical && <div className={demoMode ? "provenance-strip demo-provenance" : "provenance-strip"} role="note"><FlaskConical size={15} aria-hidden="true"/><p>{demoMode ? <><strong className="demo-indicator">{t('demoIndicator')}</strong> {t('demoExplanation')}</> : t('banner')}</p></div>}
+    {!isMap && !historical && (!online || health.isError) && <div className="workspace-error" role="alert">{t('error')} <button onClick={() => void health.refetch()}>{t('retry')}</button></div>}
     <main id="main" tabIndex={-1} ref={main} className={isMap ? 'map-main' : 'content-main'}>
-      <Suspense fallback={<Loading/>}><Routes>
+      {!adminPage && <HistoricalSwitcher/>}
+      {historical ? <HistoricalSurface/> : <Suspense fallback={<Loading/>}><Routes>
         <Route path="/map" element={<MapHome/>}/>
         <Route path="/overview" element={<Overview/>}/>
         <Route path="/overview/alerts" element={<Navigate replace to="/alerts"/>}/>
@@ -87,9 +99,9 @@ function Workspace() {
         <Route path="/alerts/:id" element={<LegacyRedirect section="alerts"/>}/>
         <Route path="/simulation" element={<LegacyRedirect section="map"/>}/>
         <Route path="*" element={<section className="panel detail-body"><h1>{t('notFound')}</h1><Link to="/map">{t('mapHome')}</Link></section>}/>
-      </Routes></Suspense>
+      </Routes></Suspense>}
     </main>
-    {!isMap && <footer>{t('simFooter')}<span>API v1 · Registry v1</span></footer>}
+    {!isMap && !historical && <footer>{t('simFooter')}<span>API v1 · Registry v1</span></footer>}
     <WorkspaceDock/>
   </div>;
 }

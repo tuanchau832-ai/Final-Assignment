@@ -1,0 +1,26 @@
+.historical-switch,.historical-controls,.historical-links{display:flex;align-items:center;flex-wrap:wrap;gap:.55rem}
+.historical-switch{margin-bottom:1rem}
+.historical-switch button[aria-pressed="true"]{font-weight:700;text-decoration:underline;text-underline-offset:.25em}
+.map-main > .historical-switch{position:absolute;z-index:600;top:7rem;left:1rem;right:1rem;width:fit-content;max-width:calc(100% - 2rem)}
+.historical-surface{display:grid;gap:1rem;padding-bottom:1.5rem}
+.historical-controls label{display:grid;gap:.2rem}
+.historical-controls p{flex-basis:100%}
+.historical-values{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:.5rem 1rem;margin:.65rem 0}
+.historical-values dd{margin:0;font-weight:700}
+.historical-campaign,.historical-plots,.historical-map,.historical-archive details{border-top:1px solid currentColor;padding-top:.75rem}
+.historical-plots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:1rem}
+.historical-plot{min-width:0;margin:0}
+.historical-plot figcaption{font-weight:700}
+.historical-plot svg{display:block;width:100%;height:auto}
+.history-axis{fill:none;stroke:currentColor;opacity:.35}
+.historical-plot circle{fill:currentColor}
+.historical-plot .current-campaign{fill:#127f92;stroke:white;stroke-width:1.5}
+.historical-plot ul,.historical-archive ul{list-style:none;padding:0;margin:.5rem 0}
+.historical-plot li{display:flex;flex-wrap:wrap;justify-content:space-between;gap:.35rem}
+.historical-plot li[aria-current]{text-decoration:underline;text-underline-offset:.2em}
+.historical-archive ul > li{padding:.7rem 0;border-top:1px solid currentColor}
+.historical-source-status,.historical-revision{font-size:.9em}
+.historical-map .station-cartography,.historical-map .leaflet-container{position:relative;min-height:290px;height:min(42vh,380px)}
+.historical-hash{overflow-wrap:anywhere}
+.historical-import input[type="file"]{max-width:100%}
+@media(max-width:600px){.map-main > .historical-switch{top:6rem}.historical-switch .button{font-size:.8rem;padding:.4rem .55rem}}

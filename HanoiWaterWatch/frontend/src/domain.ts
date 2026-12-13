@@ -12,6 +12,27 @@ export function withGaps<T extends {
 })[] { return points.flatMap((p, i) => i && Date.parse(p.t) - Date.parse(points[i - 1].t) > interval * 1.5 ? [{ t: new Date(Date.parse(points[i - 1].t) + interval).toISOString(), v: null }, p] : [p]); }
 export const displayCurrent = (value: number | null, status: string, disconnected: boolean): number | null => disconnected || ['sensor_fault', 'offline', 'unavailable'].includes(status) ? null : value;
 export const formatShortTime = (v: string, locale = 'en') => new Intl.DateTimeFormat(locale, { timeZone: 'Asia/Ho_Chi_Minh', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date(v));
+const historyIntervals: Record<string, number> = { raw: 2000, '10s': 10000, '1m': 60000, '5m': 300000, '1h': 3600000 };
+export const historyInterval = (bucket?: string) => historyIntervals[bucket ?? 'raw'] ?? 2000;
+export const historyBucket = (from: string, to: string, compare?: string) =>
+  compare && Date.parse(to) - Date.parse(from) <= 3600000 ? '10s' : 'auto';
+export function formatHistoryTick(time: number, from: string, to: string, locale: string) {
+  return Date.parse(to) - Date.parse(from) > 86400000
+    ? new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'short', timeZone: 'Asia/Ho_Chi_Minh' }).format(time)
+    : formatShortTime(new Date(time).toISOString(), locale);
+}
+export function mergeHistorySeries(series: ReadonlyArray<{ channel: string; points: readonly { t: string; v: number | null }[] }>) {
+  const rows = new Map<number, { time: number; [channel: string]: number | null | undefined }>();
+  for (const { channel, points } of series) {
+    for (const point of points) {
+      const time = Date.parse(point.t);
+      const row = rows.get(time) ?? { time };
+      row[channel] = point.v;
+      rows.set(time, row);
+    }
+  }
+  return [...rows.values()].sort((a, b) => a.time - b.time);
+}
 export function historyCsv(points: Array<{
     t: string;
     v: number | null;
