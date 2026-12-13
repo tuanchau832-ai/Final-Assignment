@@ -49,7 +49,7 @@ Place a circular chart of six equal-length ring segments to the left. Keep the c
 
 - On mobile, use 112 px portraits or initials tiles beside each member's name and role. Link each member to a unique declaration entry as “View [name]’s contribution”. Display the draft status above those records.
 - References has a persistent “Search sources” label. Set bibliography type to 17 px / 1.6 and a 70ch measure on desktop, and 16 px / 1.6 with a 16 px hanging indent on mobile. A report citation jumps to the matching internal reference. Preserve the full APA text and URL, and provide a clearly named “Open source” action where an external URL exists.
-- Add “Evidence quick links” above the Appendix accordions for decision notes (B), prototype results and CSV (D), cost ledger and Word file (E), and AI evidence (F). Put key downloads near the start of D and E. Keep Appendix E’s Item column pinned in its own scroll region. Keep existing appendix hashes working, and give the ledger a direct route-prefixed hash.
+- Add quick links above the Appendix accordions for the charter (A), meeting records (B), survey and interviews (C), prototype results (D), cost evidence (E), AI evidence (F), and decision notes (G). Put key downloads near the start of D and E. Keep Appendix E’s Item column pinned in its own scroll region. Keep existing appendix hashes working, and give the ledger a direct route-prefixed hash.
 
 ### Shared navigation
 

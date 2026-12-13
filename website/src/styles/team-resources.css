@@ -67,16 +67,17 @@
 .ap-bar b{color:var(--ink)}
 .ap-bar button{min-height:44px;padding:0 20px;border:1.5px solid var(--line);border-radius:999px;background:var(--surface);color:var(--ink);font:700 14px/1 var(--sans);cursor:pointer}
 .ap-bar button:hover{background:var(--lime);border-color:var(--lime);color:#0b2238}
+.ap-links{display:flex;flex-wrap:wrap;gap:0 20px;padding:4px 0 10px}
+.ap-links a{display:inline-flex;align-items:center;min-height:44px;color:var(--lime-ink);font:700 14px/1.4 var(--sans);text-underline-offset:.2em}
+.ap-links a:hover{color:var(--ink)}
 #p-appendices .acc>details{border-radius:18px;transition:box-shadow .25s,border-color .25s}
 #p-appendices .acc>details:hover,#p-appendices .acc>details[open]{border-color:color-mix(in srgb,var(--blue) 45%,var(--line));box-shadow:0 20px 40px -34px rgba(11,34,56,.7)}
-#p-appendices .acc>details>summary{display:grid;grid-template-columns:60px minmax(0,1fr) auto 32px;gap:18px;padding:18px 22px 18px 18px}
+#p-appendices .acc>details>summary{display:grid;grid-template-columns:60px minmax(0,1fr) 32px;gap:18px;padding:18px 22px 18px 18px}
 .ap-l{display:grid;place-items:center;width:60px;height:60px;border-radius:14px;background:var(--river);color:#c8f169;font:600 28px/1 var(--display)}
 .ap-t{display:grid;gap:5px}
 .ap-t strong{font:700 18px/1.3 var(--sans)}
 .ap-t em{font:400 15.5px/1.4 var(--serif);color:var(--ink-2)}
-.ap-state{padding:6px 12px;border-radius:999px;background:color-mix(in srgb,var(--leaf) 22%,transparent);color:var(--ink);font:700 12.5px/1.2 var(--sans);white-space:nowrap}
-.ap-state.open{background:color-mix(in srgb,var(--amber) 18%,transparent);color:var(--amber-ink)}
-#p-appendices .acc>details>summary::after{grid-column:4;grid-row:1}
+#p-appendices .acc>details>summary::after{grid-column:3;grid-row:1}
 #p-appendices .acc>details>.in{gap:14px;padding:22px clamp(18px,3.4vw,40px) 30px;border-top:1px solid var(--line)}
 #p-appendices .in h3{margin-top:18px;padding-left:14px;border-left:4px solid var(--lime-ink);font:700 19px/1.35 var(--sans);color:var(--ink)}
 #p-appendices .in>h3:first-child{margin-top:0}
@@ -86,6 +87,23 @@
 #p-appendices .acc .downloads{gap:10px}
 #p-appendices .acc .downloads a{padding:0 16px;border-radius:999px;background:var(--surface-2);color:#fff;text-decoration:none}
 #p-appendices .acc .downloads a:hover{background:var(--lime);color:#0b2238}
+
+.ap-meta{display:flex;flex-wrap:wrap;gap:12px 24px;margin:0}
+.ap-meta dt,.ap-qa dt{color:var(--ink);font-weight:700}
+.ap-meta dt{font:700 14px/1.4 var(--sans);color:var(--lime-ink)}
+.ap-meta dd,.ap-qa dd{margin:3px 0 0}
+.ap-qa{margin:0}
+.ap-qa>div{padding-block:12px;border-bottom:1px solid var(--line)}
+.ap-qa>div:first-child{padding-top:0}
+.ap-meeting{display:grid;gap:12px;padding-top:24px;margin-top:12px;border-top:1px solid var(--line)}
+#p-appendices .ap-meeting h3{margin-top:0}
+.ap-meeting ol,.ap-meeting ul{margin:0;padding-inline-start:1.35em}
+.page .ap-record{width:100%;table-layout:fixed}
+.page .ap-record th,.page .ap-record td{overflow-wrap:break-word}
+.ap-meeting .ap-record{margin-top:8px}
+.ap-actions thead th:first-child{width:4em}
+.ap-actions thead th:last-child{width:29%}
+.ap-attendance thead th:first-child{width:48%}
 
 @media (max-width:980px){
   #p-references .refs{grid-template-columns:minmax(0,1fr)}
@@ -108,11 +126,12 @@
   .team .member .who .role{font-size:12px}
   .team .member .go{display:none}
   #p-appendices .acc>details>summary{grid-template-columns:44px minmax(0,1fr) 30px;gap:6px 12px;padding:14px}
-  .ap-l{width:44px;height:44px;border-radius:11px;font-size:22px;grid-row:span 2;align-self:start}
-  .ap-t{grid-column:2}
+  .ap-l{width:44px;height:44px;border-radius:11px;font-size:22px}
   .ap-t strong{font-size:16px}
-  .ap-state{grid-column:2;grid-row:2;justify-self:start}
-  #p-appendices .acc>details>summary::after{grid-column:3}
+  .page .ap-record{font-size:14px}
+  .page .ap-record th,.page .ap-record td{padding:8px 6px}
+  .ap-actions thead th:first-child{width:3em}
+  .ap-attendance thead th:first-child{width:42%}
   #p-references .refs>p{font-size:15.5px;padding-right:14px}
 }
 @media (max-width:340px){.team{grid-template-columns:minmax(0,1fr)}}
