@@ -111,7 +111,7 @@ const route = () => {
     startCanvases();
     if (page === 'solution') loadFrames();
   }
-  if (live) document.title = 'Demo · Hanoi WaterWatch';
+  if (live) document.title = 'Simulation · Hanoi WaterWatch';
   else if (wasLive) document.title = `${page[0].toUpperCase() + page.slice(1)} · Hanoi WaterWatch`;
   const target = !live && h !== page ? document.getElementById(h) : null;
   for (let detail = target?.closest('details'); detail; detail = detail.parentElement?.closest('details')) detail.open = true;
@@ -202,14 +202,14 @@ const onState = s => {
   const box = $('#appAlert');
   if (held) {
     if (box.dataset.mode !== 'alert') {
-      $('#alertHd').textContent = 'Red alert · Kim Ngưu River, simulated demo';
+      $('#alertHd').textContent = 'Red alert · Kim Ngưu River, simulated';
       $('#alertMsg').innerHTML = `Abnormal water at <span id="alertTime">${hm(s.alertAt ?? s.sim)}</span>, 3 readings in a row. Possible discharge: avoid using river water for crops or fish until the Department checks.`;
     }
     $('#alertSub').textContent = phase === 'clearing' ? `Readings back within limits: ${ok} of 3. The alert stays until 3 in a row are clean.` : 'Still outside the limits. This alert stays until the water recovers.';
     box.dataset.mode = 'alert'; box.classList.add('show'); box.classList.remove('clear');
   } else if (s.clearedAt != null) {
     if (box.dataset.mode !== 'clear') {
-      $('#alertHd').textContent = 'All clear · Kim Ngưu River, simulated demo';
+      $('#alertHd').textContent = 'All clear · Kim Ngưu River, simulated';
       $('#alertMsg').textContent = `Readings were back within limits for 3 readings in a row at ${hm(s.clearedAt)}. The inspector’s laboratory sample is still pending.`;
       $('#alertSub').textContent = '';
     }
@@ -220,7 +220,7 @@ const onState = s => {
   $('#cycDots').innerHTML = Array.from({ length: 6 - hist.length }, () => '<i></i>').concat(hist.map(b => `<i class="${b ? 'bad' : 'ok'}"></i>`)).join('');
   $('#cycNote').textContent = phase === 'checking' ? `${streak} of 3 in a row outside limits` : phase === 'alert' ? 'Alert: 3 in a row outside limits' : phase === 'clearing' ? `${ok} of 3 clean readings to clear` : 'Last 6 readings · 3 red in a row confirms';
   // the log: one line per monitoring cycle, so the verification can be followed step by step
-  if (!prev || s.sim < prev.sim - 1 || (s.reads ?? 0) < (prev.reads ?? 0)) { log.innerHTML = ''; say('Station HWW-KNG-001 (Kim Ngưu demo) online. One reading every 2 seconds.', 'ok'); }
+  if (!prev || s.sim < prev.sim - 1 || (s.reads ?? 0) < (prev.reads ?? 0)) { log.innerHTML = ''; say('Station HWW-KNG-001 (Kim Ngưu, simulated) online. One reading every 2 seconds.', 'ok'); }
   else if (s.reads !== prev.reads) {
     const was = PHASE[prev.phase] ? prev.phase : 'normal', r = `pH ${v.ph.toFixed(1)}, DO ${v.do.toFixed(1)}, ${Math.round(v.turb)} NTU`;
     let msg = `${r}: within limits`, cls = '';

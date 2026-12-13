@@ -4,7 +4,7 @@
   <!-- bar of the hidden demo view (#solution-live): shows the phone and the 3D station side by side -->
   <div class="demo-bar" id="solution-live">
     <a class="btn ghost" href="#solution-demo">← Back to Solution</a>
-    <div class="row" role="group" aria-label="Run the demo">
+    <div class="row" role="group" aria-label="Run the simulation">
       <button class="btn water clean" type="button" data-sim="clean" aria-pressed="false"><span aria-hidden="true">💧</span> Clean water</button>
       <button class="btn water polluted" type="button" data-sim="polluted" aria-pressed="false"><span aria-hidden="true">☣</span> Polluted water</button>
       <button class="btn ghost" type="button" data-proxy="btnSpike">Single spike</button>
@@ -15,7 +15,7 @@
     <p class="crumbs"><a href="#home">Home</a> / Solution</p>
     <h1>Solution</h1>
     <p class="lede">How a station turns a polluted reading into a phone alert, and the prototypes that test it.</p>
-    <nav class="subnav" aria-label="On this page"><a href="#solution-how">Detailed design</a><a href="#solution-station">Inside a station</a><a href="#solution-rules">Alert rules</a><a href="#solution-demo">Live demo</a><a href="#solution-prototypes">Prototyping</a><a href="#solution-testing">Testing</a><a href="#solution-faq">FAQ</a></nav>
+    <nav class="subnav" aria-label="On this page"><a href="#solution-how">Detailed design</a><a href="#solution-station">Inside a station</a><a href="#solution-rules">Alert rules</a><a href="#solution-demo">Interactive simulation</a><a href="#solution-prototypes">Prototyping</a><a href="#solution-testing">Testing</a><a href="#solution-faq">FAQ</a></nav>
   </div></header>
 
   <section class="band dark" id="solution-how">
@@ -87,7 +87,7 @@
       </div>
       <div class="simblock reveal">
         <div class="head" style="margin:clamp(36px,5vw,64px) 0 20px"><p class="kicker">Try the rules</p><h2>Sensor simulator</h2><p class="lede">Drag a probe or run a discharge; the 3D station and phone follow.</p></div>
-        <div class="simframe"><iframe id="simFrame" data-src="embed/simulator/Simulation.html" title="ESP32 sensor simulator for station HWW-KNG-001 at Kim Ngưu demo. Change pH, dissolved oxygen, turbidity, TDS and temperature."></iframe></div>
+        <div class="simframe"><iframe id="simFrame" data-src="embed/simulator/Simulation.html" title="ESP32 sensor simulator for station HWW-KNG-001 on the Kim Ngưu River. Change pH, dissolved oxygen, turbidity, TDS and temperature."></iframe></div>
         <p class="figcap"><b>Figure 6.</b> Browser ESP32 simulator of HWW-KNG-001 on Kim Ngưu (P1); not a live Wokwi feed. “Team rule” is the version 1 rule.</p>
       </div>
     </div>
@@ -108,11 +108,11 @@
             </svg>
             <div class="ph-top" data-nocount><div class="ph-brand"><svg class="ph-logo" viewBox="0 0 160 96" aria-hidden="true"><rect x="36" y="2" width="17" height="92" rx="8.5" fill="#6c9c3f"/><rect x="107" y="2" width="17" height="92" rx="8.5" fill="#6c9c3f"/><path class="gap" d="M6 54C14 40 26 33 38 37C50 41 54 70 62 70C70 70 74 40 80 40C86 40 90 70 98 70C106 70 110 41 122 37C134 33 146 40 154 54" fill="none" stroke-width="27" stroke-linecap="round"/><path d="M6 54C14 40 26 33 38 37C50 41 54 70 62 70C70 70 74 40 80 40C86 40 90 70 98 70C106 70 110 41 122 37C134 33 146 40 154 54" fill="none" stroke="#5aa6d6" stroke-width="16" stroke-linecap="round"/></svg><span><small>HANOI</small><b>Water<em>Watch</em></b></span></div><span class="ph-round"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10.3 21a1.9 1.9 0 0 0 3.4 0"/></svg><i class="ph-count">1</i></span><span class="ph-round"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></svg></span></div>
             <span class="ph-credit" data-nocount>© OpenStreetMap contributors</span>
-            <div class="alert" id="appAlert" role="status"><b id="alertHd">Red alert · Kim Ngưu River, simulated demo</b><span id="alertMsg">Abnormal water at <span id="alertTime">02:15</span>, 3 readings in a row. Possible discharge: avoid using river water for crops or fish until the Department checks.</span><small id="alertSub"></small></div>
-            <div class="phone-idle" id="phoneIdle" data-nocount hidden><b>Demo ready</b><span>Choose <em>Clean water</em> or <em>Polluted water</em> above to start the station. It reads every 2 seconds; three bad readings in a row send the alert here.</span></div>
+            <div class="alert" id="appAlert" role="status"><b id="alertHd">Red alert · Kim Ngưu River, simulated</b><span id="alertMsg">Abnormal water at <span id="alertTime">02:15</span>, 3 readings in a row. Possible discharge: avoid using river water for crops or fish until the Department checks.</span><small id="alertSub"></small></div>
+            <div class="phone-idle" id="phoneIdle" data-nocount hidden><b>Simulation ready</b><span>Choose <em>Clean water</em> or <em>Polluted water</em> above to start the station. It reads every 2 seconds; three bad readings in a row send the alert here.</span></div>
           </div>
           <div class="sheet">
-            <div class="ttl"><span>HWW-KNG-001 · Kim Ngưu, simulated demo</span><span class="badge" id="ptBadge">Normal</span></div>
+            <div class="ttl"><span>HWW-KNG-001 · Kim Ngưu, simulated</span><span class="badge" id="ptBadge">Normal</span></div>
             <div class="reads"><div><small>pH</small><b id="rPh">7.2</b></div><div><small>DO</small><b id="rDo">5.1</b></div><div><small>NTU</small><b id="rTu">38</b></div><div><small>°C</small><b id="rTe">27.4</b></div></div>
             <div class="cycles"><span class="cyc" id="cycDots" aria-hidden="true"></span><small id="cycNote">Last 6 readings · 3 red in a row confirms</small></div>
           </div>
@@ -120,13 +120,13 @@
         </div>
       </div>
       <div class="ctrl">
-        <div class="head reveal" style="margin:0"><p class="kicker">Live demo</p><h2>Make the river dirty</h2><p class="lede">Three bad readings in a row confirm an alert; a single spike is ignored; three clean readings clear it.</p><p class="cap" style="margin-top:10px"><b>Figure 7.</b> Resident phone view, driven by the simulator.</p></div>
+        <div class="head reveal" style="margin:0"><p class="kicker">Interactive simulation</p><h2>Make the river dirty</h2><p class="lede">Three bad readings in a row confirm an alert; a single spike is ignored; three clean readings clear it.</p><p class="cap" style="margin-top:10px"><b>Figure 7.</b> Resident phone view, driven by the simulator.</p></div>
         <div class="row" data-nocount>
           <button class="btn lime" id="btnDischarge" type="button">Simulate a discharge</button>
           <button class="btn ghost" id="btnStop" type="button">Stop discharge</button>
           <button class="btn ghost" id="btnSpike" type="button">Single spike</button>
           <button class="btn ghost" id="btnReset" type="button">Reset</button>
-          <a class="btn ghost demo-open" id="btnDemo" href="#solution-live">Full-screen demo ⤢</a>
+          <a class="btn ghost demo-open" id="btnDemo" href="#solution-live">Full-screen simulation ⤢</a>
         </div>
         <div class="log mono" id="log" aria-live="polite" data-nocount></div>
       </div>

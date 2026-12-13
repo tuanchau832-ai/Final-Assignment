@@ -278,15 +278,11 @@ function initReferences() {
   });
 }
 
-/* ---------- appendices: what is still missing, and open or close everything ---------- */
+/* ---------- appendices: open or close everything ---------- */
 function initAppendices() {
   const wrap = $('#p-appendices .acc');
   if (!wrap) return;
   const all = $$<HTMLDetailsElement>(':scope > details', wrap);
-  for (const d of all) {
-    const status = d.dataset.appendixStatus ?? 'Recorded';
-    $('summary', d)!.append(el('span', d.hasAttribute('data-appendix-pending') ? 'ap-state open' : 'ap-state', status));
-  }
   const toggle = $<HTMLButtonElement>('#apToggle', wrap);
   if (!toggle) return;
   const label = () => { toggle.textContent = all.every(d => d.open) ? 'Close all' : 'Open all'; };
